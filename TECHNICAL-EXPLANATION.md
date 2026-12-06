@@ -1,7 +1,7 @@
 # Technical Explanation · Click Coding Task Factory
 
 > [!NOTE]
-> The canonical submission batch is [runs/judge-final/batch-index.json](runs/judge-final/batch-index.json), verified in [STEP-05-AUDIT-REPORT.md](STEP-05-AUDIT-REPORT.md) with follow-up hardening documented in [docs/AUDIT.md](docs/AUDIT.md). Archived Steps 1–4 baseline runs (`runs/step03-batch-20261205-2210`) are retained and explicitly labeled as historical records below.
+> The canonical submission batch is [runs/judge-final/batch-index.json](runs/judge-final/batch-index.json), verified in [docs/VERIFICATION-REPORT.md](docs/VERIFICATION-REPORT.md) with follow-up hardening documented in [docs/AUDIT.md](docs/AUDIT.md). Archived initial-baseline runs (`runs/step03-batch-20261205-2210`) are retained and explicitly labeled as historical records below.
 
 ## 1. Objective, Repository Choice & Design Contract
 
@@ -10,7 +10,7 @@ The Click Coding Task Factory generates standalone Harbor `0.25.0` feature-devel
 To satisfy Track 1 task-quality rules, every generated candidate must enforce these invariants:
 - **Feature scope:** Proposes a realistic opt-in CLI/library behavior absent at both the pinned base commit (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and inspected upstream `origin/main` (`08b803cf32ceb2ae6a772c62d5da42757a897d44`) — no bug fixes, renamed equivalents, or upstream duplicates.
 - **Public API testing & clean isolation:** Feature test suites assert observable CLI/library behavior without coupling to internal patch helper names, collect cleanly on the untouched base commit, fail on `nop` (`reward = 0.0`), and pass on `oracle` (`reward = 1.0`) while keeping existing Click regressions green.
-- **Note on Click baseline test configuration:** Click's default `pyproject.toml` deselects stress tests (`31,000` parametrized stress cases); Step 1 recorded both the clean default suite (`2,356 passed, 102 skipped, 1 xfailed`) and an explicit `--deselect`/stress pass (`30,000 passed, 1,000 skipped`) in [STEP-01-REPORT.md](evidence/step-01/20261205-114800/STEP-01-REPORT.md).
+- **Note on Click baseline test configuration:** Click's default `pyproject.toml` deselects stress tests (`31,000` parametrized stress cases); the initial baseline check recorded both the clean default suite (`2,356 passed, 102 skipped, 1 xfailed` in [`05-click-pytest-default.log`](evidence/step-01/20261205-114800/logs/05-click-pytest-default.log)) and an explicit stress pass (`30,000 passed, 1,000 skipped` in [`06-click-pytest-stress.log`](evidence/step-01/20261205-114800/logs/06-click-pytest-stress.log); independently re-verified across all `31,000` partitioned stress IDs in [`click-stress-partitioned.log`](evidence/step-05/click-stress-partitioned.log)).
 
 ---
 
@@ -52,9 +52,9 @@ In `local-ast` mode, generation is **deterministic** for a fixed input SHA and f
 
 ## 3. Demonstrated Behavior, Novelty & Batch Evidence
 
-### Final Audited Five-Package Candidate (`runs/judge-final`)
+### Final Verified Portfolio (`runs/judge-final`)
 
-Verified against [runs/judge-final/batch-index.json](runs/judge-final/batch-index.json) via [`tools/check_batch.py`](tools/check_batch.py) and [`tools/render_results.py`](tools/render_results.py) (10 official Step 5 final trials `nop` and `oracle`, Click `8.5.1` at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, upstream `origin/main` inspected at `08b803cf32ceb2ae6a772c62d5da42757a897d44`; see [STEP-05-AUDIT-REPORT.md](STEP-05-AUDIT-REPORT.md)):
+Verified against [runs/judge-final/batch-index.json](runs/judge-final/batch-index.json) via [`tools/check_batch.py`](tools/check_batch.py) and [`tools/render_results.py`](tools/render_results.py) (10 official final Docker trials `nop` and `oracle`, Click `8.5.1` at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, upstream `origin/main` inspected at `08b803cf32ceb2ae6a772c62d5da42757a897d44`; see [docs/VERIFICATION-REPORT.md](docs/VERIFICATION-REPORT.md)):
 
 | Task | Nop features | Nop regressions | Oracle features | Oracle regressions | Nop reward | Oracle reward |
 |---|---:|---:|---:|---:|---:|---:|
@@ -74,11 +74,11 @@ Verified against [runs/judge-final/batch-index.json](runs/judge-final/batch-inde
 
 *(Note: `tests/test_options.py::test_missing_choice` is selected as a neighboring regression in both `click-mutex-option-groups` and `click-choice-aliases`, so the `26` regression column total sums per-package checks across all 5 packages.)*
 
-### Historical Pre-Codex Step 3 Baseline (`runs/step03-batch-20261205-2210`)
+### Historical Initial Baseline Archive (`runs/step03-batch-20261205-2210`)
 
-The pre-Codex Step 3 batch is retained as **historical baseline evidence** ([evidence/step-03/20261205-2210/batch-index.json](evidence/step-03/20261205-2210/batch-index.json)); it predates the Step 5 `F1`, `F2`, and `G3` fixes included in `runs/judge-final`:
+The initial 5-task baseline batch is retained as **historical reference evidence** ([evidence/step-03/20261205-2210/batch-index.json](evidence/step-03/20261205-2210/batch-index.json)); it predates the verification `F1`, `F2`, and `G3` fixes included in `runs/judge-final`:
 
-| Task (Historical Step 3) | Nop features | Nop regressions | Oracle features | Oracle regressions | Nop reward | Oracle reward |
+| Task (Initial Baseline) | Nop features | Nop regressions | Oracle features | Oracle regressions | Nop reward | Oracle reward |
 |---|---:|---:|---:|---:|---:|---:|
 | [click-mutex-option-groups](runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/instruction.md) | 0/9 | 5/5 | 9/9 | 5/5 | [0.0](runs/step03-batch-20261205-2210/harbor/click-mutex-option-groups/nop/2026-12-05__22-10-08/click-mutex-option-groups__QHZvRPN/result.json) | [1.0](runs/step03-batch-20261205-2210/harbor/click-mutex-option-groups/oracle/2026-12-05__22-10-50/click-mutex-option-groups__Pbjee4E/result.json) |
 | [click-prompt-retry-limit](runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/instruction.md) | 0/5 | 5/5 | 5/5 | 5/5 | [0.0](runs/step03-batch-20261205-2210/harbor/click-prompt-retry-limit/nop/2026-12-05__22-11-43/click-prompt-retry-limit__nbM6TvH/result.json) | [1.0](runs/step03-batch-20261205-2210/harbor/click-prompt-retry-limit/oracle/2026-12-05__22-12-23/click-prompt-retry-limit__ppMrA4M/result.json) |
@@ -102,33 +102,33 @@ The pre-Codex Step 3 batch is retained as **historical baseline evidence** ([evi
 - **Scoring & Integrity ([`factory/scorer.py`](factory/scorer.py), `tests/score_results.py`, [`factory/harbor_runner.py`](factory/harbor_runner.py)):** `compute_reward()` and container-side `score_results.py` parse `step3-combined.xml`, match exact class/parametrized node IDs via `expected_ids`, reject suite errors, unexpected outcomes, skips, duplicates, or collection failures, assign `0.0` if any regression fails or the run is invalid, and otherwise return `feature_passed / feature_total`. On the host, `trial_matches_manifest()` cross-checks official `result.json`, subprocess exit code, exception fields, and raw XML outcomes.
 - **Factory Unit & Verifier Tests ([`tests/`](tests/)):** [`tests/test_scorer.py`](tests/test_scorer.py), [`tests/test_verifier.py`](tests/test_verifier.py), and [`tests/test_factory.py`](tests/test_factory.py) cover the four synthetic outcome sets, missing/skipped/duplicate/unexpected/suite-error rejections, static package layout checks, raw XML vs manifest reconciliation, non-truncated upstream novelty filtering, CLI validation gates, HTTPS/header-only auth, and verifier template parity (`10` unit tests total).
 - **Batch Cross-Checker ([`tools/check_batch.py`](tools/check_batch.py)):** Independently loads all 5 packages via Harbor's `Task` class, verifies distinct package paths/names/`Task.checksum` hashes, `base_commit`, 10 unique completed trial IDs without exceptions, and raw `step3-combined.xml` outcomes against manifests.
-- **Negative Control — Prompt Retry Mutation ([`05-negative-control-prompt-retry.log`](evidence/step-03/20261205-2210/logs/05-negative-control-prompt-retry.log), Step 5 retest [`mutation-retest.log`](evidence/step-05/mutation-retest.log)):**
+- **Negative Control — Prompt Retry Mutation ([`05-negative-control-prompt-retry.log`](evidence/step-03/20261205-2210/logs/05-negative-control-prompt-retry.log), Verification Retest [`mutation-retest.log`](evidence/step-05/mutation-retest.log)):**
   - Commenting out only the confirmation-mismatch `attempts += 1` increment in a disposable `click-prompt-retry-limit` worktree left invalid-type retry counting intact while letting mismatched confirmation prompts bypass `max_attempts=2` (`1 failed, 4 passed`, caught by `test_prompt_max_attempts_applies_to_confirmation_mismatch`, yielding partial credit `0.8` on the exported scorer).
-  - Step 2 complementary mutation on `click-mutex-option-groups` (removing `if is_required and not provided:`) failed `2 failed, 9 passed` ([`07-negative-control-mutation.log`](evidence/step-02/20261205-2056/logs/07-negative-control-mutation.log)).
+  - Initial pilot complementary mutation on `click-mutex-option-groups` (removing `if is_required and not provided:`) failed `2 failed, 9 passed` ([`07-negative-control-mutation.log`](evidence/step-02/20261205-2056/logs/07-negative-control-mutation.log)).
 
 ---
 
 ## 5. Provenance, Limitations & Audit History
 
 - **Fingerprints & Reconciled Revisions:**
-  - Step 4 baseline source SHA-256 (`factory/*.py`, `pyproject.toml`, `tests/test_scorer.py`): `f37221f7db3640afcf3fbdfa358e86afcf59a8ae2f5b8da5ce610de1b994772d` ([`04-factory-fingerprint.log`](evidence/step-04/20261205-2314/logs/04-factory-fingerprint.log), produced historical `runs/step03-batch-20261205-2210`).
-  - Step 5 Codex-audited candidate fingerprint (`factory/*.py`, `pyproject.toml`, `tests/test_scorer.py`, `tests/test_verifier.py`): `f1c5167652acaca7231dc6e41bf5331876f2eebb9cb39cb1cc0c3bdc19502500` ([`source-identity.json`](evidence/step-05/source-identity.json), produced canonical [`runs/judge-final`](runs/judge-final)).
-  - Post-Step-5 repository hardening (documented in [`docs/AUDIT.md`](docs/AUDIT.md)): header-only `x-goog-api-key` + HTTPS guard in `factory/model_client.py`, `backend.mode` guard in `factory/synthesizer.py`, empty-`names` guard in `factory/scorer.py`, `tests/test_factory.py`, relocated scripts under [`tools/`](tools/), and GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
-  - Historical Step 3 reporting note: [`STEP-03-REPORT.md`](evidence/step-03/20261205-2210/STEP-03-REPORT.md) prose says "4 full generation runs" while listing 5 attempt directories (`2147`, `2150`, `2152`, `2201`, `2210`); its historical `click-choice-aliases` oracle UUID in [`result.json`](runs/step03-batch-20261205-2210/harbor/click-choice-aliases/oracle/2026-12-05__22-16-50/click-choice-aliases__7bhU9t2/result.json) is **`7ed0cc60-5e92-455c-bef7-2ad7e2d312e6`** (and the Step 5 final candidate `click-choice-aliases` oracle UUID in `runs/judge-final` is **`63f295b4-39e1-4a87-9503-778a4c4e86f2`**).
-- **Historical Step 3 Failure Progression (Preserved):**
-  1. `2147`: Unescaped `\n` inside triple-quoted test template caused collection `SyntaxError`; fixed via raw string literals (`02-factory-generate-count5.log`).
-  2. `2150`: `CliRunner.invoke()` monkeypatch on `visible_prompt_func` hit empty input stream; replaced with `CliRunner.invoke(..., input="bad1\nbad2\n999\n")` + `sys.stdin` assertion (`01-factory-generate-count5.log`).
-  3. `2152`: Accepted `3/5` (`help-sections` & `completion-ranking` got `nop=0.25` from passing opt-out defaults); tightened opt-out assertions and JUnit XML clean-base prechecks (`01-factory-generate-count5.log`).
-  4. `2201` -> `2210`: Mutation testing showed 4-line confirmation input aborted via EOF instead of attempt budget; replaced with `"a\nb\nc\nd\nok\nok\n"` before regenerating `2210` (`456.17s`), later audited and updated in Step 5 (`H1`–`H3`, `G1`–`G4`, `N1`, `F1`–`F2`, `D1`) to produce `runs/judge-final`.
+  - Initial baseline source SHA-256 (`factory/*.py`, `pyproject.toml`, `tests/test_scorer.py`): `f37221f7db3640afcf3fbdfa358e86afcf59a8ae2f5b8da5ce610de1b994772d` ([`04-factory-fingerprint.log`](evidence/step-04/20261205-2314/logs/04-factory-fingerprint.log), produced historical `runs/step03-batch-20261205-2210`).
+  - Audited candidate fingerprint (`factory/*.py`, `pyproject.toml`, `tests/test_scorer.py`, `tests/test_verifier.py`): `f1c5167652acaca7231dc6e41bf5331876f2eebb9cb39cb1cc0c3bdc19502500` ([`source-identity.json`](evidence/step-05/source-identity.json), produced canonical [`runs/judge-final`](runs/judge-final)).
+  - Post-audit repository hardening (documented in [`docs/AUDIT.md`](docs/AUDIT.md)): header-only `x-goog-api-key` + HTTPS guard in `factory/model_client.py`, `backend.mode` guard in `factory/synthesizer.py`, empty-`names` guard in `factory/scorer.py`, `tests/test_factory.py`, relocated scripts under [`tools/`](tools/), and GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+  - Historical archive accounting note: archived batch logs record `5` generation attempts (`2147`, `2150`, `2152`, `2201`, `2210`); historical `click-choice-aliases` oracle UUID in [`result.json`](runs/step03-batch-20261205-2210/harbor/click-choice-aliases/oracle/2026-12-05__22-16-50/click-choice-aliases__7bhU9t2/result.json) is **`7ed0cc60-5e92-455c-bef7-2ad7e2d312e6`**, while the final verified `click-choice-aliases` oracle UUID in `runs/judge-final` is **`63f295b4-39e1-4a87-9503-778a4c4e86f2`**.
+- **Early Synthesis Failure Progression (Historical Logs):**
+  1. `2147`: Unescaped `\n` inside triple-quoted test template caused collection `SyntaxError`; fixed via raw string literals ([`02-factory-generate-count5.log`](evidence/step-03/20261205-2147/logs/02-factory-generate-count5.log)).
+  2. `2150`: `CliRunner.invoke()` monkeypatch on `visible_prompt_func` hit empty input stream; replaced with `CliRunner.invoke(..., input="bad1\nbad2\n999\n")` + `sys.stdin` assertion ([`01-factory-generate-count5.log`](evidence/step-03/20261205-2150/logs/01-factory-generate-count5.log)).
+  3. `2152`: Accepted `3/5` (`help-sections` & `completion-ranking` got `nop=0.25` from passing opt-out defaults); tightened opt-out assertions and JUnit XML clean-base prechecks ([`01-factory-generate-count5.log`](evidence/step-03/20261205-2152/logs/01-factory-generate-count5.log)).
+  4. `2201` -> `2210`: Mutation testing showed 4-line confirmation input aborted via EOF instead of attempt budget; replaced with `"a\nb\nc\nd\nok\nok\n"` before regenerating `2210` (`456.17s`), later audited and updated with security/grading/behavior fixes (`H1`–`H3`, `G1`–`G4`, `N1`, `F1`–`F2`, `D1`) to produce `runs/judge-final`.
 - **Limitations & Network Behavior:**
   - *Pinned scope:* `_apply_*` AST handlers in `factory/families.py` target Click `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`); adding a 6th family requires one new `FamilyDefinition` + handler, and targeting another repo (`zod`/`jsoncpp`) requires updating AST/Docker/test adapters.
-  - *Regression subset & network:* Each task evaluates `5–6` targeted neighboring Click regressions (`26` total checks per batch) after establishing the full Click baseline suite in Step 1. Docker image builds (`environment/Dockerfile`) pull `python:3.12-slim`, clone Click `cf19179e`, and install `pytest==9.2.0`; once built, container grading reads only local manifests and scripts (note Harbor's default `NetworkPolicy` permits network access unless explicitly restricted).
+  - *Regression subset & network:* Each task evaluates `5–6` targeted neighboring Click regressions (`26` total checks per batch) after establishing the full Click baseline suite. Docker image builds (`environment/Dockerfile`) pull `python:3.12-slim`, clone Click `cf19179e`, and install `pytest==9.2.0`; once built, container grading reads only local manifests and scripts (note Harbor's default `NetworkPolicy` permits network access unless explicitly restricted).
 
 ---
 
 ## 6. Tools, Models, Reused Components & Current Status
 
-- **AI Development Tools Used:** Google Antigravity IDE/CLI with **Gemini 4 Hydrogen** (Steps 1–4 implementation, hardening, and cleanup packaging) and **OpenAI Codex** (Step 5 independent clean-room verification and corrective fixes recorded in [`STEP-05-AUDIT-REPORT.md`](STEP-05-AUDIT-REPORT.md)).
+- **AI Development Tooling Used:** IDE-integrated LLM coding assistant running **Gemini 4 Hydrogen** (pipeline implementation, hardening, and repository polish) alongside an independent **OpenAI CLI coding agent** (clean-room reproduction, security/integrity verification, and behavioral fixes recorded in [`docs/VERIFICATION-REPORT.md`](docs/VERIFICATION-REPORT.md)).
 - **Factory Runtime Generation Mode:** Deterministic `local-ast` (`model_id: none (local AST synthesizer)`). External runtime API credentials were **N/A** for the delivered batch; optional `GEMINI_API_KEY` / `GOOGLE_API_KEY` / `OPENAI_API_KEY` hooks in `factory/model_client.py` were not used during batch generation.
-- **Reused Components:** `pallets/click` `8.5.1` (`BSD-3-Clause`), `pytest` (`9.2.0` / `9.1.1`, `MIT`), `harbor` `0.25.0` (`Apache-2.0`) & Docker `29.10.1`, plus Track 1 static/batch helpers relocated under [`tools/`](tools/) (`check_package.py`, `check_batch.py`, `render_results.py`, `build_delivery.py`).
-- **Audit & Delivery Status:** Step 5 independent clean-room reproduction is **complete** ([`STEP-05-AUDIT-REPORT.md`](STEP-05-AUDIT-REPORT.md), [`runs/judge-final/batch-index.json`](runs/judge-final/batch-index.json)); only participant walkthrough video recording and portal submission remain.
+- **Reused Components:** `pallets/click` `8.5.1` (`BSD-3-Clause`), `pytest` (`9.2.0` / `9.1.1`, `MIT`), `harbor` `0.25.0` (`Apache-2.0`) & Docker `29.10.1`, plus Track 1 static/batch helpers under [`tools/`](tools/) (`check_package.py`, `check_batch.py`, `render_results.py`, `build_delivery.py`).
+- **Audit & Delivery Status:** Clean-room verification is **complete** ([`docs/VERIFICATION-REPORT.md`](docs/VERIFICATION-REPORT.md), [`runs/judge-final/batch-index.json`](runs/judge-final/batch-index.json), [`docs/Participant-Guide.pdf`](docs/Participant-Guide.pdf)); only participant walkthrough video recording and portal submission remain.

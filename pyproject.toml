@@ -31,8 +31,6 @@ exclude = [
     "audit-05",
     "evidence",
     "runs",
-    "step-05",
-    "Innodata-Track1-Antigravity-Kit",
     "tmp",
 ]
 
@@ -53,4 +51,4 @@ python_version = "3.11"
 warn_unused_configs = true
 disallow_untyped_defs = true
 check_untyped_defs = true
-exclude = "^(\\.venvs|audit-05|evidence|runs|step-05|Innodata-Track1-Antigravity-Kit)/"
+exclude = "^(\\.venvs|audit-05|evidence|runs)/"

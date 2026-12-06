@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
     "README.md",
     "TECHNICAL-EXPLANATION.md",
-    "STEP-05-AUDIT-REPORT.md",
     "factory",
     "tests",
     "tools",
@@ -21,15 +20,11 @@ SOURCES = (
     ".gitignore",
     ".env.example",
     ".github",
-    "step-05",
     "evidence",
-    "runs/step02-pilot-20261205-2056",
     "runs/step03-batch-20261205-2210",
-    "runs/judge-original",
     "runs/judge-final",
 )
 OPTIONAL_SOURCES = (
-    "Innodata-Track1-Antigravity-Kit/track1-kit/BUILD-CHECKLIST.md",
     "runs/step03-batch-20261205-2147",
     "runs/step03-batch-20261205-2150",
     "runs/step03-batch-20261205-2152",
@@ -50,7 +45,7 @@ def build(destination: Path) -> None:
                 raise ValueError(f"Unexpected symlink: {item}")
             if item.is_file() and not {"__pycache__", ".pytest_cache"}.intersection(item.parts):
                 paths.append(item)
-    for run in ("judge-original", "judge-final"):
+    for run in ("judge-final",):
         index = ROOT / "runs" / run / "batch-index.json"
         if len(json.loads(index.read_text(encoding="utf-8-sig"))["tasks"]) != 5:
             raise ValueError(f"Incomplete batch: {index}")

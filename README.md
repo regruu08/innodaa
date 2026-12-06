@@ -1,27 +1,51 @@
 # Click Coding Task Factory (Innodata Track 1)
 
-This factory inspects a pinned clean checkout of Pallets `click` (`8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and synthesizes standalone feature-development Harbor `0.25.0` benchmark packages in isolated Git worktrees. Each package bundles a solver specification (`instruction.md`), an isolated Docker environment (`environment/Dockerfile`), a reference implementation (`solution/feature.patch`), and offline `pytest` verification graded via Harbor `nop` (expected reward `0.0`) and `oracle` (`1.0`) runs.
+Automated benchmark-task factory that inspects a pinned clean checkout of Pallets `click` (`8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and synthesizes standalone Harbor `0.25.0` feature-development packages in isolated Git worktrees.
+The core factory (`factory/`) has **zero external runtime dependencies** (`dependencies = []`, standard library Python `>=3.11`) and separates deterministic `local-ast` generation (`--provider local`) from optional hardened HTTPS LLM hooks in [`factory/model_client.py`](factory/model_client.py).
+Each exported package bundles a self-contained solver prompt (`instruction.md`), an isolated Docker build (`environment/Dockerfile`), a unified reference patch (`solution/feature.patch`), and standalone `pytest` verification graded via Harbor `nop` (`0.0`) and `oracle` (`1.0`) container runs.
 
 ---
 
-## Submission Highlights (Verify First)
+## 30-Second Judge Quickstart
 
-- **Audited Final Batch Index (Archived):** [runs/judge-final/batch-index.json](runs/judge-final/batch-index.json) (5 packages, 10 raw Docker trials verified by [STEP-05-AUDIT-REPORT.md](STEP-05-AUDIT-REPORT.md)).
-- **Sample Final Task (`click-prompt-retry-limit`):** [instruction.md](runs/judge-final/packages/click-prompt-retry-limit/instruction.md) · [feature.patch](runs/judge-final/packages/click-prompt-retry-limit/solution/feature.patch) · [test_prompt_retry_limit.py](runs/judge-final/packages/click-prompt-retry-limit/tests/test_prompt_retry_limit.py)
-- **Architecture & Audit Docs:** [TECHNICAL-EXPLANATION.md](TECHNICAL-EXPLANATION.md) · [STEP-05-AUDIT-REPORT.md](STEP-05-AUDIT-REPORT.md) · [Participant-Guide.pdf](step-05/Participant-Guide.pdf)
+```mermaid
+flowchart LR
+  A["1. repo_inspector (Click AST & Novelty)"] --> B["2. synthesizer (Worktree Patch & Tests)"]
+  B --> C["3. packager (Harbor LF Bundle)"]
+  C --> D["4. harbor_runner (Docker nop & oracle)"]
+  D --> E["5. scorer (JUnit Integrity 0.0 / 1.0)"]
+```
 
-> [!IMPORTANT]
-> Commands running `check_batch.py` against `runs/judge-final/batch-index.json` validate the **archived** Step 5 Docker/Harbor outcomes on disk. Commands running `python -m factory generate` or `validate` execute **new** local synthesis and fresh Docker containers into a new `--out` directory.
+### Delivered Portfolio (`runs/judge-final/packages/`)
 
-### Quick Verify Archived Batch & Run One Fresh Local Task (PowerShell, after Setup)
+Verified offline and via Harbor `0.25.0` Linux Docker containers ([runs/judge-final/batch-index.json](runs/judge-final/batch-index.json); see [Verification Report](docs/VERIFICATION-REPORT.md)):
+
+| Task Package | New Behavior | Feature Tests (`nop` / `oracle`) | Regression Tests | `nop` Reward | `oracle` Reward |
+|---|---|---:|---:|---:|---:|
+| [`click-mutex-option-groups`](runs/judge-final/packages/click-mutex-option-groups/instruction.md) | Mutually exclusive & required option groups (`Option`, `Command.parse_args`) | `0/9` / `9/9` | `5/5` | [0.0](runs/judge-final/harbor/click-mutex-option-groups/nop/2026-12-06__10-12-35/click-mutex-option-groups__qtUFxNZ/result.json) | [1.0](runs/judge-final/harbor/click-mutex-option-groups/oracle/2026-12-06__10-13-38/click-mutex-option-groups__gsqnGdn/result.json) |
+| [`click-prompt-retry-limit`](runs/judge-final/packages/click-prompt-retry-limit/instruction.md) | Opt-in `max_attempts` retry budget for `click.prompt` | `0/5` / `5/5` | `5/5` | [0.0](runs/judge-final/harbor/click-prompt-retry-limit/nop/2026-12-06__10-14-44/click-prompt-retry-limit__piZ9ZYH/result.json) | [1.0](runs/judge-final/harbor/click-prompt-retry-limit/oracle/2026-12-06__10-15-37/click-prompt-retry-limit__kZfRqnm/result.json) |
+| [`click-group-help-sections`](runs/judge-final/packages/click-group-help-sections/instruction.md) | Ordered command sections with aligned descriptions in `Group --help` | `0/4` / `4/4` | `5/5` | [0.0](runs/judge-final/harbor/click-group-help-sections/nop/2026-12-06__10-16-50/click-group-help-sections__CKpaJgX/result.json) | [1.0](runs/judge-final/harbor/click-group-help-sections/oracle/2026-12-06__10-17-49/click-group-help-sections__TcdASD6/result.json) |
+| [`click-completion-ranking`](runs/judge-final/packages/click-completion-ranking/instruction.md) | Priority-ranked `CompletionItem` sorting in `ShellComplete` | `0/4` / `4/4` | `5/5` | [0.0](runs/judge-final/harbor/click-completion-ranking/nop/2026-12-06__10-18-55/click-completion-ranking__SGeB4CY/result.json) | [1.0](runs/judge-final/harbor/click-completion-ranking/oracle/2026-12-06__10-19-51/click-completion-ranking__C6Kjcan/result.json) |
+| [`click-choice-aliases`](runs/judge-final/packages/click-choice-aliases/instruction.md) | Alias-to-canonical normalization & collision checks in `click.Choice` | `0/4` / `4/4` | `6/6` | [0.0](runs/judge-final/harbor/click-choice-aliases/nop/2026-12-06__10-21-19/click-choice-aliases__rsbbGd2/result.json) | [1.0](runs/judge-final/harbor/click-choice-aliases/oracle/2026-12-06__10-22-18/click-choice-aliases__MYvo5tP/result.json) |
+
+### Run Tests & Verify the Delivered Batch (After Setup Below)
 
 ```powershell
-# Verify all 5 archived final packages and 10 trial XML/JSON records (runs offline, no Docker build needed)
-& ".\.venvs\harbor\Scripts\python.exe" ".\tools\check_batch.py" ".\runs\judge-final\batch-index.json"
+# Run factory unit tests, lint, formatting, and static type checks
+& ".\.venvs\harbor\Scripts\python.exe" -m pytest tests -v
+& ".\.venvs\harbor\Scripts\python.exe" -m ruff check .
+& ".\.venvs\harbor\Scripts\python.exe" -m ruff format --check .
+& ".\.venvs\harbor\Scripts\python.exe" -m mypy factory tests
 
-# Generate and Harbor-grade ONE fresh task in a new timestamped directory (requires Docker + sibling ..\click checkout)
-& ".\.venvs\harbor\Scripts\python.exe" -m factory generate --repo "..\click" --base cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --provider local --count 1 --out ".\runs\fresh-pilot"
+# Verify all 5 delivered packages and 10 raw Harbor XML/JSON trials (runs offline, no Docker build needed)
+& ".\.venvs\harbor\Scripts\python.exe" ".\tools\check_batch.py" ".\runs\judge-final\batch-index.json"
 ```
+
+- **Sample Final Task Files:** [instruction.md](runs/judge-final/packages/click-prompt-retry-limit/instruction.md) · [feature.patch](runs/judge-final/packages/click-prompt-retry-limit/solution/feature.patch) · [test_prompt_retry_limit.py](runs/judge-final/packages/click-prompt-retry-limit/tests/test_prompt_retry_limit.py)
+- **Core Documentation:** [Technical Explanation](TECHNICAL-EXPLANATION.md) · [Verification Report](docs/VERIFICATION-REPORT.md) · [Security & Hardening Addendum](docs/AUDIT.md) · [Participant Guide](docs/Participant-Guide.pdf)
+
+> [!IMPORTANT]
+> Running `check_batch.py` against `runs/judge-final/batch-index.json` validates the **archived** verified Docker/Harbor outcomes on disk. Running `python -m factory generate` or `validate` executes **new** local synthesis and fresh Docker containers into a new `--out` directory.
 
 ---
 
@@ -74,16 +98,16 @@ $harborPy = (Resolve-Path ".\.venvs\harbor\Scripts\python.exe").Path
 & ".\.venvs\harbor\Scripts\harbor.exe" --version
 ```
 
-### 3. Verify Repo Checks & Archived Final Batch
+### 3. Verify Repo Checks & Final Batch
 
 ```powershell
 # Factory unit tests, lint, formatting, and static type checks
 & $harborPy -m pytest tests -v
-& $harborPy -m ruff check factory tests tools
-& $harborPy -m ruff format --check factory tests tools
+& $harborPy -m ruff check .
+& $harborPy -m ruff format --check .
 & $harborPy -m mypy factory tests
 
-# Verify archived final batch (5 package identities, 10 raw JUnit/Harbor trials)
+# Verify delivered final batch (5 package identities, 10 raw JUnit/Harbor trials)
 & $harborPy ".\tools\check_batch.py" ".\runs\judge-final\batch-index.json"
 
 # Static layout/digest check on a single exported package (stdlib Python 3.11+)
@@ -102,7 +126,7 @@ Verified 5 package identities and 10 trial results against the test manifests.
 ```
 
 > [!NOTE]
-> `.gitignore` ignores transient `runs/*` while keeping `runs/judge-final/`, `runs/judge-original/`, `runs/step03-batch-20261205-2210/`, and `runs/step02-pilot-20261205-2056/` tracked so every judge and audit link resolves in a fresh clone.
+> `.gitignore` ignores transient `runs/*` while keeping `runs/judge-final/` and historical `runs/step03-batch-20261205-2210/` tracked so every judge and baseline comparison link resolves in a fresh clone.
 
 ---
 
@@ -158,8 +182,8 @@ harbor_py="$PWD/.venvs/harbor/bin/python"
 ".venvs/harbor/bin/harbor" --version
 
 "$harbor_py" -m pytest tests -v
-"$harbor_py" -m ruff check factory tests tools
-"$harbor_py" -m ruff format --check factory tests tools
+"$harbor_py" -m ruff check .
+"$harbor_py" -m ruff format --check .
 "$harbor_py" -m mypy factory tests
 "$harbor_py" "tools/check_batch.py" "runs/judge-final/batch-index.json"
 
@@ -181,5 +205,5 @@ Each package under `runs/judge-final/packages/<task_id>/` contains:
 - `tests/test.sh`, `tests/score_results.py`, `tests/test_*.py`, `tests/fail_to_pass.json`, `tests/pass_to_pass.json`: LF verifier outputting `/logs/verifier/step3-combined.xml`, `outcome-summary.json`, and `reward.txt`.
 
 **Reference Docs & Archived History:**
-- [Technical Explanation](TECHNICAL-EXPLANATION.md) · [Step 5 Audit Report](STEP-05-AUDIT-REPORT.md) · [Hardening Addendum](docs/AUDIT.md) · [Participant Guide](step-05/Participant-Guide.pdf)
-- Historical baseline (pre-Codex Steps 1–4): [Step 1](evidence/step-01/20261205-114800/STEP-01-REPORT.md) · [Step 2](evidence/step-02/20261205-2056/STEP-02-REPORT.md) · [Step 3 (Batch)](evidence/step-03/20261205-2210/STEP-03-REPORT.md) ([runs/step03-batch-20261205-2210](runs/step03-batch-20261205-2210)) · [Step 4](evidence/step-04/20261205-2314/STEP-04-REPORT.md)
+- [Technical Explanation](TECHNICAL-EXPLANATION.md) · [Verification Report](docs/VERIFICATION-REPORT.md) · [Security & Integrity Addendum](docs/AUDIT.md) · [Participant Guide](docs/Participant-Guide.pdf)
+- Historical Initial Baseline Archive: [Click Baseline Default Suite](evidence/step-01/20261205-114800/logs/05-click-pytest-default.log) · [Initial Mutex Mutation Log](evidence/step-02/20261205-2056/logs/07-negative-control-mutation.log) · [Initial Baseline Batch Index](evidence/step-03/20261205-2210/batch-index.json) ([runs/step03-batch-20261205-2210](runs/step03-batch-20261205-2210)) · [Prompt Retry Mutation Log](evidence/step-03/20261205-2210/logs/05-negative-control-prompt-retry.log)

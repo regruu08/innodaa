@@ -1,8 +1,0 @@
-[
-  "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
-  "tests/test_basic.py::test_choice_option",
-  "tests/test_basic.py::test_choice_argument_enum",
-  "tests/test_options.py::test_case_insensitive_choice",
-  "tests/test_options.py::test_case_insensitive_choice_returned_exactly",
-  "tests/test_options.py::test_missing_choice"
-]

@@ -1,6 +1,0 @@
-[
-  "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties",
-  "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled",
-  "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching",
-  "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority"
-]

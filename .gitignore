@@ -14,7 +14,5 @@ tmp/
 
 # Ignore transient runs while keeping audited submission and report-linked runs tracked.
 runs/*
-!runs/step02-pilot-20261205-2056/
 !runs/step03-batch-20261205-2210/
-!runs/judge-original/
 !runs/judge-final/
