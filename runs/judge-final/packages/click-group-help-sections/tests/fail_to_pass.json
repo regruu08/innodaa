@@ -1,0 +1,6 @@
+[
+  "tests/test_group_help_sections.py::test_group_help_renders_ordered_sections_and_unassigned",
+  "tests/test_group_help_sections.py::test_group_help_omits_empty_and_all_hidden_sections",
+  "tests/test_group_help_sections.py::test_group_help_unsectioned_preserves_single_commands_header",
+  "tests/test_group_help_sections.py::test_group_help_section_validation_errors"
+]

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-choice-aliases"
+    },
+    "trial_name": "click-choice-aliases__MYvo5tP",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-choice-aliases\\oracle\\2026-12-06__10-22-18",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3d1c165a-6fba-4ace-bc2d-f0d81d23fc89"
+}

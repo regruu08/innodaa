@@ -1,0 +1,126 @@
+{
+  "validated_at": "2026-12-06T10:17:35.849230+05:30",
+  "task_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-mutex-option-groups",
+  "static_check": {
+    "content_sha256": "36e692a4f31496a70e69f17ddd39fc95624aceb45aa8f23c3063cad63d518910",
+    "feature_ids": 9,
+    "regression_ids": 5,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "nop": {
+    "agent": "nop",
+    "command": [
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\harbor.exe",
+      "run",
+      "-p",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-mutex-option-groups",
+      "-a",
+      "nop",
+      "-k",
+      "1",
+      "-o",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop",
+      "--no-delete",
+      "-y"
+    ],
+    "returncode": 0,
+    "wall_sec": 55.38,
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop",
+    "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop\\2026-12-06__10-15-42\\result.json",
+    "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop\\2026-12-06__10-15-42\\click-mutex-option-groups__AXyQhA8",
+    "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop\\2026-12-06__10-15-42\\click-mutex-option-groups__AXyQhA8\\result.json",
+    "reward": 0.0,
+    "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop\\2026-12-06__10-15-42\\click-mutex-option-groups__AXyQhA8\\verifier\\outcome-summary.json",
+    "outcome_summary": {
+      "reward": 0.0,
+      "valid": true,
+      "feature_total": 9,
+      "feature_passed": 0,
+      "feature_failed": 9,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": "failed",
+        "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": "failed",
+        "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": "failed",
+        "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": "failed",
+        "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": "failed",
+        "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": "failed",
+        "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": "failed",
+        "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": "failed",
+        "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": "failed"
+      },
+      "regression_outcomes": {
+        "tests/test_options.py::test_multiple_required": "passed",
+        "tests/test_options.py::test_missing_required_flag": "passed",
+        "tests/test_options.py::test_missing_choice": "passed",
+        "tests/test_options.py::test_missing_envvar": "passed",
+        "tests/test_options.py::test_option_custom_class": "passed"
+      }
+    },
+    "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop\\2026-12-06__10-15-42\\click-mutex-option-groups__AXyQhA8\\verifier\\pytest-output.log",
+    "oracle_log_path": null,
+    "stdout_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:26 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 26s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop\\2026-\n12-06__10-15-42\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\nop\\2026-\n12-06__10-15-42`\n",
+    "stderr_tail": "fatal: bad revision 'HEAD'"
+  },
+  "oracle": {
+    "agent": "oracle",
+    "command": [
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\harbor.exe",
+      "run",
+      "-p",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-mutex-option-groups",
+      "-a",
+      "oracle",
+      "-k",
+      "1",
+      "-o",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle",
+      "--no-delete",
+      "-y"
+    ],
+    "returncode": 0,
+    "wall_sec": 63.51,
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle",
+    "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\2026-12-06__10-16-37\\result.json",
+    "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\2026-12-06__10-16-37\\click-mutex-option-groups__4KpKBvc",
+    "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\2026-12-06__10-16-37\\click-mutex-option-groups__4KpKBvc\\result.json",
+    "reward": 1.0,
+    "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\2026-12-06__10-16-37\\click-mutex-option-groups__4KpKBvc\\verifier\\outcome-summary.json",
+    "outcome_summary": {
+      "reward": 1.0,
+      "valid": true,
+      "feature_total": 9,
+      "feature_passed": 9,
+      "feature_failed": 0,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": "passed",
+        "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": "passed",
+        "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": "passed",
+        "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": "passed",
+        "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": "passed",
+        "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": "passed",
+        "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": "passed",
+        "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": "passed",
+        "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": "passed"
+      },
+      "regression_outcomes": {
+        "tests/test_options.py::test_multiple_required": "passed",
+        "tests/test_options.py::test_missing_required_flag": "passed",
+        "tests/test_options.py::test_missing_choice": "passed",
+        "tests/test_options.py::test_missing_envvar": "passed",
+        "tests/test_options.py::test_option_custom_class": "passed"
+      }
+    },
+    "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\2026-12-06__10-16-37\\click-mutex-option-groups__4KpKBvc\\verifier\\pytest-output.log",
+    "oracle_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\2026-12-06__10-16-37\\click-mutex-option-groups__4KpKBvc\\agent\\oracle.txt",
+    "stdout_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:34 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 34s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\20\n26-12-06__10-16-37\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle\\20\n26-12-06__10-16-37`\n",
+    "stderr_tail": "fatal: bad revision 'HEAD'"
+  }
+}

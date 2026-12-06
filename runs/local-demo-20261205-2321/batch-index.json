@@ -1,9 +1,0 @@
-{
-  "tasks": [
-    {
-      "package": "packages/click-mutex-option-groups",
-      "nop": "harbor/click-mutex-option-groups/nop/2026-12-05__23-21-37/click-mutex-option-groups__zEoXZgo/result.json",
-      "oracle": "harbor/click-mutex-option-groups/oracle/2026-12-05__23-22-56/click-mutex-option-groups__VvVYudA/result.json"
-    }
-  ]
-}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\python.exe",
+    ".agents/skills/innodata-harbor-batch/scripts/check_batch.py",
+    "runs/judge-final/batch-index.json"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\preflight extracted",
+  "started": "2026-12-06T10:24:39.400981+05:30",
+  "exit": 0,
+  "seconds": 2.237
+}

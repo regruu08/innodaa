@@ -1,0 +1,105 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\click
+configfile: pyproject.toml
+testpaths: tests
+collected 33459 items / 31000 deselected / 2459 selected
+
+tests\test_abort_interrupt.py ........                                   [  0%]
+tests\test_arguments.py ................................................ [  2%]
+....................................................................     [  5%]
+tests\test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests\test_chain.py ...............x                                     [ 10%]
+tests\test_command_decorators.py .........                               [ 10%]
+tests\test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests\test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests\test_context.py ..............................                     [ 23%]
+tests\test_custom_classes.py ......                                      [ 23%]
+tests\test_defaults.py ..............................................    [ 25%]
+tests\test_deprecations.py ............................                  [ 26%]
+tests\test_exceptions\test_FileError.py .                                [ 26%]
+tests\test_formatting.py .....................................           [ 27%]
+tests\test_imports.py .                                                  [ 27%]
+tests\test_info_dict.py ......................................           [ 29%]
+tests\test_normalization.py ...                                          [ 29%]
+tests\test_options.py .................................................. [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests\test_parser.py .......                                             [ 57%]
+tests\test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 59%]
+tests\test_stream_lifecycle.py ........................                  [ 60%]
+tests\test_termui.py .................................................ss [ 62%]
+..........................ssss................................ssssssssss [ 65%]
+ss...................................................................... [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests\test_testing.py ..................................ssss.ssssss      [ 73%]
+tests\test_types\test_Choice.py .                                        [ 74%]
+tests\test_types\test_File.py ..                                         [ 74%]
+tests\test_types\test_FloatRange.py ........                             [ 74%]
+tests\test_types\test_FuncParamType.py ..                                [ 74%]
+tests\test_types\test_IntRange.py ..............                         [ 75%]
+tests\test_types\test_ParamType.py ..                                    [ 75%]
+tests\test_types\test_Path.py .s.s.....                                  [ 75%]
+tests\test_types\test_convert_type.py ..............................     [ 76%]
+tests\test_utils\test_KeepOpenFile.py .                                  [ 76%]
+tests\test_utils\test_LazyFile.py .                                      [ 76%]
+tests\test_utils\test__detect_program_name.py ......                     [ 77%]
+tests\test_utils\test__expand_args.py .                                  [ 77%]
+tests\test_utils\test_confirm.py ..                                      [ 77%]
+tests\test_utils\test_echo.py .....s                                     [ 77%]
+tests\test_utils\test_echo_via_pager.py ssssssssssssssssssssssssssssssss [ 78%]
+sssssssssssssssssssssssssssss                                            [ 79%]
+tests\test_utils\test_format_filename.py .                               [ 79%]
+tests\test_utils\test_make_default_short_help.py ....................... [ 80%]
+.............                                                            [ 81%]
+tests\test_utils\test_open_file.py ......sssss                           [ 81%]
+tests\test_utils\test_prompt.py ...sssss.                                [ 82%]
+tests\test_utils\test_sentinel.py ..........                             [ 82%]
+tests\test_utils\test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [2] tests\test_termui.py:302: No style on Windows.
+SKIPPED [1] tests\test_termui.py:424: No sed on Windows.
+SKIPPED [1] tests\test_termui.py:430: No sed on Windows.
+SKIPPED [2] tests\test_termui.py:451: No sed on Windows.
+SKIPPED [5] tests\test_termui.py:709: Exercises the pipe pager path; Windows uses _tempfilepager.
+SKIPPED [2] tests\test_termui.py:751: Exercises the pipe pager path; Windows uses _tempfilepager.
+SKIPPED [4] tests\test_termui.py:776: The fake pager is a shell script.
+SKIPPED [1] tests\test_termui.py:805: The fake pager is a shell script.
+SKIPPED [1] tests\test_testing.py:635: fd capture not supported on Windows
+SKIPPED [1] tests\test_testing.py:652: fd capture not supported on Windows
+SKIPPED [1] tests\test_testing.py:678: fd capture not supported on Windows
+SKIPPED [1] tests\test_testing.py:724: fd capture not supported on Windows
+SKIPPED [1] tests\test_testing.py:758: fd capture not supported on Windows
+SKIPPED [1] tests\test_testing.py:782: fd capture not supported on Windows
+SKIPPED [4] tests\test_testing.py:805: fd capture not supported on Windows
+SKIPPED [1] tests\test_types\test_Path.py:50: The current OS or FS doesn't support symlinks.
+SKIPPED [1] tests\test_types\test_Path.py:158: Filepath syntax differences.
+SKIPPED [1] tests\test_utils\test_echo.py:91: Test too complex to make work windows.
+SKIPPED [60] tests\test_utils\test_echo_via_pager.py:55: Different behavior on windows.
+SKIPPED [1] tests\test_utils\test_echo_via_pager.py:193: Different behavior on windows.
+SKIPPED [4] tests\test_utils\test_open_file.py:83: os.chmod() is not fully supported on Windows.
+SKIPPED [1] tests\test_utils\test_open_file.py:100: os.stat() is not fully supported on Windows.
+SKIPPED [1] tests\test_utils\test_prompt.py:43: Different behavior on windows.
+SKIPPED [4] tests\test_utils\test_prompt.py:60: Different behavior on windows.
+XFAIL tests/test_chain.py::test_group_chaining
+======= 2356 passed, 102 skipped, 31000 deselected, 1 xfailed in 22.86s =======

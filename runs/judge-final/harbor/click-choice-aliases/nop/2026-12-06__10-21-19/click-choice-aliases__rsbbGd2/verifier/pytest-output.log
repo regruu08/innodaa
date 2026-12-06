@@ -1,0 +1,95 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical FAILED [ 10%]
+tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum FAILED [ 20%]
+tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error FAILED [ 30%]
+tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs FAILED [ 40%]
+tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message PASSED [ 50%]
+tests/test_basic.py::test_choice_option PASSED                           [ 60%]
+tests/test_basic.py::test_choice_argument_enum PASSED                    [ 70%]
+tests/test_options.py::test_case_insensitive_choice PASSED               [ 80%]
+tests/test_options.py::test_case_insensitive_choice_returned_exactly PASSED [ 90%]
+tests/test_options.py::test_missing_choice PASSED                        [100%]
+
+=================================== FAILURES ===================================
+________ test_choice_aliases_resolve_to_canonical_and_accept_canonical _________
+
+    def test_choice_aliases_resolve_to_canonical_and_accept_canonical() -> None:
+        """Declared aliases convert to canonical choice while canonical inputs stay valid."""
+    
+        @click.command()
+        @click.option(
+            "--format",
+            "fmt",
+>           type=click.Choice(["json", "yaml"], aliases={"j": "json", "y": "yaml"}),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            required=True,
+        )
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+
+tests/test_choice_aliases.py:20: TypeError
+____________ test_choice_aliases_respect_case_sensitivity_and_enum _____________
+
+    def test_choice_aliases_respect_case_sensitivity_and_enum() -> None:
+        """Case-insensitive mode matches aliases case-insensitively and supports Enum targets."""
+    
+        class Color(enum.Enum):
+            RED = "red"
+            GREEN = "green"
+    
+        @click.command()
+        @click.option(
+            "--color",
+>           type=click.Choice(
+                [Color.RED, Color.GREEN],
+                case_sensitive=False,
+                aliases={"r": Color.RED, "g": Color.GREEN},
+            ),
+            required=True,
+        )
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+
+tests/test_choice_aliases.py:46: TypeError
+_________ test_choice_aliases_reject_unknown_input_with_standard_error _________
+
+    def test_choice_aliases_reject_unknown_input_with_standard_error() -> None:
+        """Unknown input fails via standard invalid-choice UsageError (exit 2)."""
+    
+        @click.command()
+        @click.option(
+            "--format",
+            "fmt",
+>           type=click.Choice(["json", "yaml"], aliases={"j": "json"}),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+
+tests/test_choice_aliases.py:69: TypeError
+___________ test_choice_aliases_reject_invalid_or_colliding_configs ____________
+
+    def test_choice_aliases_reject_invalid_or_colliding_configs() -> None:
+        """Invalid targets, canonical collisions, empty keys, and casefold duplicates raise ValueError."""
+        with pytest.raises(ValueError):
+>           click.Choice(["json", "yaml"], aliases={"x": "xml"})
+E           TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'
+
+tests/test_choice_aliases.py:83: TypeError
+==================================== PASSES ====================================
+------------ generated xml file: /logs/verifier/step3-combined.xml -------------
+=========================== short test summary info ============================
+PASSED tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message
+PASSED tests/test_basic.py::test_choice_option
+PASSED tests/test_basic.py::test_choice_argument_enum
+PASSED tests/test_options.py::test_case_insensitive_choice
+PASSED tests/test_options.py::test_case_insensitive_choice_returned_exactly
+PASSED tests/test_options.py::test_missing_choice
+FAILED tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical
+FAILED tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum
+FAILED tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error
+FAILED tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs
+========================= 4 failed, 6 passed in 0.80s ==========================

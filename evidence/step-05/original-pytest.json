@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\.venvs\\harbor\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_scorer.py",
+    "-v"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T00:01:46.170277+05:30",
+  "exit": 1,
+  "seconds": 0.269
+}

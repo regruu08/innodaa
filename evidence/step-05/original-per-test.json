@@ -1,0 +1,637 @@
+[
+  {
+    "name": "click-mutex-option-groups",
+    "package_content_sha256": "188cf9a3741566fb1c04e74a334affb98aeb5dc52fcf7ebb5714c87420689fee",
+    "harbor_task_checksum": "dd15d17a38b7d20d573e5fbeffe2c5f44dabc0b39f33ec4c79eb106f416f64bd",
+    "trials": {
+      "nop": {
+        "id": "6523e708-8978-4137-99f1-a8b2c1b11d00",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-mutex-option-groups/nop/2026-12-05__22-10-08/click-mutex-option-groups__QHZvRPN/result.json",
+        "junit_sha256": "eab6e6c5bfaf0c75259a1956a855531faf3b489f4a645273dbe57651ac1ad4cf",
+        "reward": 0.0,
+        "observations": {
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'",
+            "explanation": [
+              "E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'"
+            ]
+          },
+          "tests/test_options.py::test_multiple_required": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_required_flag": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_choice": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_envvar": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_option_custom_class": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      },
+      "oracle": {
+        "id": "33e7a26a-937d-4ea3-9c3a-cd148caaba44",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-mutex-option-groups/oracle/2026-12-05__22-10-50/click-mutex-option-groups__Pbjee4E/result.json",
+        "junit_sha256": "c5e253bf719334e2aa40bc36bfbff68fd4571b451851dd410792981ab82f2719",
+        "reward": 1.0,
+        "observations": {
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_multiple_required": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_required_flag": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_choice": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_envvar": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_option_custom_class": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "click-prompt-retry-limit",
+    "package_content_sha256": "e5b968566bd49e2331c866a5ae29cf40e31d671e3189f55870b6f6cb8e87f77a",
+    "harbor_task_checksum": "c27bb700756f0b3704f07623167c24628c1a8fe3da9f6f4e9318caeed9724553",
+    "trials": {
+      "nop": {
+        "id": "0206a0f7-d31f-4d43-bb05-335078367f53",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-prompt-retry-limit/nop/2026-12-05__22-11-43/click-prompt-retry-limit__nbM6TvH/result.json",
+        "junit_sha256": "2b00abc92585b25987727dc96e79d34e7fafbba15b5c35f4980594a2e77ce9ca",
+        "reward": 0.0,
+        "observations": {
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.exit_code",
+            "explanation": [
+              "E        +  where 1 = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.exit_code"
+            ]
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "assert 0 == 2\n +  where 0 = <built-in method count of str object at 0x72e306add290>('Count:')\n +    where <built-in method count of str object at 0x72e306add290> = ''.count\n +      where '' = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.output",
+            "explanation": [
+              "E        +      where '' = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.output"
+            ]
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.exit_code",
+            "explanation": [
+              "E        +  where 1 = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.exit_code"
+            ]
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.exit_code",
+            "explanation": [
+              "E        +  where 1 = <Result TypeError(\"prompt() got an unexpected keyword argument 'max_attempts'\")>.exit_code"
+            ]
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: prompt() got an unexpected keyword argument 'max_attempts'",
+            "explanation": [
+              "E               TypeError: prompt() got an unexpected keyword argument 'max_attempts'"
+            ]
+          },
+          "tests/test_utils/test_prompt.py::test_prompt_cast_default": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_utils/test_prompt.py::test_prompts_eof": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_termui.py::test_choices_list_in_prompt": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      },
+      "oracle": {
+        "id": "b24886bd-cf61-4ea7-9764-880ffd94e8bd",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-prompt-retry-limit/oracle/2026-12-05__22-12-23/click-prompt-retry-limit__ppMrA4M/result.json",
+        "junit_sha256": "bf038d478a0c2629ccdefdbd9a0751a8c70293bd3ad4280e2ba0ccce400b2327",
+        "reward": 1.0,
+        "observations": {
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_utils/test_prompt.py::test_prompt_cast_default": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_utils/test_prompt.py::test_prompts_eof": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_termui.py::test_choices_list_in_prompt": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "click-group-help-sections",
+    "package_content_sha256": "aff4a55c16280714b23ca5ad9dd45b9af92cb814ba54e002660af78d4f89ff3d",
+    "harbor_task_checksum": "12449fd25c0e4457a641213e79a68969b2167bd6ebde68bb0bc3f4b5210c4ddd",
+    "trials": {
+      "nop": {
+        "id": "4fbeb4e8-b747-4199-ad7b-bd8fb7060a19",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-group-help-sections/nop/2026-12-05__22-13-16/click-group-help-sections__ru9zsNu/result.json",
+        "junit_sha256": "805cc0f329a0db766cdc1fb034c4cb393e34d93f70da3c8de6b73f5c98c200b7",
+        "reward": 0.0,
+        "observations": {
+          "tests/test_group_help_sections.py::test_group_help_renders_ordered_sections_and_unassigned": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Command.__init__() got an unexpected keyword argument 'section_order'",
+            "explanation": [
+              "E       TypeError: Command.__init__() got an unexpected keyword argument 'section_order'"
+            ]
+          },
+          "tests/test_group_help_sections.py::test_group_help_omits_empty_and_all_hidden_sections": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Command.__init__() got an unexpected keyword argument 'section_order'",
+            "explanation": [
+              "E       TypeError: Command.__init__() got an unexpected keyword argument 'section_order'"
+            ]
+          },
+          "tests/test_group_help_sections.py::test_group_help_unsectioned_preserves_single_commands_header": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Command.__init__() got an unexpected keyword argument 'section_order'",
+            "explanation": [
+              "E       TypeError: Command.__init__() got an unexpected keyword argument 'section_order'"
+            ]
+          },
+          "tests/test_group_help_sections.py::test_group_help_section_validation_errors": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Command.__init__() got an unexpected keyword argument 'section'",
+            "explanation": [
+              "E           TypeError: Command.__init__() got an unexpected keyword argument 'section'"
+            ]
+          },
+          "tests/test_formatting.py::test_basic_functionality": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_formatting.py::test_wrapping_long_options_strings": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_formatting.py::test_wrapping_long_command_name": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_commands.py::test_auto_shorthelp": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_commands.py::test_group_add_command_name": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      },
+      "oracle": {
+        "id": "6c1fd6ba-2a7e-48d9-a499-256add127f0b",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-group-help-sections/oracle/2026-12-05__22-13-53/click-group-help-sections__rv2jUAT/result.json",
+        "junit_sha256": "f5737fdaf66967a68065f7bb2e374da8f0acdf790b8f1b695a1fc837b690b0e0",
+        "reward": 1.0,
+        "observations": {
+          "tests/test_group_help_sections.py::test_group_help_renders_ordered_sections_and_unassigned": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_group_help_sections.py::test_group_help_omits_empty_and_all_hidden_sections": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_group_help_sections.py::test_group_help_unsectioned_preserves_single_commands_header": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_group_help_sections.py::test_group_help_section_validation_errors": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_formatting.py::test_basic_functionality": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_formatting.py::test_wrapping_long_options_strings": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_formatting.py::test_wrapping_long_command_name": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_commands.py::test_auto_shorthelp": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_commands.py::test_group_add_command_name": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "click-completion-ranking",
+    "package_content_sha256": "1d1480adc679aaed5218d5295b78d7e6bfe1aa698ba043c94a6166594f677b28",
+    "harbor_task_checksum": "a1ea15be4baa7fb4141d48ea6b62da0496356d66ebf67efd171b48b32773a9ed",
+    "trials": {
+      "nop": {
+        "id": "430f0c86-c5ce-4bc8-9f52-34f623f58627",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-completion-ranking/nop/2026-12-05__22-14-41/click-completion-ranking__keMdkXu/result.json",
+        "junit_sha256": "72e4c186e7bdff616940a36977a0cc8103502bdacb6b3188add30b198fdd08c1",
+        "reward": 0.0,
+        "observations": {
+          "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'",
+            "explanation": [
+              "E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'"
+            ]
+          },
+          "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'",
+            "explanation": [
+              "E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'"
+            ]
+          },
+          "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'",
+            "explanation": [
+              "E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'"
+            ]
+          },
+          "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "Failed: DID NOT RAISE TypeError",
+            "explanation": [
+              "E       Failed: DID NOT RAISE TypeError"
+            ]
+          },
+          "tests/test_shell_completion.py::test_command": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_group": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_chained": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_completion_item_data": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_add_completion_class": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      },
+      "oracle": {
+        "id": "c1b9a037-e207-441f-84b9-54604a11b2d6",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-completion-ranking/oracle/2026-12-05__22-15-19/click-completion-ranking__hyLZbNe/result.json",
+        "junit_sha256": "3062054f406c84a5d351369625dc6749710a4f23062582d78e2627ac32402991",
+        "reward": 1.0,
+        "observations": {
+          "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_command": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_group": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_chained": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_completion_item_data": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_shell_completion.py::test_add_completion_class": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "click-choice-aliases",
+    "package_content_sha256": "59c0b8bbdb7abfeed1581c7d520aee6ff34304c8f2c81be5ca7222ba41da46b5",
+    "harbor_task_checksum": "343fd243f26bf5a7295d09d2be0c681f7fb95a02505d395d8cd33c5604127bdc",
+    "trials": {
+      "nop": {
+        "id": "b52d9020-88f5-454e-8973-9d21a1c953d6",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-choice-aliases/nop/2026-12-05__22-16-09/click-choice-aliases__YFiFTkW/result.json",
+        "junit_sha256": "63f739ef1cf1b43f95bd64d39510b6db4662608974566dc2b93ebd95bdcb7235",
+        "reward": 0.0,
+        "observations": {
+          "tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'",
+            "explanation": [
+              "E       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'"
+            ]
+          },
+          "tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'",
+            "explanation": [
+              "E       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'"
+            ]
+          },
+          "tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'",
+            "explanation": [
+              "E       TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'"
+            ]
+          },
+          "tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs": {
+            "group": "feature",
+            "outcome": "failed",
+            "message": "TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'",
+            "explanation": [
+              "E           TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'"
+            ]
+          },
+          "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_basic.py::test_choice_option": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_basic.py::test_choice_argument_enum": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_case_insensitive_choice": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_case_insensitive_choice_returned_exactly": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_choice": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      },
+      "oracle": {
+        "id": "7ed0cc60-5e92-455c-bef7-2ad7e2d312e6",
+        "result": "../../../runs/step03-batch-20261205-2210/harbor/click-choice-aliases/oracle/2026-12-05__22-16-50/click-choice-aliases__7bhU9t2/result.json",
+        "junit_sha256": "b7928beffeed88a452c850dda2322d96f951948b4487dacd5805d2da09ffa3d2",
+        "reward": 1.0,
+        "observations": {
+          "tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs": {
+            "group": "feature",
+            "outcome": "passed"
+          },
+          "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_basic.py::test_choice_option": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_basic.py::test_choice_argument_enum": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_case_insensitive_choice": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_case_insensitive_choice_returned_exactly": {
+            "group": "regression",
+            "outcome": "passed"
+          },
+          "tests/test_options.py::test_missing_choice": {
+            "group": "regression",
+            "outcome": "passed"
+          }
+        }
+      }
+    }
+  }
+]

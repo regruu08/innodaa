@@ -1,0 +1,27 @@
+{
+  "click-mutex-option-groups": [
+    "instruction.md",
+    "solution/feature.patch",
+    "tests/score_results.py",
+    "tests/test.sh",
+    "tests/test_mutex_groups.py"
+  ],
+  "click-prompt-retry-limit": [
+    "tests/score_results.py",
+    "tests/test.sh"
+  ],
+  "click-group-help-sections": [
+    "solution/feature.patch",
+    "tests/score_results.py",
+    "tests/test.sh",
+    "tests/test_group_help_sections.py"
+  ],
+  "click-completion-ranking": [
+    "tests/score_results.py",
+    "tests/test.sh"
+  ],
+  "click-choice-aliases": [
+    "tests/score_results.py",
+    "tests/test.sh"
+  ]
+}

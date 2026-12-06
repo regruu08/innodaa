@@ -1,0 +1,9 @@
+C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\project\.agents\skills\innodata-harbor-batch\scripts\check_batch.py:67: DeprecationWarning: Task.checksum will be deprecated soon. Use TrialLock.task.digest from the trial lock when you need the task content hash.
+  return task.name, task.checksum
+fatal: bad revision 'HEAD'
+click-mutex-option-groups: 9 feature IDs, 5 regression IDs, nop=0, oracle=1
+click-prompt-retry-limit: 5 feature IDs, 5 regression IDs, nop=0, oracle=1
+click-group-help-sections: 4 feature IDs, 5 regression IDs, nop=0, oracle=1
+click-completion-ranking: 4 feature IDs, 5 regression IDs, nop=0, oracle=1
+click-choice-aliases: 4 feature IDs, 6 regression IDs, nop=0, oracle=1
+Verified 5 package identities and 10 trial results against the test manifests.

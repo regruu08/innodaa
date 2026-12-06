@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe",
+    "../logs/package_probe.py",
+    "runs/judge-final/packages/click-mutex-option-groups"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:28:33.222168+05:30",
+  "exit": 0,
+  "seconds": 0.75
+}

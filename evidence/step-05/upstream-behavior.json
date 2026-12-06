@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "../logs/probe_click.py",
+    "upstream"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:12:31.851882+05:30",
+  "exit": 0,
+  "seconds": 8.771
+}

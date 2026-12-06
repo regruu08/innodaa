@@ -12,8 +12,7 @@ tmp/
 .env.*
 !.env.example
 
-# Ignore scratch runs while preserving delivered evidence runs linked by README/reports.
+# Ignore transient runs while keeping audited submission and report-linked runs tracked.
 runs/*
-!runs/step02-pilot-20261205-2056/
 !runs/step03-batch-20261205-2210/
-!runs/local-demo-20261205-2321/
+!runs/judge-final/

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-prompt-retry-limit"
+    },
+    "trial_name": "click-prompt-retry-limit__kZfRqnm",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fc7ac3db-f785-44e8-adae-f1d19cdea654"
+}

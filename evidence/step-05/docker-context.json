@@ -1,0 +1,11 @@
+{
+  "command": [
+    "docker",
+    "context",
+    "show"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T00:02:59.654882+05:30",
+  "exit": 0,
+  "seconds": 0.4
+}

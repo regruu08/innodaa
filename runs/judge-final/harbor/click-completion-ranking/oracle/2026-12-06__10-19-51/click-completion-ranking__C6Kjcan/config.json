@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-completion-ranking"
+    },
+    "trial_name": "click-completion-ranking__C6Kjcan",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-completion-ranking\\oracle\\2026-12-06__10-19-51",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3cece61a-c0a3-4d14-b1e9-f92c924330cf"
+}

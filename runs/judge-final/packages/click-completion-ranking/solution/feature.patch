@@ -1,0 +1,62 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..59dd072 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -83,18 +83,22 @@ class CompletionItem(t.Generic[_ValueT_co]):
+         shell support could use it.
+     """
+ 
+-    __slots__ = ("value", "type", "help", "_info")
++    __slots__ = ("value", "type", "help", "priority", "_info")
+ 
+     def __init__(
+         self,
+         value: _ValueT_co,
+         type: str = "plain",
+         help: str | None = None,
++        priority: int = 0,
+         **kwargs: t.Any,
+     ) -> None:
+         self.value: _ValueT_co = value
+         self.type: str = type
+         self.help: str | None = help
++        if isinstance(priority, bool) or not isinstance(priority, int):
++            raise TypeError("'priority' must be an int.")
++        self.priority: int = priority
+         self._info = kwargs
+ 
+     def __getattr__(self, name: str) -> t.Any:
+@@ -302,6 +306,7 @@ class ShellComplete:
+     ctx_args: cabc.MutableMapping[str, t.Any]
+     prog_name: str
+     complete_var: str
++    rank_by_priority: bool
+ 
+     def __init__(
+         self,
+@@ -309,11 +314,13 @@ class ShellComplete:
+         ctx_args: cabc.MutableMapping[str, t.Any],
+         prog_name: str,
+         complete_var: str,
++        rank_by_priority: bool = False,
+     ) -> None:
+         self.cli = cli
+         self.ctx_args = ctx_args
+         self.prog_name = prog_name
+         self.complete_var = complete_var
++        self.rank_by_priority = bool(rank_by_priority)
+ 
+     @property
+     def func_name(self) -> str:
+@@ -362,7 +369,10 @@ class ShellComplete:
+         """
+         ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+-        return obj.shell_complete(ctx, incomplete)
++        items = obj.shell_complete(ctx, incomplete)
++        if self.rank_by_priority:
++            return sorted(items, key=lambda item: -item.priority)
++        return items
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+         """Format a completion item into the form recognized by the

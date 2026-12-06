@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\python.exe",
+    "-m",
+    "factory",
+    "generate",
+    "--repo",
+    "../click",
+    "--base",
+    "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "--provider",
+    "local",
+    "--count",
+    "6",
+    "--out",
+    "../bad-count",
+    "--no-run-harbor"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:13:31.881775+05:30",
+  "exit": 2,
+  "seconds": 2.417
+}

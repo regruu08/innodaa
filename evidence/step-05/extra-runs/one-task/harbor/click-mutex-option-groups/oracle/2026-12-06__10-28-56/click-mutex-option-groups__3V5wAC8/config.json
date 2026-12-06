@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\one task audit\\packages\\click-mutex-option-groups"
+    },
+    "trial_name": "click-mutex-option-groups__3V5wAC8",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\one task audit\\harbor\\click-mutex-option-groups\\oracle\\2026-12-06__10-28-56",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "cb07daaa-c320-4d8d-a216-a1cd72f96f91"
+}

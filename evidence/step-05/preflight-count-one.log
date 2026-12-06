@@ -1,0 +1,17 @@
+{
+  "requested_count": 1,
+  "generated_count": 1,
+  "accepted_count": 1,
+  "elapsed_sec": 210.39,
+  "out_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\one task audit",
+  "manifest": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\one task audit\\run_manifest.json",
+  "packages": [
+    {
+      "task_id": "click-mutex-option-groups",
+      "status": "ACCEPTED",
+      "content_sha256": "36e692a4f31496a70e69f17ddd39fc95624aceb45aa8f23c3063cad63d518910",
+      "feature_ids": 9,
+      "regression_ids": 5
+    }
+  ]
+}

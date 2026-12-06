@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\python.exe",
+    "-m",
+    "factory",
+    "validate",
+    "--task",
+    "runs/judge-final/packages/click-mutex-option-groups",
+    "--out",
+    "../validate-final-mutex"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:15:36.166276+05:30",
+  "exit": 0,
+  "seconds": 119.844
+}

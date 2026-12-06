@@ -1,0 +1,196 @@
+{
+  "elapsed_sec": 121.52,
+  "blueprint": {
+    "task_id": "click-prompt-retry-limit",
+    "dimension": "interactive-prompt-retry-budget",
+    "title": "Opt-In Retry Attempt Budget (`max_attempts`) on click.prompt",
+    "cli_example": "@click.command()\ndef cmd():\n    val = click.prompt('Count', type=int, max_attempts=2)\n    click.echo(val)",
+    "expected_behavior": "`click.prompt(..., max_attempts=N)` caps failed conversion or confirmation-mismatch attempts at `N`, raising `click.Abort` after the Nth invalid input without prompting again.",
+    "edge_case": "Succeeds on the final allowed attempt; `max_attempts=1` aborts immediately on first error; `max_attempts <= 0` or `bool` raises `ValueError`; `max_attempts=None` keeps legacy infinite loop.",
+    "preserved_behavior": "Default `click.prompt` retries, `default` round-trip validation, EOF abort, and `click.confirm` remain unchanged.",
+    "target_files": [
+      "src/click/termui.py"
+    ],
+    "regression_targets": [
+      "tests/test_utils/test_prompt.py::test_prompt_cast_default",
+      "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type",
+      "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type",
+      "tests/test_utils/test_prompt.py::test_prompts_eof",
+      "tests/test_termui.py::test_choices_list_in_prompt"
+    ],
+    "requirement_to_tests": {
+      "REQ-1 (Accepts valid input up to final attempt)": [
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt"
+      ],
+      "REQ-2 (Aborts on budget exhaustion without extra read)": [
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid"
+      ],
+      "REQ-3 (Confirmation mismatch & eager budget validation)": [
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values"
+      ]
+    },
+    "novelty": {
+      "keywords": [
+        "max_attempts",
+        "retry_budget",
+        "max_retries"
+      ],
+      "base_hits": {},
+      "upstream_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "upstream_hits": {},
+      "changelog_hits": [],
+      "is_novel": true,
+      "summary": "No matching symbols or rules found at base commit, CHANGES.md, or upstream HEAD."
+    },
+    "symbol_locations": {
+      "src/click/termui.py:_readline_prompt": {
+        "file_path": "src/click/termui.py",
+        "symbol": "_readline_prompt",
+        "start_line": 85,
+        "end_line": 105
+      },
+      "src/click/termui.py:_build_prompt": {
+        "file_path": "src/click/termui.py",
+        "symbol": "_build_prompt",
+        "start_line": 108,
+        "end_line": 125
+      },
+      "src/click/termui.py:prompt": {
+        "file_path": "src/click/termui.py",
+        "symbol": "prompt",
+        "start_line": 168,
+        "end_line": 286
+      }
+    }
+  },
+  "static_check": {
+    "content_sha256": "89ce6e9de6d3e2c9ddac50bc09d5bcb3ad57acac410b2fa78ad1cb075748bb0f",
+    "feature_ids": 5,
+    "regression_ids": 5,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "attempt": {
+    "attempt": 2,
+    "task_id": "click-prompt-retry-limit",
+    "dimension": "interactive-prompt-retry-budget",
+    "generation_mode": "local-ast",
+    "model_id": "none (local AST synthesizer)",
+    "status": "ACCEPTED",
+    "reason": "Nop=0.0 (all features fail, all regressions pass) and Oracle=1.0 (all pass).",
+    "package_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-prompt-retry-limit",
+    "content_sha256": "89ce6e9de6d3e2c9ddac50bc09d5bcb3ad57acac410b2fa78ad1cb075748bb0f",
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "errors": []
+  },
+  "nop": {
+    "agent": "nop",
+    "command": [
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\harbor.exe",
+      "run",
+      "-p",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-prompt-retry-limit",
+      "-a",
+      "nop",
+      "-k",
+      "1",
+      "-o",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\nop",
+      "--no-delete",
+      "-y"
+    ],
+    "returncode": 0,
+    "wall_sec": 52.11,
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\nop",
+    "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\nop\\2026-12-06__10-14-44\\result.json",
+    "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\nop\\2026-12-06__10-14-44\\click-prompt-retry-limit__piZ9ZYH",
+    "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\nop\\2026-12-06__10-14-44\\click-prompt-retry-limit__piZ9ZYH\\result.json",
+    "reward": 0.0,
+    "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\nop\\2026-12-06__10-14-44\\click-prompt-retry-limit__piZ9ZYH\\verifier\\outcome-summary.json",
+    "outcome_summary": {
+      "reward": 0.0,
+      "valid": true,
+      "feature_total": 5,
+      "feature_passed": 0,
+      "feature_failed": 5,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": "failed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": "failed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": "failed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": "failed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": "failed"
+      },
+      "regression_outcomes": {
+        "tests/test_utils/test_prompt.py::test_prompt_cast_default": "passed",
+        "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": "passed",
+        "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": "passed",
+        "tests/test_utils/test_prompt.py::test_prompts_eof": "passed",
+        "tests/test_termui.py::test_choices_list_in_prompt": "passed"
+      }
+    },
+    "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\nop\\2026-12-06__10-14-44\\click-prompt-retry-limit__piZ9ZYH\\verifier\\pytest-output.log",
+    "oracle_log_path": null,
+    "stdout_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:24 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 24s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbo\nr\\click-prompt-retry-limit\\nop\\2026-12-06__10-14-44\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbo\nr\\click-prompt-retry-limit\\nop`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbo\nr\\click-prompt-retry-limit\\nop\\2026-12-06__10-14-44`\n",
+    "stderr_tail": "fatal: bad revision 'HEAD'"
+  },
+  "oracle": {
+    "agent": "oracle",
+    "command": [
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\harbor.exe",
+      "run",
+      "-p",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-prompt-retry-limit",
+      "-a",
+      "oracle",
+      "-k",
+      "1",
+      "-o",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle",
+      "--no-delete",
+      "-y"
+    ],
+    "returncode": 0,
+    "wall_sec": 57.34,
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle",
+    "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37\\result.json",
+    "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37\\click-prompt-retry-limit__kZfRqnm",
+    "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37\\click-prompt-retry-limit__kZfRqnm\\result.json",
+    "reward": 1.0,
+    "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37\\click-prompt-retry-limit__kZfRqnm\\verifier\\outcome-summary.json",
+    "outcome_summary": {
+      "reward": 1.0,
+      "valid": true,
+      "feature_total": 5,
+      "feature_passed": 5,
+      "feature_failed": 0,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": "passed"
+      },
+      "regression_outcomes": {
+        "tests/test_utils/test_prompt.py::test_prompt_cast_default": "passed",
+        "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": "passed",
+        "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": "passed",
+        "tests/test_utils/test_prompt.py::test_prompts_eof": "passed",
+        "tests/test_termui.py::test_choices_list_in_prompt": "passed"
+      }
+    },
+    "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37\\click-prompt-retry-limit__kZfRqnm\\verifier\\pytest-output.log",
+    "oracle_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37\\click-prompt-retry-limit__kZfRqnm\\agent\\oracle.txt",
+    "stdout_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:28 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 29s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbo\nr\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbo\nr\\click-prompt-retry-limit\\oracle`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbo\nr\\click-prompt-retry-limit\\oracle\\2026-12-06__10-15-37`\n",
+    "stderr_tail": "fatal: bad revision 'HEAD'"
+  }
+}

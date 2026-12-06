@@ -1,0 +1,133 @@
+Note: switching to 'cf19179e8e2fd54c601378cec9e0d21bb12b6fb1'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+cwd=C:\Users\anujs\OneDrive\Desktop\innodaa source=C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\original-source python=C:\Users\anujs\OneDrive\Desktop\innodaa\.venvs\click\Scripts\python.exe
+{
+  "task_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\packages\\click-mutex-option-groups",
+  "content_sha256": "188cf9a3741566fb1c04e74a334affb98aeb5dc52fcf7ebb5714c87420689fee",
+  "nop_reward": 0.0,
+  "oracle_reward": 1.0,
+  "report": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\validate\\validate_report.json"
+}
+reused populated output + failed launch: validate exit 0
+{
+  "requested_count": 1,
+  "generated_count": 1,
+  "accepted_count": null,
+  "elapsed_sec": 4.09,
+  "out_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\ungraded",
+  "manifest": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\ungraded\\run_manifest.json",
+  "packages": [
+    {
+      "task_id": "click-mutex-option-groups",
+      "status": "GENERATED_UNVERIFIED",
+      "content_sha256": "188cf9a3741566fb1c04e74a334affb98aeb5dc52fcf7ebb5714c87420689fee",
+      "feature_ids": 9,
+      "regression_ids": 5
+    }
+  ]
+}
+ungraded exit, accepted_count, task status: 0 1 GENERATED_UNVERIFIED
+actual upstream target grep: 24f55cf6bac92d41e465d1bb0e71343aa667a0a2:src/click/core.py:3827:# step5_upstream_only
+upstream target hit: ACCEPTED
+missing AST anchor: REJECTED Required AST symbol missing in repo: src/click/core.py:Command.parse_args
+XML with unexpected collection error: valid, reward True 1.0
+import failure: shell rc 0 scorer called True
+pytest failure: shell rc 0 scorer called True
+Traceback (most recent call last):
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 693, in _rmtree_unsafe
+    os.rmdir(fullname)
+    ~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\upstream'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\upstream'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 707, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\upstream'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\upstream'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\logs\probe_source.py", line 27, in <module>
+    with tempfile.TemporaryDirectory(dir=audit) as scratch:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 971, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 975, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 697, in _rmtree_unsafe
+    onexc(os.rmdir, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 945, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 711, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 945, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 711, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anujs\AppData\Local\Programs\Python\Python314\Lib\shutil.py", line 707, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmppmjcmifd\\upstream'

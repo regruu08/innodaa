@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "-c",
+    "import click,pytest; print(click.__file__,pytest.__version__)"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\click",
+  "started": "2026-12-06T10:09:31.990215+05:30",
+  "exit": 0,
+  "seconds": 1.847
+}

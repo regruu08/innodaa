@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__10-28-56",
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\one task audit\\harbor\\click-mutex-option-groups\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\one task audit\\packages\\click-mutex-option-groups"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\logs\inspect_trials.py:34: DeprecationWarning: Task.checksum will be deprecated soon. Use TrialLock.task.digest from the trial lock when you need the task content hash.
+  "harbor_task_checksum": task.checksum, "trials": {}}
+fatal: bad revision 'HEAD'
+C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\logs\inspect_trials.py:71: DeprecationWarning: Task.checksum will be deprecated soon. Use TrialLock.task.digest from the trial lock when you need the task content hash.
+  assert result["task_checksum"] == task.checksum and result["task_name"] == task.name
+click-mutex-option-groups 36e692a4f31496a70e69f17ddd39fc95624aceb45aa8f23c3063cad63d518910 0554cb74f5f0e470d21eab6834f14b6863423e76be482dfa055b6170f7bdd1c0 nop=0.0 (ce46cdda-e0cd-4ef6-aea1-da7a1b986769) oracle=1.0 (566a56a8-66cd-44fd-91c0-8c3f2453ff7f)
+click-prompt-retry-limit 89ce6e9de6d3e2c9ddac50bc09d5bcb3ad57acac410b2fa78ad1cb075748bb0f 19cc20f1d38c656c213ef0320a4086ab36742fda15bb8820b7c399a9769789be nop=0.0 (5905c08d-276a-46e8-a294-fb63d2397ca7) oracle=1.0 (a20ee66a-71ce-4a88-bb28-6e5db8d6cdab)
+click-group-help-sections 701dd114d4bf222b1435ea0a1f02659d15c31e0c45f0f48dd9ef52f2c69e838a 7813c1018e5a8376dfc106df5dc891853b712d5f899d2709b3089d7ea29b7987 nop=0.0 (248a8a92-798c-4580-b6d4-10a62170b85d) oracle=1.0 (444c2603-89c1-4dfd-89ec-91772248d995)
+click-completion-ranking 72915626db1c519fc3e33d8abebf0bc63664a46a001fc5c1297c5c290ef938e1 75b9047f4e50906af2fa3a0da034ae237563061daf4e43f9218bab110bbeeab2 nop=0.0 (a397a5bc-4727-41de-b166-952c379332c4) oracle=1.0 (876a9bf1-2937-4d05-98e2-f4ed4e0c6a0b)
+click-choice-aliases 3c82ca455677dbadf644e02d636d07728f31a5f30b0cf6792c4a752f1839e237 b527b12a85ae465b970511fa049db7863473ad29fabb072f69e91ce9b566d245 nop=0.0 (5e81c536-6ee4-4004-8917-b56ac25262d1) oracle=1.0 (63f295b4-39e1-4a87-9503-778a4c4e86f2)

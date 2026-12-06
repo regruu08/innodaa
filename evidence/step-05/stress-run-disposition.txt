@@ -1,0 +1,1 @@
+Stopped only duplicate serial pytest PID 33168 after native pytest coverage of exactly 31000 distinct stress IDs. The serial exit is retained separately.

@@ -1,0 +1,118 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b5f529c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -510,6 +510,7 @@ class Context:
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
++        self._mutex_non_cli: set[Option] = set()
+         # Tracks whether the option that currently owns each parameter slot in
+         # :attr:`params` had its ``default`` set explicitly by the user. Used to
+         # tie-break feature-switch groups where multiple options share a parameter name
+@@ -1370,6 +1371,7 @@ class Command:
+ 
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
++        ctx._mutex_non_cli.clear()
+ 
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+@@ -1384,6 +1386,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._validate_mutex_groups(ctx, param_order)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1402,44 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _validate_mutex_groups(
++        self, ctx: Context, param_order: cabc.Sequence[Parameter]
++    ) -> None:
++        """Enforce declarative mutually exclusive option group constraints."""
++        groups: dict[str, list[Option]] = {}
++        for param in self.get_params(ctx):
++            if isinstance(param, Option) and param.mutex_group is not None:
++                groups.setdefault(param.mutex_group, []).append(param)
++
++        for group_name, group_options in groups.items():
++            is_required = any(opt.mutex_required for opt in group_options)
++            cli_names = {param.name for param in param_order}
++            provided: list[Option] = []
++            for opt in group_options:
++                if opt in param_order or opt in ctx._mutex_non_cli:
++                    provided.append(opt)
++                elif opt.name in cli_names and opt.value_from_envvar(ctx) is not None:
++                    # The parser shares a destination slot for feature switches.
++                    # A sibling's CLI input can mask this option's own environment value.
++                    provided.append(opt)
++
++            if len(provided) > 1:
++                hints = ", ".join(opt.get_error_hint(ctx) for opt in provided)
++                raise UsageError(
++                    _("Illegal usage: options {hints} in mutually exclusive group {group!r} cannot be used together.").format(
++                        hints=hints, group=group_name
++                    ),
++                    ctx=ctx,
++                )
++            if is_required and not provided:
++                hints = ", ".join(opt.get_error_hint(ctx) for opt in group_options)
++                raise UsageError(
++                    _("Missing required option from mutually exclusive group {group!r}: choose one of {hints}.").format(
++                        group=group_name, hints=hints
++                    ),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2979,6 +3022,8 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    mutex_group: str | None
++    mutex_required: bool
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3044,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutex_group: str | None = None,
++        mutex_required: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3055,6 +3102,15 @@ class Option(Parameter):
+         self.show_envvar = show_envvar
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
++
++        if mutex_group is not None and not isinstance(mutex_group, str):
++            raise TypeError("'mutex_group' must be a string or None.")
++        if mutex_required and not mutex_group:
++            raise TypeError("'mutex_group' is required when 'mutex_required=True'.")
++        if mutex_group is not None and not mutex_group.strip():
++            raise ValueError("'mutex_group' must not be empty.")
++        self.mutex_group = mutex_group
++        self.mutex_required = bool(mutex_required)
+         self._validate(prompt, deprecated)
+ 
+     @property
+@@ -3678,6 +3734,8 @@ class Option(Parameter):
+             value = self.prompt_for_value(ctx)
+             source = ParameterSource.PROMPT
+ 
++        if self.mutex_group is not None and source in (ParameterSource.ENVIRONMENT, ParameterSource.PROMPT):
++            ctx._mutex_non_cli.add(self)
+         return value, source
+ 
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
