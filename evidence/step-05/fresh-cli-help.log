@@ -1,0 +1,20 @@
+usage: python -m factory generate [-h] --repo REPO --base BASE [--count COUNT]
+                                  --out OUT [--provider PROVIDER]
+                                  [--model MODEL] [--harbor-bin HARBOR_BIN]
+                                  [--click-python CLICK_PYTHON]
+                                  [--run-harbor | --no-run-harbor]
+
+options:
+  -h, --help            show this help message and exit
+  --repo REPO           Path to clean local Click clone
+  --base BASE           Full 40-char pinned base commit SHA
+  --count COUNT         Number of tasks to generate
+  --out OUT             Fresh empty output directory
+  --provider PROVIDER   Model backend: auto|local|gemini|openai
+  --model MODEL         Explicit model ID override
+  --harbor-bin HARBOR_BIN
+                        Path to harbor 0.25.x executable
+  --click-python CLICK_PYTHON
+                        Path to isolated Click venv python
+  --run-harbor, --no-run-harbor
+                        Run Harbor nop and oracle validation after generation

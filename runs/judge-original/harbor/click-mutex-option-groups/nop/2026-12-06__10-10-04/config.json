@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__10-10-04",
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-mutex-option-groups\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\packages\\click-mutex-option-groups"
+        }
+    ]
+}

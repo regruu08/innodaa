@@ -1,0 +1,18 @@
+click-mutex-option-groups
+[] {'FMT_JSON': '1'} exit 2 "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Illegal usage: options '--json', '--yaml' in mutually exclusive group 'fmt' cannot be used together.\n"
+['--yaml'] {'FMT_JSON': '1'} exit 0 'yaml\n'
+[] {'FMT_JSON': '1', 'FMT_YAML': '1'} exit 2 "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Illegal usage: options '--json', '--yaml' in mutually exclusive group 'fmt' cannot be used together.\n"
+empty required group: ValueError 'mutex_group' must not be empty.
+click-group-help-sections
+Usage: cli [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --help  Show this message and exit.
+
+Long:
+  migration-status  Run long.
+
+Short:
+  x  Run short.
+
+description columns (0-based) [20, 5]

@@ -1,0 +1,830 @@
+--- original/README.md
++++ candidate/README.md
+@@ -2,16 +2,18 @@
+ 
+ This project generates standalone feature-development task packages for AI coding agents from a pinned checkout of Pallets `click` (`8.5.1`, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). Each generated Harbor `0.25.0` package contains a solver-facing `instruction.md`, a reference `solution/` patch, offline `pytest` feature and regression manifests, and a clean `environment/Dockerfile` that builds Click at the pinned commit. Harbor grades each package twice inside Docker: `nop` (untouched base, expected reward `0.0`) and `oracle` (reference patch applied, expected reward `1.0`).
+ 
+-For design details, end-to-end tracing, novelty checks, and mutation testing results, see [TECHNICAL-EXPLANATION.md](TECHNICAL-EXPLANATION.md).
++The independent audit identifies the final candidate, its package identities and which checks ran on the judge host. The technical explanation traces one task from source to reward. [Step 5 audit](STEP-05-AUDIT-REPORT.md) · [Technical explanation](TECHNICAL-EXPLANATION.md)
+ 
+ ---
+ 
+ ## Route 1 · Inspect the Delivered Five-Package Batch
+ 
+-The accepted five-task run is stored in [runs/step03-batch-20261205-2210](runs/step03-batch-20261205-2210) with its portable evidence index at [evidence/step-03/20261205-2210/batch-index.json](evidence/step-03/20261205-2210/batch-index.json) and batch summary at [evidence/step-03/20261205-2210/STEP-03-REPORT.md](evidence/step-03/20261205-2210/STEP-03-REPORT.md).
++For Step 6, use the five audited packages and their ten raw trials in the [Step 5 final batch](runs/judge-final/batch-index.json). Run the same checker shown below with `runs/judge-final/batch-index.json` to verify this candidate from the extracted project root.
++
++The participant’s archived Step 3 run is stored in [runs/step03-batch-20261205-2210](runs/step03-batch-20261205-2210) with its portable evidence index at [evidence/step-03/20261205-2210/batch-index.json](evidence/step-03/20261205-2210/batch-index.json) and batch summary at [evidence/step-03/20261205-2210/STEP-03-REPORT.md](evidence/step-03/20261205-2210/STEP-03-REPORT.md).
+ 
+ - Start from a solver perspective with [click-prompt-retry-limit instruction.md](runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/instruction.md), then inspect its generated [feature.patch](runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/solution/feature.patch) and [test_prompt_retry_limit.py](runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/tests/test_prompt_retry_limit.py).
+-- Verify all five exported packages, their Harbor checksums, and all ten raw JUnit XML trial logs using the installed Harbor Python interpreter from the repository root:
++- To check the archived five packages and ten trials, create the Harbor environment in Route 2, then run the following from the extracted project root on Windows. The POSIX commands appear below.
+ 
+ ```powershell
+ & ".\.venvs\harbor\Scripts\python.exe" ".\.agents\skills\innodata-harbor-batch\scripts\check_batch.py" ".\evidence\step-03\20261205-2210\batch-index.json"
+@@ -31,23 +33,22 @@
+ You can also run the static layout/digest helper on any individual package (using Python `3.11+`):
+ 
+ ```powershell
+-python ".\.agents\skills\innodata-harbor-pilot\scripts\check_package.py" ".\runs\step03-batch-20261205-2210\packages\click-mutex-option-groups"
++& ".\.venvs\harbor\Scripts\python.exe" ".\.agents\skills\innodata-harbor-pilot\scripts\check_package.py" ".\runs\step03-batch-20261205-2210\packages\click-mutex-option-groups"
+ ```
+ 
+ ---
+ 
+ ## Route 2 · Fresh Setup and Reproduction
+ 
+-### Tested Host Environment
++### Participant’s recorded Windows environment
+ - **OS & Shell:** Windows 11 (`10.0.26300`, 64-bit), Windows PowerShell `5.1`
+-- **Python:** `3.14.3` (`requires-python >= 3.11` for the factory; `>= 3.10` for Click `8.5.1`)
++- **Python:** `3.14.3`. Provision Python 3.12 or later to run Harbor 0.25.0. The factory itself declares Python 3.11+ and Click declares 3.10+.
+ - **Git:** `2.49.0.windows.1`
+ - **Docker:** Docker Desktop `4.101.0` / Engine `29.10.1` (`desktop-linux` Linux container backend)
+ - **Harbor:** `0.25.0` (`harbor==0.25.*`, isolated from the target Click environment)
+ - **Generation Mode:** `local-ast` (deterministic AST repository analysis and detached Git worktree synthesis; external runtime API keys were not used and are **N/A** for the delivered batch).
+ 
+-> [!NOTE]
+-> On Windows, invoke virtual environment interpreters explicitly (`.\.venvs\harbor\Scripts\python.exe` or `python -m ...`) rather than the `python3` Windows Store alias, and always quote paths when your workspace directory contains spaces.
++Start both routes from the directory containing this README. The Windows commands use the Python launcher `py -3.14`. An absolute path to a Python 3.12+ executable also works. Use a recent pip with dependency-group support (25.1+). The POSIX host recipe below is untested. Harbor runs Linux containers on the tested Windows host. The independent audit records its precise host, interpreter versions, cache use and results.
+ 
+ ### 1. Acquire Pinned Click Input and Check Docker
+ From the workspace root (assuming a clean sibling directory `..\click` does not already exist):
+@@ -55,34 +56,39 @@
+ ```powershell
+ git clone https://github.com/pallets/click.git "..\click"
+ git -C "..\click" checkout --detach cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
++git -C "..\click" rev-parse "8.5.1^{commit}"
+ git -C "..\click" rev-parse HEAD
+ git -C "..\click" status --porcelain
+ docker info
++docker compose version
+ ```
+ 
+ `git -C "..\click" rev-parse HEAD` must output `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, `git status --porcelain` must be empty, and `docker info` must exit `0` with a Linux container engine.
+ 
+-### 2. Create Separate Virtual Environments (Factory/Harbor vs. Target Click)
+-Keep the Harbor CLI environment separate from the target Click test environment:
++### 2. Install the target and factory environments on Windows
++
++Create these environments in the extracted project. The target interpreter runs Click's baseline tests and each worktree precheck. The Harbor interpreter runs the factory tests, generation and the archived-evidence checker.
+ 
+ ```powershell
+-# Isolated Click 8.5.1 baseline environment
+-python -m venv ".\.venvs\click"
++py -3.14 -m venv ".\.venvs\click"
++py -3.14 -m venv ".\.venvs\harbor"
+ $clickPy = (Resolve-Path ".\.venvs\click\Scripts\python.exe").Path
++$harborPy = (Resolve-Path ".\.venvs\harbor\Scripts\python.exe").Path
++
++& $clickPy -m pip install "pip>=25.1"
+ Push-Location "..\click"
+-& $clickPy -m pip install -e . --group tests
++& $clickPy -m pip install -e "." --group tests
+ & $clickPy -m pytest
+ Pop-Location
+ 
+-# Isolated Harbor 0.25.x + factory environment
+-python -m venv ".\.venvs\harbor"
+-& ".\.venvs\harbor\Scripts\python.exe" -m pip install "harbor==0.25.*"
+-& ".\.venvs\harbor\Scripts\python.exe" -m pip install -e "." --no-deps
++& $harborPy -m pip install "pip>=25.1"
++& $harborPy -m pip install "harbor==0.25.0"
++& $harborPy -m pip install -e "." --group dev
+ & ".\.venvs\harbor\Scripts\harbor.exe" --version
++& $harborPy -m pytest tests -v
+ ```
+ 
+-> [!TIP]
+-> The `factory` package uses only the Python standard library (`pyproject.toml` lists zero external runtime dependencies), so `python -m factory ...` runs from the repository root with any Python `3.11+` interpreter once `.venvs\harbor` and `.venvs\click` are present (or via explicit `--harbor-bin` and `--click-python` flags). To run the factory unit tests (`tests/test_scorer.py`), install `pytest>=8.0` and run `python -m pytest tests/test_scorer.py -v`.
++The Click default suite excludes stress tests. To repeat Step 1’s separate stress selection, run `& $clickPy -m pytest -o addopts= -m stress` from the clean Click checkout. [Archived Click baseline](evidence/step-01/20261205-114800/STEP-01-REPORT.md)
+ 
+ ---
+ 
+@@ -92,19 +98,19 @@
+ 
+ ### Single-Task Smoke Run (`--count 1`)
+ ```powershell
+-& ".\.venvs\harbor\Scripts\python.exe" -m factory generate --repo "..\click" --base cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --count 1 --out ".\runs\judge-pilot"
++& ".\.venvs\harbor\Scripts\python.exe" -m factory generate --repo "..\click" --base cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --provider local --count 1 --out ".\runs\judge-pilot"
+ ```
+ 
+ ### Full Five-Task Batch Run (`--count 5`)
+ ```powershell
+-& ".\.venvs\harbor\Scripts\python.exe" -m factory generate --repo "..\click" --base cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --count 5 --out ".\runs\judge-batch"
++& ".\.venvs\harbor\Scripts\python.exe" -m factory generate --repo "..\click" --base cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 --provider local --count 5 --out ".\runs\judge-batch"
+ ```
+ 
+ - **Harbor binary discovery:** The factory resolves Harbor from `--harbor-bin`, then `.\.venvs\harbor\Scripts\harbor.exe` (or `./.venvs/harbor/bin/harbor` on POSIX), and finally `harbor` on `PATH`.
+ - **Optional runtime LLM mode:** `--provider auto` checks `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or `OPENAI_API_KEY` in the environment and otherwise uses deterministic `local-ast` (`--provider local` forces offline mode). Never commit API keys.
+ - **Expected output:** Prints JSON containing `"accepted_count": 5`, per-task `"status": "ACCEPTED"`, `"content_sha256"`, `feature_ids`, and `regression_ids`, and exits `0`. Generated outputs live under `.\runs\judge-batch\packages\<task_id>`, per-attempt records under `.\runs\judge-batch\attempts\`, raw Harbor trials under `.\runs\judge-batch\harbor\<task_id>\(nop|oracle)\`, and summary files at `.\runs\judge-batch\run_manifest.json` and `.\runs\judge-batch\batch-index.json`.
+ 
+-### Offline Re-Validation of an Exported Task (`validate`)
++### Regrade an exported task with Docker (`validate`)
+ ```powershell
+ & ".\.venvs\harbor\Scripts\python.exe" -m factory validate --task ".\runs\judge-batch\packages\click-mutex-option-groups" --out ".\runs\judge-validate-smoke"
+ ```
+@@ -112,6 +118,44 @@
+ This runs static package checks plus fresh `harbor run ... -a nop` and `harbor run ... -a oracle` trials without calling any model, writing `.\runs\judge-validate-smoke\validate_report.json` (`nop_reward = 0.0`, `oracle_reward = 1.0`).
+ 
+ ---
++
++## POSIX setup and equivalent commands
++
++Run these commands in a POSIX shell from the extracted project root, with Git, Python 3.12+ (shown as `python3`), Docker with Compose and a running Linux container engine. Use a fresh sibling directory for Click. Initial package installation and uncached Docker builds need network access.
++
++```sh
++set -e
++pin=cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
++git clone https://github.com/pallets/click.git "../click"
++git -C "../click" checkout --detach "$pin"
++test "$(git -C "../click" rev-parse HEAD)" = "$pin"
++test "$(git -C "../click" rev-parse '8.5.1^{commit}')" = "$pin"
++test -z "$(git -C "../click" status --porcelain)"
++docker info
++docker compose version
++python3 -m venv ".venvs/click"
++python3 -m venv ".venvs/harbor"
++click_py="$PWD/.venvs/click/bin/python"
++harbor_py="$PWD/.venvs/harbor/bin/python"
++"$click_py" -m pip install "pip>=25.1"
++(cd "../click" && "$click_py" -m pip install -e "." --group tests && "$click_py" -m pytest)
++"$harbor_py" -m pip install "pip>=25.1"
++"$harbor_py" -m pip install "harbor==0.25.0"
++"$harbor_py" -m pip install -e "." --group dev
++".venvs/harbor/bin/harbor" --version
++"$harbor_py" -m pytest tests -v
++
++checker=".agents/skills/innodata-harbor-batch/scripts/check_batch.py"
++"$harbor_py" "$checker" "evidence/step-03/20261205-2210/batch-index.json"
++"$harbor_py" -m factory generate --repo "../click" --base "$pin" --provider local --count 1 --out "runs/judge-pilot"
++"$harbor_py" -m factory generate --repo "../click" --base "$pin" --provider local --count 5 --out "runs/judge-batch"
++"$harbor_py" "$checker" "runs/judge-batch/batch-index.json"
++"$harbor_py" -m factory validate --task "runs/judge-batch/packages/click-mutex-option-groups" --out "runs/judge-validate-smoke"
++```
++
++## Verifying the delivered ZIP
++
++Start with the Step 5 audit’s verdict and SHA-256 for the delivered ZIP. On Windows, run `Get-FileHash -Algorithm SHA256 -LiteralPath "<downloaded zip>"`. On Linux, run `sha256sum "<downloaded zip>"`. Extract the entire archive into a new directory. The project root contains this README, `factory/`, `.agents/skills/`, `runs/` and `evidence/`. Keep the directory structure intact so relative index entries continue to resolve. After installing Harbor, run the archived-evidence checker from Route 1 and the final check identified in the audit. Both the official result JSONs and their sibling verifier XMLs must travel with their packages. The original Git repository ignores `runs/`. The verified ZIP is the transfer unit. To reproduce it, run the Harbor interpreter on `tools/build_delivery.py` and supply a new ZIP path outside this project. [Independent audit](STEP-05-AUDIT-REPORT.md)
+ 
+ ## Package Layout & Diagnostics
+ 
+--- original/TECHNICAL-EXPLANATION.md
++++ candidate/TECHNICAL-EXPLANATION.md
+@@ -1,4 +1,7 @@
+ # Technical Explanation · Click Coding Task Factory
++
++Steps 1–4 describe the participant’s original implementation and archived trials. The final judge candidate and verified changes are recorded in the [Step 5 audit](STEP-05-AUDIT-REPORT.md) and [final batch index](runs/judge-final/batch-index.json).
++
+ 
+ ## 1. Objective and Scope
+ 
+@@ -10,7 +13,7 @@
+ 
+ ## 2. Architecture & End-to-End Trace (`click-prompt-retry-limit`)
+ 
+-The factory entrypoint [`factory/cli.py`](factory/cli.py) (`_cmd_generate` and `_cmd_validate`) orchestrates six modular stages:
++The factory entrypoint [`factory/cli.py`](factory/cli.py) (`_cmd_generate` and `_cmd_validate`) orchestrates five modular stages:
+ 
+ 1. **Repository & Novelty Inspection ([`factory/repo_inspector.py`](factory/repo_inspector.py)):**
+    - `inspect_repository()` verifies that the input checkout (`../click`) is clean (`git status --porcelain` empty), matches the exact 40-character `--base` SHA (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`), resolves local `origin/main` (`08b803cf32ceb2ae6a772c62d5da42757a897d44`), and parses `pyproject.toml` (`name`, `version`, `license = "BSD-3-Clause"`, `requires-python`).
+@@ -108,7 +111,7 @@
+ - **Limitations & Generalization Scope:**
+   - *Single pinned repo & 5 implemented families:* The AST anchors (`_apply_*` in `factory/families.py`) target Click `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). Adding a 6th feature family requires adding one `FamilyDefinition` and AST/instruction/test handler in `factory/families.py`. Supporting a newer Click release or another repository (such as `zod` or `jsoncpp`) requires updating AST anchors, `environment/Dockerfile` build steps, and native test runner parsing.
+   - *Selected regression scope:* Each package grades `5–6` targeted neighboring Click regression tests (`26` total checks across the batch) rather than the entire `2,459`-test suite (`10.35s` on host) to keep per-trial Docker verification fast (`~40s` per trial); full-suite compatibility was established on the base checkout in Step 1.
+-  - *Build-time network vs. offline grading:* Docker image construction (`environment/Dockerfile`) requires network access once to pull `python:3.12-slim`, clone Click `cf19179e`, and install `pytest==9.2.0`; once built, all `nop` and `oracle` grading runs execute offline without network credentials.
++  - *Build-time network vs. offline grading:* Docker image construction (`environment/Dockerfile`) requires network access once to pull `python:3.12-slim`, clone Click `cf19179e`, and install `pytest==9.2.0`; once built, the verifier uses only local files and needs no credentials. Harbor’s default network policy permits network access.
+ 
+ ---
+ 
+@@ -121,4 +124,4 @@
+   - `pytest` (`9.2.0` in Click venv and containers; `9.1.1` on host; `MIT`) — native test collection and JUnit XML reporting.
+   - `harbor` `0.25.0` (`Apache-2.0`) & Docker Desktop / Engine `29.10.1` — containerized task orchestration, `nop`/`oracle` agents, and `reward.txt` verifier.
+   - Track 1 starter kit specifications (`Innodata-Track1-Antigravity-Kit/track1-kit/*`) and verification helpers (`check_package.py`, `check_batch.py`, `render_results.py`).
+-- **Pending Milestones:** Independent clean-room reproduction ([`CODEX-REVIEW.md`](Innodata-Track1-Antigravity-Kit/track1-kit/CODEX-REVIEW.md)) is reserved for **Step 5**, and demo video recording / final submission upload belong to **Step 6**.
++- **Independent review and corrections:** Codex performed Step 5. The historic Step 3 report lists five runs although its narrative says four. Its choice-aliases oracle UUID is `7ed0cc60-5e92-455c-bef7-2ad7e2d312e6` in the archived result JSON. The audit records the tested candidate, host, source changes and fresh evidence. The participant handles the video and submission.
+--- original/factory/cli.py
++++ candidate/factory/cli.py
+@@ -13,6 +13,7 @@
+ 
+ from factory.harbor_runner import (
+     check_static_package,
++    trial_matches_manifest,
+     resolve_harbor_bin,
+     run_harbor_trial,
+ )
+@@ -141,22 +142,8 @@
+                 jobs_dir=out_dir / "harbor" / blueprint.task_id / "oracle",
+                 harbor_bin=harbor_bin,
+             )
+-            nop_ok = (
+-                nop_outcome.returncode == 0
+-                and nop_outcome.reward == 0.0
+-                and nop_outcome.outcome_summary is not None
+-                and nop_outcome.outcome_summary.get("valid") is True
+-                and nop_outcome.outcome_summary.get("regression_failed") == 0
+-                and nop_outcome.outcome_summary.get("feature_passed") == 0
+-            )
+-            oracle_ok = (
+-                oracle_outcome.returncode == 0
+-                and oracle_outcome.reward == 1.0
+-                and oracle_outcome.outcome_summary is not None
+-                and oracle_outcome.outcome_summary.get("valid") is True
+-                and oracle_outcome.outcome_summary.get("regression_failed") == 0
+-                and oracle_outcome.outcome_summary.get("feature_failed") == 0
+-            )
++            nop_ok = trial_matches_manifest(nop_outcome, task_dir)
++            oracle_ok = trial_matches_manifest(oracle_outcome, task_dir)
+             if nop_ok and oracle_ok:
+                 status = "ACCEPTED"
+                 accepted_count += 1
+@@ -209,7 +196,7 @@
+         "generation_mode": backend.mode,
+         "model_id": backend.model_id,
+         "requested_count": args.count,
+-        "accepted_count": accepted_count if args.run_harbor else len(task_records),
++        "accepted_count": accepted_count if args.run_harbor else None,
+         "tasks": task_records,
+     }
+     manifest_path = out_dir / "run_manifest.json"
+@@ -251,6 +238,8 @@
+ def _cmd_validate(args: argparse.Namespace) -> int:
+     task_dir = Path(args.task).resolve()
+     out_dir = Path(args.out).resolve()
++    if out_dir.exists() and any(out_dir.iterdir()):
++        raise ValueError(f"Output directory must be empty for fresh validation: {out_dir}")
+     out_dir.mkdir(parents=True, exist_ok=True)
+ 
+     static_info = check_static_package(task_dir)
+@@ -279,7 +268,7 @@
+             indent=2,
+         )
+     )
+-    return 0 if nop_outcome.reward == 0.0 and oracle_outcome.reward == 1.0 else 1
++    return 0 if all(trial_matches_manifest(t, task_dir) for t in (nop_outcome, oracle_outcome)) else 1
+ 
+ 
+ def build_parser() -> argparse.ArgumentParser:
+--- original/factory/families.py
++++ candidate/factory/families.py
+@@ -84,6 +84,12 @@
+         if "ctx.params[name] = None" in lines[idx]
+     )
+     parse_args_end_idx = (parse_args_fn.end_lineno or parse_args_fn.lineno) - 1
++    consume_value = next(n for n in option_cls.body if isinstance(n, ast.FunctionDef) and n.name == "consume_value")
++    source_return = next(n for n in consume_value.body if isinstance(n, ast.Return))
++    lines = _insert_after_line(lines, source_return.lineno - 2, [
++        "        if self.mutex_group is not None and source in (ParameterSource.ENVIRONMENT, ParameterSource.PROMPT):",
++        "            ctx._mutex_non_cli.add(self)",
++    ])
+ 
+     lines = _insert_after_line(
+         lines,
+@@ -92,10 +98,10 @@
+             "",
+             "        if mutex_group is not None and not isinstance(mutex_group, str):",
+             "            raise TypeError(\"'mutex_group' must be a string or None.\")",
++            "        if mutex_required and not mutex_group:",
++            "            raise TypeError(\"'mutex_group' is required when 'mutex_required=True'.\")",
+             "        if mutex_group is not None and not mutex_group.strip():",
+             "            raise ValueError(\"'mutex_group' must not be empty.\")",
+-            "        if mutex_required and not mutex_group:",
+-            "            raise TypeError(\"'mutex_group' is required when 'mutex_required=True'.\")",
+             "        self.mutex_group = mutex_group",
+             "        self.mutex_required = bool(mutex_required)",
+         ],
+@@ -132,21 +138,15 @@
+             "",
+             "        for group_name, group_options in groups.items():",
+             "            is_required = any(opt.mutex_required for opt in group_options)",
++            "            cli_names = {param.name for param in param_order}",
+             "            provided: list[Option] = []",
+             "            for opt in group_options:",
+-            "                if opt in param_order:",
++            "                if opt in param_order or opt in ctx._mutex_non_cli:",
+             "                    provided.append(opt)",
+-            "                    continue",
+-            "                if opt.name is None:",
+-            "                    continue",
+-            "                source = ctx.get_parameter_source(opt.name)",
+-            "                if source is not None and source < ParameterSource.DEFAULT_MAP:",
+-            "                    sibling_on_cli = any(",
+-            "                        other is not opt and other.name == opt.name and other in param_order",
+-            "                        for other in group_options",
+-            "                    )",
+-            "                    if not sibling_on_cli:",
+-            "                        provided.append(opt)",
++            "                elif opt.name in cli_names and opt.value_from_envvar(ctx) is not None:",
++            "                    # The parser shares a destination slot for feature switches.",
++            "                    # A sibling's CLI input can mask this option's own environment value.",
++            "                    provided.append(opt)",
+             "",
+             "            if len(provided) > 1:",
+             "                hints = \", \".join(opt.get_error_hint(ctx) for opt in provided)",
+@@ -175,6 +175,10 @@
+             "            self._validate_mutex_groups(ctx, param_order)",
+         ],
+     )
++    parse_index = next(i for i, line in enumerate(lines) if "opts, args, param_order = parser.parse_args" in line)
++    lines = _insert_after_line(lines, parse_index, ["        ctx._mutex_non_cli.clear()"])
++    context_source_index = next(i for i, line in enumerate(lines) if line.strip() == "self._parameter_source = {}")
++    lines = _insert_after_line(lines, context_source_index, ["        self._mutex_non_cli: set[Option] = set()"])
+     updated = "\n".join(lines) + "\n"
+     ast.parse(updated, filename=str(core_path))
+     core_path.write_text(updated, encoding="utf-8", newline="\n")
+@@ -196,8 +200,8 @@
+ 
+ 1. `Option.__init__` accepts `mutex_group: str | None = None` and `mutex_required: bool = False`.
+    - Non-`None` non-`str` `mutex_group` raises `TypeError`.
+-   - Empty or whitespace-only `mutex_group` raises `ValueError`.
+-   - `mutex_required=True` when `mutex_group` is `None` or empty raises `TypeError`.
++   - An empty string with `mutex_required=False`, or any whitespace-only nonempty string, raises `ValueError`.
++   - `mutex_required=True` with `mutex_group=None` or `mutex_group=""` raises `TypeError`.
+ 2. **CLI Example:**
+ ```python
+ {bp.cli_example}
+@@ -343,8 +347,8 @@
+     """Two options sharing a destination parameter name still conflict when both are passed."""
+ 
+     @click.command()
+-    @click.option("--json", "fmt", flag_value="json", mutex_group="fmt", mutex_required=True)
+-    @click.option("--yaml", "fmt", flag_value="yaml", mutex_group="fmt", mutex_required=True)
++    @click.option("--json", "fmt", flag_value="json", mutex_group="fmt", mutex_required=True, envvar="FMT_JSON")
++    @click.option("--yaml", "fmt", flag_value="yaml", mutex_group="fmt", mutex_required=True, envvar="FMT_YAML")
+     def cmd(fmt: str) -> None:
+         click.echo(fmt)
+ 
+@@ -356,6 +360,15 @@
+     conflict = runner.invoke(cmd, ["--json", "--yaml"])
+     assert conflict.exit_code == 2
+     assert "fmt" in conflict.output
++
++    from_env = runner.invoke(cmd, [], env={"FMT_JSON": "1"})
++    assert from_env.exit_code == 0
++    assert from_env.output.strip() == "json"
++    mixed = runner.invoke(cmd, ["--yaml"], env={"FMT_JSON": "1"})
++    assert mixed.exit_code == 2
++    assert "--json" in mixed.output and "--yaml" in mixed.output
++    both_env = runner.invoke(cmd, [], env={"FMT_JSON": "1", "FMT_YAML": "1"})
++    assert both_env.exit_code == 2
+ 
+ 
+ def test_mutex_group_ignores_unset_defaults_and_preserves_help() -> None:
+@@ -387,6 +400,9 @@
+     """Invalid Option mutex configuration fails eagerly at construction time."""
+     with pytest.raises(TypeError):
+         click.Option(["--bad"], mutex_required=True)
++
++    with pytest.raises(TypeError):
++        click.Option(["--bad"], mutex_group="", mutex_required=True)
+ 
+     with pytest.raises(ValueError):
+         click.Option(["--empty"], mutex_group="   ")
+@@ -710,9 +726,11 @@
+             "        if default_heading in buckets and default_heading not in ordered_headings:",
+             "            ordered_headings.append(default_heading)",
+             "",
++            "        column_width = min(30, max(len(name) for name, _cmd in commands))",
+             "        for heading in ordered_headings:",
+             "            with formatter.section(heading):",
+-            "                formatter.write_dl(buckets[heading])",
++            "                rows = [(name.ljust(column_width), help_text) for name, help_text in buckets[heading]]",
++            "                formatter.write_dl(rows)",
+         ],
+     )
+     lines = _insert_after_line(
+@@ -848,6 +866,9 @@
+     assert "deploy" in out[dep_pos:ana_pos]
+     assert "report" in out[ana_pos:cmd_pos]
+     assert "version" in out[cmd_pos:]
++    descriptions = ("Deploy app.", "Run migrations.", "Generate metrics.", "Show version.")
++    columns = [line.index(desc) for line in out.splitlines() for desc in descriptions if desc in line]
++    assert len(columns) == 4 and len(set(columns)) == 1
+ 
+ 
+ def test_group_help_omits_empty_and_all_hidden_sections() -> None:
+--- original/factory/harbor_runner.py
++++ candidate/factory/harbor_runner.py
+@@ -12,7 +12,7 @@
+ from pathlib import Path
+ from typing import Any
+ 
+-from factory.scorer import load_manifest_ids
++from factory.scorer import compute_reward, load_manifest_ids, parse_junit_outcomes
+ 
+ 
+ @dataclass(frozen=True)
+@@ -40,6 +40,33 @@
+         return asdict(self)
+ 
+ 
++def trial_matches_manifest(trial: TrialOutcome, task_dir: Path) -> bool:
++    """Accept only a completed role with matching official reward and raw pytest results."""
++    if trial.returncode or not trial.trial_result_path or not trial.outcome_summary:
++        return False
++    result_path = Path(trial.trial_result_path)
++    record = json.loads(result_path.read_text(encoding="utf-8"))
++    oracle = trial.agent == "oracle"
++    official = ((record.get("verifier_result") or {}).get("rewards") or {}).get("reward")
++    if (not record.get("finished_at") or record.get("task_name") != task_dir.name
++            or (record.get("agent_info") or {}).get("name") != trial.agent
++            or record.get("exception_info") or any(s.get("exception_info") for s in record.get("step_results") or [])
++            or type(official) not in (int, float) or official != float(oracle) or trial.reward != official):
++        return False
++    features = load_manifest_ids(task_dir / "tests/fail_to_pass.json")
++    regressions = load_manifest_ids(task_dir / "tests/pass_to_pass.json")
++    xml = result_path.parent / "verifier/step3-combined.xml"
++    if not xml.is_file():
++        xml = result_path.parent / "verifier/pytest-results.xml"
++    if not xml.is_file():
++        return False
++    observed = parse_junit_outcomes(xml, features + regressions)
++    score = compute_reward(features, regressions, *observed)
++    return (score.valid and score.regression_failed == 0
++            and score.feature_passed == (len(features) if oracle else 0)
++            and score.to_dict() == trial.outcome_summary and score.reward == official)
++
++
+ def check_static_package(task_dir: Path, expected_base_sha: str | None = None) -> dict[str, Any]:
+     """Validate package layout, LF line endings, manifests, and compute SHA-256 digest."""
+     for rel in (
+@@ -47,6 +74,8 @@
+         "task.toml",
+         "environment/Dockerfile",
+         "solution/solve.sh",
++        "solution/feature.patch",
++        "tests/score_results.py",
+         "tests/test.sh",
+     ):
+         target = task_dir / rel
+@@ -139,7 +168,7 @@
+     harbor_bin: Path,
+ ) -> TrialOutcome:
+     """Run one official Harbor trial (`nop` or `oracle`) and parse its outputs."""
+-    jobs_dir.mkdir(parents=True, exist_ok=True)
++    jobs_dir.mkdir(parents=True, exist_ok=False)
+     cmd = [
+         str(harbor_bin),
+         "run",
+--- original/factory/packager.py
++++ candidate/factory/packager.py
+@@ -3,7 +3,6 @@
+ from __future__ import annotations
+ 
+ import json
+-import shutil
+ from pathlib import Path
+ 
+ from factory.specs import RepoContext, SynthesizedTask
+@@ -87,142 +86,13 @@
+ 
+ def _render_score_results_py() -> str:
+     """Render standalone verifier scorer matching factory/scorer.py rules inside container."""
+-    return '''"""Offline Harbor verifier scorer for pytest JUnit XML results."""
+-
+-from __future__ import annotations
+-
+-import json
+-import sys
+-import xml.etree.ElementTree as ET
+-from pathlib import Path
+-
+-
+-def _load_ids(path: Path) -> list[str]:
+-    values = json.loads(path.read_text(encoding="utf-8"))
+-    if not isinstance(values, list) or not values:
+-        raise ValueError(f"{path}: expected nonempty JSON array")
+-    if len(set(values)) != len(values):
+-        raise ValueError(f"{path}: duplicate node ID")
+-    return values
+-
+-
+-def _parse_junit(xml_path: Path) -> tuple[dict[str, str], list[str], list[str]]:
+-    tree = ET.parse(xml_path)
+-    root = tree.getroot()
+-    outcomes: dict[str, str] = {}
+-    duplicates: list[str] = []
+-    suite_errors: list[str] = []
+-
+-    for case in root.iter("testcase"):
+-        classname = case.attrib.get("classname", "").strip()
+-        name = case.attrib.get("name", "").strip()
+-        file_attr = case.attrib.get("file", "").strip().replace("\\\\", "/")
+-        if not file_attr and classname:
+-            file_attr = "/".join(classname.split(".")) + ".py"
+-
+-        if name == "pytest_collection" or not name:
+-            if case.find("error") is not None or case.find("failure") is not None:
+-                suite_errors.append(f"collection_error:{file_attr or classname}")
+-            continue
+-
+-        node_id = f"{file_attr}::{name}" if file_attr else name
+-        if case.find("error") is not None:
+-            status = "error"
+-        elif case.find("failure") is not None:
+-            status = "failed"
+-        elif case.find("skipped") is not None:
+-            status = "skipped"
+-        else:
+-            status = "passed"
+-
+-        if node_id in outcomes:
+-            duplicates.append(node_id)
+-        outcomes[node_id] = status
+-
+-    return outcomes, duplicates, suite_errors
+-
+-
+-def main() -> int:
+-    tests_dir = Path("/tests")
+-    logs_dir = Path("/logs/verifier")
+-    logs_dir.mkdir(parents=True, exist_ok=True)
+-
+-    feature_ids = _load_ids(tests_dir / "fail_to_pass.json")
+-    regression_ids = _load_ids(tests_dir / "pass_to_pass.json")
+-    if set(feature_ids) & set(regression_ids):
+-        raise ValueError("fail_to_pass.json and pass_to_pass.json overlap")
+-
+-    xml_path = logs_dir / "step3-combined.xml"
+-    if not xml_path.is_file():
+-        fallback_xml = logs_dir / "pytest-results.xml"
+-        if fallback_xml.is_file():
+-            xml_path = fallback_xml
+-        else:
+-            (logs_dir / "reward.txt").write_text("0.0\\n", encoding="utf-8")
+-            raise FileNotFoundError(f"Missing JUnit XML output: {xml_path}")
+-
+-    outcomes, duplicates, suite_errors = _parse_junit(xml_path)
+-    invalid: list[str] = []
+-    relevant_dups = sorted(set(duplicates) & (set(feature_ids) | set(regression_ids)))
+-    if relevant_dups:
+-        invalid.append(f"duplicate_executed_ids:{relevant_dups}")
+-    if suite_errors:
+-        invalid.append(f"suite_errors:{suite_errors}")
+-
+-    feat_map: dict[str, str] = {}
+-    for nid in feature_ids:
+-        st = outcomes.get(nid, "missing")
+-        if st in ("missing", "skipped", "error"):
+-            invalid.append(f"invalid_feature:{nid}:{st}")
+-        feat_map[nid] = st
+-
+-    reg_map: dict[str, str] = {}
+-    for nid in regression_ids:
+-        st = outcomes.get(nid, "missing")
+-        if st in ("missing", "skipped", "error"):
+-            invalid.append(f"invalid_regression:{nid}:{st}")
+-        reg_map[nid] = st
+-
+-    f_pass = sum(1 for st in feat_map.values() if st == "passed")
+-    r_fail = sum(1 for st in reg_map.values() if st != "passed")
+-
+-    if invalid or r_fail > 0:
+-        reward = 0.0
+-    elif f_pass == len(feature_ids):
+-        reward = 1.0
+-    else:
+-        reward = round(f_pass / len(feature_ids), 6)
+-
+-    summary = {
+-        "reward": reward,
+-        "valid": len(invalid) == 0,
+-        "feature_total": len(feature_ids),
+-        "feature_passed": f_pass,
+-        "feature_failed": len(feature_ids) - f_pass,
+-        "regression_total": len(regression_ids),
+-        "regression_passed": len(regression_ids) - r_fail,
+-        "regression_failed": r_fail,
+-        "invalid_reasons": invalid,
+-        "feature_outcomes": feat_map,
+-        "regression_outcomes": reg_map,
+-    }
+-    (logs_dir / "outcome-summary.json").write_text(
+-        json.dumps(summary, indent=2) + "\\n", encoding="utf-8"
+-    )
+-    (logs_dir / "reward.txt").write_text(f"{reward}\\n", encoding="utf-8")
+-    print(json.dumps(summary, indent=2))
+-    return 0
+-
+-
+-if __name__ == "__main__":
+-    raise SystemExit(main())
+-'''
++    return Path(__file__).with_name("scorer.py").read_text(encoding="utf-8")
+ 
+ 
+ def _render_test_sh(feature_test_filename: str) -> str:
+     """Render Harbor Verifier test.sh that stages feature tests and writes reward.txt."""
+     return f'''#!/usr/bin/env bash
+-set -u
++set -euo pipefail
+ 
+ mkdir -p /logs/verifier
+ cd /app
+@@ -236,7 +106,7 @@
+ assert click.__file__.startswith("/app/src/click/"), f"Unexpected click path: {{click.__file__}}"
+ PY
+ 
+-mapfile -t NODE_IDS < <(python3 - <<'PY'
++python3 - <<'PY' > /logs/verifier/selected-nodes.txt
+ import json
+ from pathlib import Path
+ f_ids = json.loads(Path("/tests/fail_to_pass.json").read_text(encoding="utf-8"))
+@@ -244,14 +114,18 @@
+ for nid in [*f_ids, *p_ids]:
+     print(nid)
+ PY
+-)
++mapfile -t NODE_IDS < /logs/verifier/selected-nodes.txt
++(( ${{#NODE_IDS[@]}} > 0 ))
+ 
+ set +e
+ python3 -m pytest -v -rA --junitxml=/logs/verifier/step3-combined.xml "${{NODE_IDS[@]}}" 2>&1 | tee /logs/verifier/pytest-output.log
+-PYTEST_RC=${{PIPESTATUS[0]}}
++pipeline_status=("${{PIPESTATUS[@]}}")
++PYTEST_RC=${{pipeline_status[0]}}
++(( pipeline_status[1] == 0 )) || exit 1
+ set -e
+ 
+ echo "PYTEST_EXIT_CODE=${{PYTEST_RC}}"
++(( PYTEST_RC <= 1 )) || exit "$PYTEST_RC"
+ python3 /tests/score_results.py
+ '''
+ 
+@@ -263,8 +137,7 @@
+ ) -> Path:
+     """Export a complete Harbor 0.25.0 task directory at output_dir/<task_id>."""
+     task_dir = output_dir / task.blueprint.task_id
+-    if task_dir.exists():
+-        shutil.rmtree(task_dir)
++    task_dir.mkdir(parents=True, exist_ok=False)
+ 
+     _write_lf(task_dir / "instruction.md", task.instruction_md)
+     _write_lf(task_dir / "task.toml", _render_task_toml(repo_ctx, task.blueprint.task_id))
+--- original/factory/repo_inspector.py
++++ candidate/factory/repo_inspector.py
+@@ -137,7 +137,9 @@
+                 check=False,
+             )
+             if proc.returncode == 0 and proc.stdout.strip():
+-                upstream_hits[kw] = proc.stdout.strip().splitlines()[:10]
++                upstream_hits[kw] = [line.removeprefix(upstream_sha + ":") for line in proc.stdout.splitlines()]
++            elif proc.returncode not in (0, 1):
++                raise RuntimeError(f"Could not inspect upstream revision {upstream_sha}: {proc.stderr.strip()}")
+ 
+     is_novel = not base_hits and not upstream_hits and not changelog_hits
+     summary = (
+--- original/factory/scorer.py
++++ candidate/factory/scorer.py
+@@ -72,7 +72,7 @@
+     return "/".join(parts) + ".py"
+ 
+ 
+-def parse_junit_outcomes(xml_path: Path) -> tuple[dict[str, str], list[str], list[str]]:
++def parse_junit_outcomes(xml_path: Path, expected_ids: list[str] | None = None) -> tuple[dict[str, str], list[str], list[str]]:
+     """Parse JUnit XML produced by pytest into node_id -> outcome status.
+ 
+     Returns (outcomes_map, duplicate_ids, suite_errors).
+@@ -83,9 +83,15 @@
+     duplicates: list[str] = []
+     suite_errors: list[str] = []
+ 
++    identifiers = {}
++    for node_id in expected_ids or []:
++        head, bracket, parameter = node_id.partition("[")
++        filename, *names = head.split("::")
++        classname = ".".join([filename.removesuffix(".py").replace("/", "."), *names[:-1]])
++        identifiers[classname, names[-1] + bracket + parameter] = node_id
+     for suite in root.iter("testsuite"):
+         if int(suite.attrib.get("errors", "0") or 0) > 0:
+-            pass  # Individual testcase elements carry error tags or module-level errors.
++            suite_errors.append("pytest_suite_error")
+ 
+     for case in root.iter("testcase"):
+         classname = case.attrib.get("classname", "").strip()
+@@ -101,6 +107,7 @@
+             continue
+ 
+         node_id = f"{file_attr}::{name}" if file_attr else name
++        node_id = identifiers.get((classname, name), node_id)
+ 
+         if case.find("error") is not None:
+             status = "error"
+@@ -150,6 +157,8 @@
+             invalid_reasons.append(f"duplicate_executed_ids:{relevant_dups}")
+     if suite_errors:
+         invalid_reasons.append(f"suite_errors:{suite_errors}")
++    if set(executed_outcomes) - (f_set | r_set):
++        invalid_reasons.append("unexpected_test_results")
+ 
+     feature_outcomes: dict[str, str] = {}
+     regression_outcomes: dict[str, str] = {}
+@@ -209,3 +218,26 @@
+         feature_outcomes=feature_outcomes,
+         regression_outcomes=regression_outcomes,
+     )
++
++
++def score_directory(tests: Path, logs: Path) -> ScoreReport:
++    """Score a single verifier invocation and retain its public result files."""
++    logs.mkdir(parents=True, exist_ok=True)
++    features = load_manifest_ids(tests / "fail_to_pass.json")
++    regressions = load_manifest_ids(tests / "pass_to_pass.json")
++    xml = logs / "step3-combined.xml"
++    if not xml.is_file():
++        xml = logs / "pytest-results.xml"
++    if xml.is_file():
++        observed = parse_junit_outcomes(xml, features + regressions)
++        score = compute_reward(features, regressions, *observed)
++    else:
++        score = compute_reward(features, regressions, {}, suite_errors=["missing_junit"])
++    (logs / "outcome-summary.json").write_text(json.dumps(score.to_dict(), indent=2) + "\n", encoding="utf-8")
++    (logs / "reward.txt").write_text(f"{score.reward}\n", encoding="utf-8")
++    return score
++
++
++if __name__ == "__main__":
++    result = score_directory(Path("/tests"), Path("/logs/verifier"))
++    print(json.dumps(result.to_dict(), indent=2))
+--- original/tests/test_verifier.py
++++ candidate/tests/test_verifier.py
+@@ -0,0 +1,28 @@
++import json
++from pathlib import Path
++
++from factory.scorer import score_directory
++
++
++def test_standalone_scorer_uses_exact_pytest_ids(tmp_path: Path) -> None:
++    features = ["tests/test_a.py::TestFlags::test_case[x::y]", "tests/test_a.py::test_b"]
++    regression = "tests/test_base.py::test_r"
++    (tmp_path / "fail_to_pass.json").write_text(json.dumps(features))
++    (tmp_path / "pass_to_pass.json").write_text(json.dumps([regression]))
++    missing = score_directory(tmp_path, tmp_path)
++    assert not missing.valid and missing.reward == 0
++
++    xml = tmp_path / "step3-combined.xml"
++    cases = (
++        '<testcase classname="tests.test_a.TestFlags" name="test_case[x::y]"/>'
++        '<testcase classname="tests.test_a" name="test_b"><failure/></testcase>'
++        '<testcase classname="tests.test_base" name="test_r"/>'
++    )
++    xml.write_text('<testsuite>' + cases + '</testsuite>')
++    partial = score_directory(tmp_path, tmp_path)
++    assert partial.valid and partial.reward == 0.5
++
++    xml.write_text('<testsuite errors="1">' + cases + '<testcase name="collection"><error/></testcase></testsuite>')
++    invalid = score_directory(tmp_path, tmp_path)
++    assert not invalid.valid and invalid.reward == 0
++    assert float((tmp_path / "reward.txt").read_text()) == 0
+--- original/tools/build_delivery.py
++++ candidate/tools/build_delivery.py
+@@ -0,0 +1,48 @@
++"""Rebuild the reviewed Step 5 delivery from its project directory."""
++import argparse
++import hashlib
++import json
++import zipfile
++from pathlib import Path
++
++
++ROOT = Path(__file__).resolve().parents[1]
++SOURCES = (
++    "README.md", "TECHNICAL-EXPLANATION.md", "STEP-05-AUDIT-REPORT.md",
++    "factory", "tests", "pyproject.toml", ".gitignore", ".gitattributes",
++    ".agents/skills", "Innodata-Track1-Antigravity-Kit", "step-05",
++    "evidence", "tools/build_delivery.py", "runs/step02-pilot-20261205-2056",
++    "runs/step03-batch-20261205-2147", "runs/step03-batch-20261205-2150",
++    "runs/step03-batch-20261205-2152", "runs/step03-batch-20261205-2201",
++    "runs/step03-batch-20261205-2210", "runs/judge-original", "runs/judge-final",
++)
++
++
++def build(destination: Path) -> None:
++    if destination.is_relative_to(ROOT):
++        raise ValueError("Choose a new ZIP path outside the project")
++    paths = []
++    for name in SOURCES:
++        path = (ROOT / name).resolve(strict=True)
++        for item in path.rglob("*") if path.is_dir() else [path]:
++            if item.is_symlink():
++                raise ValueError(f"Unexpected symlink: {item}")
++            if item.is_file() and not {"__pycache__", ".pytest_cache"}.intersection(item.parts):
++                paths.append(item)
++    for run in ("judge-original", "judge-final"):
++        index = ROOT / "runs" / run / "batch-index.json"
++        if len(json.loads(index.read_text())["tasks"]) != 5:
++            raise ValueError(f"Incomplete batch: {index}")
++    with zipfile.ZipFile(destination, "x", compression=zipfile.ZIP_DEFLATED) as archive:
++        for path in sorted(paths, key=lambda p: p.relative_to(ROOT).as_posix()):
++            entry = zipfile.ZipInfo(path.relative_to(ROOT).as_posix(), (2026, 12, 6, 0, 0, 0))
++            entry.create_system = 3
++            entry.external_attr = (0o100755 if path.suffix == ".sh" else 0o100644) << 16
++            archive.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
++    print(f"{len(paths)} files; SHA-256 {hashlib.sha256(destination.read_bytes()).hexdigest()}")
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("zip", type=Path)
++    build(parser.parse_args().zip.resolve())

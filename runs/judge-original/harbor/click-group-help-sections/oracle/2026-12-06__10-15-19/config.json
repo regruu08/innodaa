@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__10-15-19",
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-group-help-sections\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\packages\\click-group-help-sections"
+        }
+    ]
+}

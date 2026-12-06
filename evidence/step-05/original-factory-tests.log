@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\project\.venvs\click\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\original-source
+configfile: pyproject.toml
+collecting ... collected 2 items
+
+tests/test_scorer.py::test_scorer_four_synthetic_outcome_sets PASSED     [ 50%]
+tests/test_scorer.py::test_scorer_rejects_missing_or_skipped_or_duplicate PASSED [100%]
+
+============================== 2 passed in 0.14s ==============================

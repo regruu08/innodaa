@@ -1,0 +1,44 @@
+Note: switching to 'cf19179e8e2fd54c601378cec9e0d21bb12b6fb1'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Factory error: Output directory must be empty for fresh validation: C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\tmpmzis9g2n\validate
+cwd=C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\project source=C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\project python=C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\project\.venvs\click\Scripts\python.exe
+reused populated output + failed launch: validate exit 2
+{
+  "requested_count": 1,
+  "generated_count": 1,
+  "accepted_count": null,
+  "elapsed_sec": 3.12,
+  "out_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmpmzis9g2n\\ungraded",
+  "manifest": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\tmpmzis9g2n\\ungraded\\run_manifest.json",
+  "packages": [
+    {
+      "task_id": "click-mutex-option-groups",
+      "status": "GENERATED_UNVERIFIED",
+      "content_sha256": "36e692a4f31496a70e69f17ddd39fc95624aceb45aa8f23c3063cad63d518910",
+      "feature_ids": 9,
+      "regression_ids": 5
+    }
+  ]
+}
+ungraded exit, accepted_count, task status: 0 None GENERATED_UNVERIFIED
+actual upstream target grep: c6147b5f6168907f83b27dc1078d0de2f20ffc64:src/click/core.py:3827:# step5_upstream_only
+upstream target hit: REJECTED Candidate click-mutex-option-groups rejected: keyword hits in target files base={}, upstream={'step5_upstream_only': ['src/click/core.py:3827:# step5_upstream_only']}
+missing AST anchor: REJECTED Required AST symbol missing in repo: src/click/core.py:Command.parse_args
+XML with unexpected collection error: valid, reward False 0.0
+import failure: shell rc 1 scorer called False
+pytest failure: shell rc 3 scorer called False

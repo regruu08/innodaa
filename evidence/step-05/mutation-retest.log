@@ -1,0 +1,13 @@
+Revision cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 selectors 10
+C:\Users\anujs\OneDrive\Desktop\innodaa\audit-05\probe-mutation-gwei3vup\src\click\__init__.py
+...F......                                                               [100%]
+================================== FAILURES ===================================
+__________ test_prompt_max_attempts_applies_to_confirmation_mismatch __________
+tests\test_prompt_retry_limit.py:80: in test_prompt_max_attempts_applies_to_confirmation_mismatch
+    assert aborted.exit_code == 1
+E   assert 0 == 1
+E    +  where 0 = <Result okay>.exit_code
+=========================== short test summary info ===========================
+FAILED tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch
+1 failed, 9 passed in 1.47s
+Expected failures observed: 1

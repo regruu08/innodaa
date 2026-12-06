@@ -1,0 +1,27 @@
+fatal: bad revision 'HEAD'
+[
+  {
+    "check": "preflight-count-one",
+    "role": "nop",
+    "trial": "677f4c69-1043-4a63-803d-21b17d11d204",
+    "reward": 0
+  },
+  {
+    "check": "preflight-count-one",
+    "role": "oracle",
+    "trial": "692f13eb-9543-452b-96b6-675f5d43880c",
+    "reward": 1
+  },
+  {
+    "check": "validate-final-mutex",
+    "role": "nop",
+    "trial": "7a45c37c-1021-4873-933a-4165d230a871",
+    "reward": 0
+  },
+  {
+    "check": "validate-final-mutex",
+    "role": "oracle",
+    "trial": "355a3832-828b-4985-803a-bc122aaa49c5",
+    "reward": 1
+  }
+]

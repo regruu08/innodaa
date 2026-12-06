@@ -1,0 +1,9 @@
+tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties
+tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled
+tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching
+tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority
+tests/test_shell_completion.py::test_command
+tests/test_shell_completion.py::test_group
+tests/test_shell_completion.py::test_chained
+tests/test_shell_completion.py::test_completion_item_data
+tests/test_shell_completion.py::test_add_completion_class

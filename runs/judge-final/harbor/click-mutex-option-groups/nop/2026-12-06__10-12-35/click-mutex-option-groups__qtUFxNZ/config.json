@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-mutex-option-groups"
+    },
+    "trial_name": "click-mutex-option-groups__qtUFxNZ",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-mutex-option-groups\\nop\\2026-12-06__10-12-35",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a5d4a23a-0658-46fa-8d7f-1830da23a938"
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__10-16-37",
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\validate-final-mutex\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-mutex-option-groups"
+        }
+    ]
+}

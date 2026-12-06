@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "../logs/family_probes.py",
+    "../click",
+    "runs/judge-final/packages"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:17:14.282905+05:30",
+  "exit": 0,
+  "seconds": 3.771
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__10-19-44",
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-choice-aliases\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\packages\\click-choice-aliases"
+        }
+    ]
+}

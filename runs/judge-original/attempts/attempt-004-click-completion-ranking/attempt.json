@@ -1,0 +1,192 @@
+{
+  "elapsed_sec": 134.39,
+  "blueprint": {
+    "task_id": "click-completion-ranking",
+    "dimension": "shell-completion-priority-ranking",
+    "title": "Priority-Ordered Shell Completion Ranking on CompletionItem and ShellComplete",
+    "cli_example": "comp = ShellComplete(cli, {}, 'app', '_APP_COMPLETE', rank_by_priority=True)\nitems = comp.get_completions(['--env'], 'dev')",
+    "expected_behavior": "`CompletionItem(..., priority=0)` and `ShellComplete(..., rank_by_priority=True)` sort matching completions in descending `priority` order while preserving stable tie ordering and metadata.",
+    "edge_case": "Equal priorities preserve emission order; negative priorities trail default `0`; nonmatching items stay excluded; `bool` or non-`int` priority raises `TypeError`.",
+    "preserved_behavior": "`rank_by_priority=False` (default) preserves original completion order; arbitrary `CompletionItem` kwargs and shell script formatting remain intact.",
+    "target_files": [
+      "src/click/shell_completion.py"
+    ],
+    "regression_targets": [
+      "tests/test_shell_completion.py::test_command",
+      "tests/test_shell_completion.py::test_group",
+      "tests/test_shell_completion.py::test_chained",
+      "tests/test_shell_completion.py::test_completion_item_data",
+      "tests/test_shell_completion.py::test_add_completion_class"
+    ],
+    "requirement_to_tests": {
+      "REQ-1 (Descending priority sort & stable tie-breaking)": [
+        "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties"
+      ],
+      "REQ-2 (Default emission order preserved when opt-in disabled)": [
+        "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled"
+      ],
+      "REQ-3 (Formatting metadata, filtering & priority type guard)": [
+        "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching",
+        "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority"
+      ]
+    },
+    "novelty": {
+      "keywords": [
+        "rank_by_priority",
+        "completion_priority"
+      ],
+      "base_hits": {},
+      "upstream_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "upstream_hits": {},
+      "changelog_hits": [],
+      "is_novel": true,
+      "summary": "No matching symbols or rules found at base commit, CHANGES.md, or upstream HEAD."
+    },
+    "symbol_locations": {
+      "src/click/shell_completion.py:CompletionItem.__init__": {
+        "file_path": "src/click/shell_completion.py",
+        "symbol": "CompletionItem.__init__",
+        "start_line": 88,
+        "end_line": 98
+      },
+      "src/click/shell_completion.py:ShellComplete.__init__": {
+        "file_path": "src/click/shell_completion.py",
+        "symbol": "ShellComplete.__init__",
+        "start_line": 306,
+        "end_line": 316
+      },
+      "src/click/shell_completion.py:ShellComplete.get_completions": {
+        "file_path": "src/click/shell_completion.py",
+        "symbol": "ShellComplete.get_completions",
+        "start_line": 353,
+        "end_line": 365
+      }
+    }
+  },
+  "static_check": {
+    "content_sha256": "1d1480adc679aaed5218d5295b78d7e6bfe1aa698ba043c94a6166594f677b28",
+    "feature_ids": 4,
+    "regression_ids": 5,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "attempt": {
+    "attempt": 4,
+    "task_id": "click-completion-ranking",
+    "dimension": "shell-completion-priority-ranking",
+    "generation_mode": "local-ast",
+    "model_id": "none (local AST synthesizer)",
+    "status": "ACCEPTED",
+    "reason": "Nop=0.0 (all features fail, all regressions pass) and Oracle=1.0 (all pass).",
+    "package_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\packages\\click-completion-ranking",
+    "content_sha256": "1d1480adc679aaed5218d5295b78d7e6bfe1aa698ba043c94a6166594f677b28",
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "errors": []
+  },
+  "nop": {
+    "agent": "nop",
+    "command": [
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\harbor.exe",
+      "run",
+      "-p",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\packages\\click-completion-ranking",
+      "-a",
+      "nop",
+      "-k",
+      "1",
+      "-o",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\nop",
+      "--no-delete",
+      "-y"
+    ],
+    "returncode": 0,
+    "wall_sec": 66.74,
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\nop",
+    "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\nop\\2026-12-06__10-16-28\\result.json",
+    "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\nop\\2026-12-06__10-16-28\\click-completion-ranking__CKcuDZa",
+    "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\nop\\2026-12-06__10-16-28\\click-completion-ranking__CKcuDZa\\result.json",
+    "reward": 0.0,
+    "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\nop\\2026-12-06__10-16-28\\click-completion-ranking__CKcuDZa\\verifier\\outcome-summary.json",
+    "outcome_summary": {
+      "reward": 0.0,
+      "valid": true,
+      "feature_total": 4,
+      "feature_passed": 0,
+      "feature_failed": 4,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": "failed",
+        "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": "failed",
+        "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": "failed",
+        "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": "failed"
+      },
+      "regression_outcomes": {
+        "tests/test_shell_completion.py::test_command": "passed",
+        "tests/test_shell_completion.py::test_group": "passed",
+        "tests/test_shell_completion.py::test_chained": "passed",
+        "tests/test_shell_completion.py::test_completion_item_data": "passed",
+        "tests/test_shell_completion.py::test_add_completion_class": "passed"
+      }
+    },
+    "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\nop\\2026-12-06__10-16-28\\click-completion-ranking__CKcuDZa\\verifier\\pytest-output.log",
+    "oracle_log_path": null,
+    "stdout_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:34 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 34s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\ha\nrbor\\click-completion-ranking\\nop\\2026-12-06__10-16-28\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\ha\nrbor\\click-completion-ranking\\nop`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\ha\nrbor\\click-completion-ranking\\nop\\2026-12-06__10-16-28`\n",
+    "stderr_tail": "fatal: bad revision 'HEAD'"
+  },
+  "oracle": {
+    "agent": "oracle",
+    "command": [
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\harbor.exe",
+      "run",
+      "-p",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\packages\\click-completion-ranking",
+      "-a",
+      "oracle",
+      "-k",
+      "1",
+      "-o",
+      "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle",
+      "--no-delete",
+      "-y"
+    ],
+    "returncode": 0,
+    "wall_sec": 57.01,
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle",
+    "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34\\result.json",
+    "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34\\click-completion-ranking__uXvgmXA",
+    "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34\\click-completion-ranking__uXvgmXA\\result.json",
+    "reward": 1.0,
+    "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34\\click-completion-ranking__uXvgmXA\\verifier\\outcome-summary.json",
+    "outcome_summary": {
+      "reward": 1.0,
+      "valid": true,
+      "feature_total": 4,
+      "feature_passed": 4,
+      "feature_failed": 0,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": "passed",
+        "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": "passed",
+        "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": "passed",
+        "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": "passed"
+      },
+      "regression_outcomes": {
+        "tests/test_shell_completion.py::test_command": "passed",
+        "tests/test_shell_completion.py::test_group": "passed",
+        "tests/test_shell_completion.py::test_chained": "passed",
+        "tests/test_shell_completion.py::test_completion_item_data": "passed",
+        "tests/test_shell_completion.py::test_add_completion_class": "passed"
+      }
+    },
+    "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34\\click-completion-ranking__uXvgmXA\\verifier\\pytest-output.log",
+    "oracle_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\harbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34\\click-completion-ranking__uXvgmXA\\agent\\oracle.txt",
+    "stdout_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:29 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 29s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\ha\nrbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\ha\nrbor\\click-completion-ranking\\oracle`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\ha\nrbor\\click-completion-ranking\\oracle\\2026-12-06__10-17-34`\n",
+    "stderr_tail": "fatal: bad revision 'HEAD'"
+  }
+}

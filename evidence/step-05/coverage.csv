@@ -1,0 +1,143 @@
+revision,path,lines,sha256,review
+received,.agents/skills/innodata-harbor-batch/scripts/check_batch.py,121,5881463bb312289090d4ded74b50df966acd1d1d20ae18afdbe3ec3d00f2dff7,See named code or document row in audit report
+received,.agents/skills/innodata-harbor-pilot/scripts/check_package.py,64,b3175e54067e2d8329b96d4b4f1a124b26e647cdc97e5b9f3b40edbe2fc6b7b7,See named code or document row in audit report
+received,.agents/skills/innodata-submission-docs/scripts/render_results.py,36,2baa2fb471a317247519def188d740d0929f7c31edc53717cb184fd4867b8205,See named code or document row in audit report
+received,.gitattributes,7,26008d3fe27446475052e9ddaa06bad609f492f04eaaa43fc3095c5feb653ca2,See named code or document row in audit report
+received,.gitignore,10,c20c2ae2656c4f717634f9a758f4bd46278b5d0851f3bf532564922db16d1445,See named code or document row in audit report
+received,factory/__init__.py,4,f73c362ffad4b1ca2a138a261d72df20749c9fd8dfb1d8605fa5728d8c56f9c8,See named code or document row in audit report
+received,factory/__main__.py,8,c3af5b794f119f34447a586cb5c21a3c9f648ef2d52f741a27e4decdde1fc4e2,See named code or document row in audit report
+received,factory/cli.py,325,ff5caa34feeee6490cb6f9cf4479c8816670a18e2db795cef4ce32dce53ead6e,See named code or document row in audit report
+received,factory/families.py,1738,3af5360aff9b400a52df17a67aa613f2e3152450515cb407813c56ddafe361eb,See named code or document row in audit report
+received,factory/harbor_runner.py,218,edfc19a37af61513f0c32ce79fba5b21e9025466b119828cf25a12496f9d6e14,See named code or document row in audit report
+received,factory/model_client.py,123,d919a6c1f846d5e683183bc641471f836a0ef39d87bd9ae728d0e5e2b24e7536,See named code or document row in audit report
+received,factory/packager.py,285,768d59ef05a2087f69f56e27f29169eaf419c685eb6f99c3fe3d4a507e0d67d5,See named code or document row in audit report
+received,factory/repo_inspector.py,214,83422e1edeedb33cb7a2b23bf7b81b6037230fdc5d53e2c8f7f80638160c9e53,See named code or document row in audit report
+received,factory/scorer.py,211,8e1df620f19918c12e36690992535eec6d943adf52105d3cdb38e7e3f2b8b138,See named code or document row in audit report
+received,factory/specs.py,102,299031f2c7c029438833026beb7a5acead37d2f5a510db0793934d3e6dbcaa2e,See named code or document row in audit report
+received,factory/synthesizer.py,211,15c611f1f2503d2d0d5a02c2fac3e21abeefa7f97b5889189a93d962d615e4bf,See named code or document row in audit report
+received,pyproject.toml,21,aed7972081e5419b3c7d7de57201f54ec9eaa3f21686f426d489527168a447e8,See named code or document row in audit report
+received,README.md,137,83634a344402beae5d89778a9e42576fac8f1c9aa86e7866e7f9e5ce78f80dd9,See named code or document row in audit report
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/instruction.md,30,9bee7a236d0d726b2dd7b84351c35f1de46e50844fc7082ab203235cad99aa51,"Public contract, edge behavior, target SHA and test coverage"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/solution/feature.patch,55,e11988fbeaa627b99411fb7061fff368c3a02b036d1151627e85c5f597afa252,Reference change scoped to one Click module; clean application and oracle
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/task.toml,17,cc42e046b771155e954adf6eae2b5f970a8cc96cf1cbca10088ebc7477814cc0,"Harbor metadata, license, base pin, timeouts"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/tests/fail_to_pass.json,6,8fa5a84516c5ebb965247b01ff3ecdb93750d68058503c64493c7bf7efb2eb5a,"Feature membership, unique IDs, nop and oracle XML"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/tests/pass_to_pass.json,8,aace8e92447cc4124f2e993aa87cb8e2a5a51be6a0fbb6c1882d9bba86f42574,"Selected existing native cases, membership and both roles"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/tests/score_results.py,129,087460d1abbf330793775b3264ede748eb4ee303a43c953acbd5d95e4018e1a6,"Standalone XML grading, missing/invalid outcome rules"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/tests/test.sh,32,003fdabc3a95d9e7b9997dc75f7dbc0b31ec2ea888f869256eee755c8042cbcd,"Manifest selection, Click path, JUnit, shell status and scoring"
+received,runs/step03-batch-20261205-2210/packages/click-choice-aliases/tests/test_choice_aliases.py,92,88198f5f2600d191ffb1aad879a20ada3721681418f7af8b81d578cde031f102,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/instruction.md,28,0a6efeadb62bcd3fcc3680109169a325841832c942b5e70bdbfb69fa330b2f92,"Public contract, edge behavior, target SHA and test coverage"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/solution/feature.patch,62,03c048982e90d43eeafec7b12579a62e4e01add02dd408c1d3516f3508bc4bf2,Reference change scoped to one Click module; clean application and oracle
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/task.toml,17,8c964ea1b7ab9bb639d5f8624807314046d03abb1384f2e87dbe2558e3a96726,"Harbor metadata, license, base pin, timeouts"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/tests/fail_to_pass.json,6,d98dbba61eaf44e150c40a52b82950f9f05dd4286d7727079cb9514f6c662342,"Feature membership, unique IDs, nop and oracle XML"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/tests/pass_to_pass.json,7,975b59d95c2506734eae1a17f50d344bb57b8e82594c3da8891296323dcf9d66,"Selected existing native cases, membership and both roles"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/tests/score_results.py,129,087460d1abbf330793775b3264ede748eb4ee303a43c953acbd5d95e4018e1a6,"Standalone XML grading, missing/invalid outcome rules"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/tests/test.sh,32,9914ec269a32be54d428b7dbe896cff62c865626721e06f6ba82fd996e1b4b15,"Manifest selection, Click path, JUnit, shell status and scoring"
+received,runs/step03-batch-20261205-2210/packages/click-completion-ranking/tests/test_completion_ranking.py,86,89149596f86e05387a1e5350343d3d0b63cd8ff9f85b021b6568a8842975d9da,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/instruction.md,31,f7874260bf0a7b49aab4d19f523dad83f9b300e239ed959f2c8fdc3a02d69750,"Public contract, edge behavior, target SHA and test coverage"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/solution/feature.patch,132,32403654db9c2123f262e41dc4f45c9ff38d26e31cf5c9164191afd08caf0e23,Reference change scoped to one Click module; clean application and oracle
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/task.toml,17,7be0b3d338f8726d019f5a9f20e8f0c9d4cf9a5f39c56a43337526efaae10dd9,"Harbor metadata, license, base pin, timeouts"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/tests/fail_to_pass.json,6,4616a26eea85d9f02f35105eb22c802861aeded342401b28984e408770c4d026,"Feature membership, unique IDs, nop and oracle XML"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/tests/pass_to_pass.json,7,aa24bf5f3775ce84eb8bfbed5b1afabb01ff3ca40b7abf14f82f602bd44e2547,"Selected existing native cases, membership and both roles"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/tests/score_results.py,129,087460d1abbf330793775b3264ede748eb4ee303a43c953acbd5d95e4018e1a6,"Standalone XML grading, missing/invalid outcome rules"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/tests/test.sh,32,371e06c39e5d25b14d1ac3ea86981290167256b3f6893fd626616adde9106a0a,"Manifest selection, Click path, JUnit, shell status and scoring"
+received,runs/step03-batch-20261205-2210/packages/click-group-help-sections/tests/test_group_help_sections.py,110,e4629103e6e1917ee775a8186e057d2917d42265d450b02842b6e405bb787a70,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/instruction.md,37,6eb955ffc7b8200eebb2cdf26700409a499b545b941f504188214fa8c3a99302,"Public contract, edge behavior, target SHA and test coverage"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/solution/feature.patch,99,296e9ce0123ed5c03fb7c297598b27328696c0fe6def51825191d54b21b60916,Reference change scoped to one Click module; clean application and oracle
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/task.toml,17,d6727276210d6d1b2e1108b830bcaa629a4acf81ec4245ecb9564051a635f8b6,"Harbor metadata, license, base pin, timeouts"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/tests/fail_to_pass.json,11,55b9d711a12daa3fd1ebdf4a0e5b120d255364543724de315dcb1c2fd239fc5b,"Feature membership, unique IDs, nop and oracle XML"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/tests/pass_to_pass.json,7,161390134f59b74d47989eaf3371d804268617f2e19cde45bc6fea01052391ff,"Selected existing native cases, membership and both roles"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/tests/score_results.py,129,087460d1abbf330793775b3264ede748eb4ee303a43c953acbd5d95e4018e1a6,"Standalone XML grading, missing/invalid outcome rules"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/tests/test.sh,32,e60a38579eb58466d177a5032d921d2880cba47b89eae1a1b01f35722b862cb6,"Manifest selection, Click path, JUnit, shell status and scoring"
+received,runs/step03-batch-20261205-2210/packages/click-mutex-option-groups/tests/test_mutex_groups.py,171,722bf40d4d37f605039c325991b71dd4186fcd4248eea141c668881104f045b6,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/instruction.md,29,222c9c85577deb689b270526a978bef6ec1feaf828b922e9f53d59af56d34e00,"Public contract, edge behavior, target SHA and test coverage"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/solution/feature.patch,60,428c053b18566ca7b1a1be2dc6f169a38fe7c7950b0810b6a7376c4c8bab1ef1,Reference change scoped to one Click module; clean application and oracle
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/task.toml,17,dce75b245396f6f50ec0573fb736836fcecf8fd7fb78002eca463363a47ab8cc,"Harbor metadata, license, base pin, timeouts"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/tests/fail_to_pass.json,7,f8f74730cfdff6fab456b1f2af22b2d47b7776750e658269a21da1b3764059bd,"Feature membership, unique IDs, nop and oracle XML"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/tests/pass_to_pass.json,7,3883ee74fa47915f0efaf798ce4923553541bcb6bfe68e3279902f28a12304b8,"Selected existing native cases, membership and both roles"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/tests/score_results.py,129,087460d1abbf330793775b3264ede748eb4ee303a43c953acbd5d95e4018e1a6,"Standalone XML grading, missing/invalid outcome rules"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/tests/test.sh,32,fe55fdc01ca3e44e18c441b7bb511b734b686644871c17b9c98c07e75216aacb,"Manifest selection, Click path, JUnit, shell status and scoring"
+received,runs/step03-batch-20261205-2210/packages/click-prompt-retry-limit/tests/test_prompt_retry_limit.py,90,f5cfa2a44e594ca80602330e57ca74c7b498048b3efa6df451ddd42a269d5542,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+received,TECHNICAL-EXPLANATION.md,124,db8e14a4bac14b904a2a97e35373a7bf8b68bb4773948e587dbfa3b1e2aed18a,See named code or document row in audit report
+received,tests/test_scorer.py,111,32b7b93f91ad6149e84f45f433a8658f676589232be274adf1c76e0a2de82fb0,See named code or document row in audit report
+corrected,.agents/skills/innodata-harbor-batch/scripts/check_batch.py,121,5881463bb312289090d4ded74b50df966acd1d1d20ae18afdbe3ec3d00f2dff7,See named code or document row in audit report
+corrected,.agents/skills/innodata-harbor-pilot/scripts/check_package.py,64,b3175e54067e2d8329b96d4b4f1a124b26e647cdc97e5b9f3b40edbe2fc6b7b7,See named code or document row in audit report
+corrected,.agents/skills/innodata-submission-docs/scripts/render_results.py,36,2baa2fb471a317247519def188d740d0929f7c31edc53717cb184fd4867b8205,See named code or document row in audit report
+corrected,.gitattributes,7,26008d3fe27446475052e9ddaa06bad609f492f04eaaa43fc3095c5feb653ca2,See named code or document row in audit report
+corrected,.gitignore,10,c20c2ae2656c4f717634f9a758f4bd46278b5d0851f3bf532564922db16d1445,See named code or document row in audit report
+corrected,factory/__init__.py,4,f73c362ffad4b1ca2a138a261d72df20749c9fd8dfb1d8605fa5728d8c56f9c8,See named code or document row in audit report
+corrected,factory/__main__.py,8,c3af5b794f119f34447a586cb5c21a3c9f648ef2d52f741a27e4decdde1fc4e2,See named code or document row in audit report
+corrected,factory/cli.py,314,3ca43afb1e9596e055ddd3d3c3813bfbbf310f9e5be117d42b480a457c0a2e9b,See named code or document row in audit report
+corrected,factory/families.py,1759,3ef5156367e35b1023f6bd32a0169ea6e1fd79676955a400d50698152b9d791b,See named code or document row in audit report
+corrected,factory/harbor_runner.py,247,c6f690beeba087d2b16f0c4bcec293b6a0036eef97d185e90607296be89caeab,See named code or document row in audit report
+corrected,factory/model_client.py,123,d919a6c1f846d5e683183bc641471f836a0ef39d87bd9ae728d0e5e2b24e7536,See named code or document row in audit report
+corrected,factory/packager.py,158,4a37c53f4dae0ccb0a4522bf7215ad6c3a3661489b1da6f528ea5dae7510a3b1,See named code or document row in audit report
+corrected,factory/repo_inspector.py,216,b0e9f1c091f3f0e4d43d2d1848150b581619f8597cb3dbf7f947d10e114b3e58,See named code or document row in audit report
+corrected,factory/scorer.py,243,2c761f039e2e20bcff028c33b13f1bb85326cb3d8ab5ef0c975d751dbac517a0,See named code or document row in audit report
+corrected,factory/specs.py,102,299031f2c7c029438833026beb7a5acead37d2f5a510db0793934d3e6dbcaa2e,See named code or document row in audit report
+corrected,factory/synthesizer.py,211,15c611f1f2503d2d0d5a02c2fac3e21abeefa7f97b5889189a93d962d615e4bf,See named code or document row in audit report
+corrected,pyproject.toml,21,aed7972081e5419b3c7d7de57201f54ec9eaa3f21686f426d489527168a447e8,See named code or document row in audit report
+corrected,README.md,181,476d350522d3feeb9a996b7b8326bea9c76a8fa1ca7d5a593b0d3a8d003232ff,See named code or document row in audit report
+corrected,runs/judge-final/packages/click-choice-aliases/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+corrected,runs/judge-final/packages/click-choice-aliases/instruction.md,30,9bee7a236d0d726b2dd7b84351c35f1de46e50844fc7082ab203235cad99aa51,"Public contract, edge behavior, target SHA and test coverage"
+corrected,runs/judge-final/packages/click-choice-aliases/solution/feature.patch,55,e11988fbeaa627b99411fb7061fff368c3a02b036d1151627e85c5f597afa252,Reference change scoped to one Click module; clean application and oracle
+corrected,runs/judge-final/packages/click-choice-aliases/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+corrected,runs/judge-final/packages/click-choice-aliases/task.toml,17,cc42e046b771155e954adf6eae2b5f970a8cc96cf1cbca10088ebc7477814cc0,"Harbor metadata, license, base pin, timeouts"
+corrected,runs/judge-final/packages/click-choice-aliases/tests/fail_to_pass.json,6,8fa5a84516c5ebb965247b01ff3ecdb93750d68058503c64493c7bf7efb2eb5a,"Feature membership, unique IDs, nop and oracle XML"
+corrected,runs/judge-final/packages/click-choice-aliases/tests/pass_to_pass.json,8,aace8e92447cc4124f2e993aa87cb8e2a5a51be6a0fbb6c1882d9bba86f42574,"Selected existing native cases, membership and both roles"
+corrected,runs/judge-final/packages/click-choice-aliases/tests/score_results.py,243,2c761f039e2e20bcff028c33b13f1bb85326cb3d8ab5ef0c975d751dbac517a0,"Standalone XML grading, missing/invalid outcome rules"
+corrected,runs/judge-final/packages/click-choice-aliases/tests/test.sh,36,99d5515260fe1bff75a374d12231c0dafe633bfe8ccc1c8cdca84e89b8ab7db8,"Manifest selection, Click path, JUnit, shell status and scoring"
+corrected,runs/judge-final/packages/click-choice-aliases/tests/test_choice_aliases.py,92,88198f5f2600d191ffb1aad879a20ada3721681418f7af8b81d578cde031f102,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+corrected,runs/judge-final/packages/click-completion-ranking/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+corrected,runs/judge-final/packages/click-completion-ranking/instruction.md,28,0a6efeadb62bcd3fcc3680109169a325841832c942b5e70bdbfb69fa330b2f92,"Public contract, edge behavior, target SHA and test coverage"
+corrected,runs/judge-final/packages/click-completion-ranking/solution/feature.patch,62,03c048982e90d43eeafec7b12579a62e4e01add02dd408c1d3516f3508bc4bf2,Reference change scoped to one Click module; clean application and oracle
+corrected,runs/judge-final/packages/click-completion-ranking/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+corrected,runs/judge-final/packages/click-completion-ranking/task.toml,17,8c964ea1b7ab9bb639d5f8624807314046d03abb1384f2e87dbe2558e3a96726,"Harbor metadata, license, base pin, timeouts"
+corrected,runs/judge-final/packages/click-completion-ranking/tests/fail_to_pass.json,6,d98dbba61eaf44e150c40a52b82950f9f05dd4286d7727079cb9514f6c662342,"Feature membership, unique IDs, nop and oracle XML"
+corrected,runs/judge-final/packages/click-completion-ranking/tests/pass_to_pass.json,7,975b59d95c2506734eae1a17f50d344bb57b8e82594c3da8891296323dcf9d66,"Selected existing native cases, membership and both roles"
+corrected,runs/judge-final/packages/click-completion-ranking/tests/score_results.py,243,2c761f039e2e20bcff028c33b13f1bb85326cb3d8ab5ef0c975d751dbac517a0,"Standalone XML grading, missing/invalid outcome rules"
+corrected,runs/judge-final/packages/click-completion-ranking/tests/test.sh,36,3bf8549b9c1e9fa1dda6329ec1f5c3fbbaaf3d943dfe0f2ad8dfa7ac3112716a,"Manifest selection, Click path, JUnit, shell status and scoring"
+corrected,runs/judge-final/packages/click-completion-ranking/tests/test_completion_ranking.py,86,89149596f86e05387a1e5350343d3d0b63cd8ff9f85b021b6568a8842975d9da,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+corrected,runs/judge-final/packages/click-group-help-sections/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+corrected,runs/judge-final/packages/click-group-help-sections/instruction.md,31,f7874260bf0a7b49aab4d19f523dad83f9b300e239ed959f2c8fdc3a02d69750,"Public contract, edge behavior, target SHA and test coverage"
+corrected,runs/judge-final/packages/click-group-help-sections/solution/feature.patch,134,f8f5703decc2afdb27503681fc8f16b87d7289e8b148897ee15f65633e53bd7b,Reference change scoped to one Click module; clean application and oracle
+corrected,runs/judge-final/packages/click-group-help-sections/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+corrected,runs/judge-final/packages/click-group-help-sections/task.toml,17,7be0b3d338f8726d019f5a9f20e8f0c9d4cf9a5f39c56a43337526efaae10dd9,"Harbor metadata, license, base pin, timeouts"
+corrected,runs/judge-final/packages/click-group-help-sections/tests/fail_to_pass.json,6,4616a26eea85d9f02f35105eb22c802861aeded342401b28984e408770c4d026,"Feature membership, unique IDs, nop and oracle XML"
+corrected,runs/judge-final/packages/click-group-help-sections/tests/pass_to_pass.json,7,aa24bf5f3775ce84eb8bfbed5b1afabb01ff3ca40b7abf14f82f602bd44e2547,"Selected existing native cases, membership and both roles"
+corrected,runs/judge-final/packages/click-group-help-sections/tests/score_results.py,243,2c761f039e2e20bcff028c33b13f1bb85326cb3d8ab5ef0c975d751dbac517a0,"Standalone XML grading, missing/invalid outcome rules"
+corrected,runs/judge-final/packages/click-group-help-sections/tests/test.sh,36,46a8a4e0e832f0017953b180e149ab46217d866a67d574667c7af63cbbab74a1,"Manifest selection, Click path, JUnit, shell status and scoring"
+corrected,runs/judge-final/packages/click-group-help-sections/tests/test_group_help_sections.py,113,e2d228bbafc4cf38490cc2beeb09c0bf2548e8d9c7b92a194d25f0193a6eb943,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+corrected,runs/judge-final/packages/click-mutex-option-groups/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+corrected,runs/judge-final/packages/click-mutex-option-groups/instruction.md,37,ef2bcb727f379b5981d9544137bafc49312d3911f3017c1ec4d726a2200596a9,"Public contract, edge behavior, target SHA and test coverage"
+corrected,runs/judge-final/packages/click-mutex-option-groups/solution/feature.patch,118,d2548701a683aea6fa15b53193baf9ed785a499e68f184fbf7f5e74a3f413bcd,Reference change scoped to one Click module; clean application and oracle
+corrected,runs/judge-final/packages/click-mutex-option-groups/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+corrected,runs/judge-final/packages/click-mutex-option-groups/task.toml,17,d6727276210d6d1b2e1108b830bcaa629a4acf81ec4245ecb9564051a635f8b6,"Harbor metadata, license, base pin, timeouts"
+corrected,runs/judge-final/packages/click-mutex-option-groups/tests/fail_to_pass.json,11,55b9d711a12daa3fd1ebdf4a0e5b120d255364543724de315dcb1c2fd239fc5b,"Feature membership, unique IDs, nop and oracle XML"
+corrected,runs/judge-final/packages/click-mutex-option-groups/tests/pass_to_pass.json,7,161390134f59b74d47989eaf3371d804268617f2e19cde45bc6fea01052391ff,"Selected existing native cases, membership and both roles"
+corrected,runs/judge-final/packages/click-mutex-option-groups/tests/score_results.py,243,2c761f039e2e20bcff028c33b13f1bb85326cb3d8ab5ef0c975d751dbac517a0,"Standalone XML grading, missing/invalid outcome rules"
+corrected,runs/judge-final/packages/click-mutex-option-groups/tests/test.sh,36,5a16415048abf03316471ee877d2defe1552db4bf182af558b5765941fe5a83b,"Manifest selection, Click path, JUnit, shell status and scoring"
+corrected,runs/judge-final/packages/click-mutex-option-groups/tests/test_mutex_groups.py,183,d80b4cf649085a721462c05f9f83aefa118300b9f8982a7bcc132746055d3556,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/environment/Dockerfile,13,cb355c6321c884654fd590b41ccc3fe43b09204811338a2896bf9b694e5dd232,"Clean checkout, native dependencies, stage separation"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/instruction.md,29,222c9c85577deb689b270526a978bef6ec1feaf828b922e9f53d59af56d34e00,"Public contract, edge behavior, target SHA and test coverage"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/solution/feature.patch,60,428c053b18566ca7b1a1be2dc6f169a38fe7c7950b0810b6a7376c4c8bab1ef1,Reference change scoped to one Click module; clean application and oracle
+corrected,runs/judge-final/packages/click-prompt-retry-limit/solution/solve.sh,21,2b0bc21492d065aedda19f2602d706c11bb61390e56bd808c9882c26019b5b55,"Patch check/apply, fail-fast and expected Click import"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/task.toml,17,dce75b245396f6f50ec0573fb736836fcecf8fd7fb78002eca463363a47ab8cc,"Harbor metadata, license, base pin, timeouts"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/tests/fail_to_pass.json,7,f8f74730cfdff6fab456b1f2af22b2d47b7776750e658269a21da1b3764059bd,"Feature membership, unique IDs, nop and oracle XML"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/tests/pass_to_pass.json,7,3883ee74fa47915f0efaf798ce4923553541bcb6bfe68e3279902f28a12304b8,"Selected existing native cases, membership and both roles"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/tests/score_results.py,243,2c761f039e2e20bcff028c33b13f1bb85326cb3d8ab5ef0c975d751dbac517a0,"Standalone XML grading, missing/invalid outcome rules"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/tests/test.sh,36,348cdc61da7f7155b2e1a3291d5184ccda44feea32131b2aaaad9e64ff0b687d,"Manifest selection, Click path, JUnit, shell status and scoring"
+corrected,runs/judge-final/packages/click-prompt-retry-limit/tests/test_prompt_retry_limit.py,90,f5cfa2a44e594ca80602330e57ca74c7b498048b3efa6df451ddd42a269d5542,"Behavioral pytest cases; IDs, actual public outcomes, skipped/error/duplicate checks"
+corrected,TECHNICAL-EXPLANATION.md,127,ca4df3469d212e4ede22ad4371d47c9e9cafaa38ab8258c5f2a12c88dfd2edad,See named code or document row in audit report
+corrected,tests/test_scorer.py,111,32b7b93f91ad6149e84f45f433a8658f676589232be274adf1c76e0a2de82fb0,See named code or document row in audit report
+corrected,tests/test_verifier.py,28,1883701d3232d9ac9157ef42ee1975d8eafc9ba8f0cb16a33d896e140e63a81d,See named code or document row in audit report
+corrected,tools/build_delivery.py,48,a8459f2ea8f3bb83d1214f53684cf61e2c43b8613ebf7a7faa222b73259a1084,See named code or document row in audit report

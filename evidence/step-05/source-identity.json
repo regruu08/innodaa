@@ -1,0 +1,41 @@
+{
+  "original": {
+    "fingerprint": "f37221f7db3640afcf3fbdfa358e86afcf59a8ae2f5b8da5ce610de1b994772d",
+    "files": {
+      "factory/__init__.py": "f73c362ffad4b1ca2a138a261d72df20749c9fd8dfb1d8605fa5728d8c56f9c8",
+      "factory/__main__.py": "c3af5b794f119f34447a586cb5c21a3c9f648ef2d52f741a27e4decdde1fc4e2",
+      "factory/cli.py": "ff5caa34feeee6490cb6f9cf4479c8816670a18e2db795cef4ce32dce53ead6e",
+      "factory/families.py": "3af5360aff9b400a52df17a67aa613f2e3152450515cb407813c56ddafe361eb",
+      "factory/harbor_runner.py": "edfc19a37af61513f0c32ce79fba5b21e9025466b119828cf25a12496f9d6e14",
+      "factory/model_client.py": "d919a6c1f846d5e683183bc641471f836a0ef39d87bd9ae728d0e5e2b24e7536",
+      "factory/packager.py": "768d59ef05a2087f69f56e27f29169eaf419c685eb6f99c3fe3d4a507e0d67d5",
+      "factory/repo_inspector.py": "83422e1edeedb33cb7a2b23bf7b81b6037230fdc5d53e2c8f7f80638160c9e53",
+      "factory/scorer.py": "8e1df620f19918c12e36690992535eec6d943adf52105d3cdb38e7e3f2b8b138",
+      "factory/specs.py": "299031f2c7c029438833026beb7a5acead37d2f5a510db0793934d3e6dbcaa2e",
+      "factory/synthesizer.py": "15c611f1f2503d2d0d5a02c2fac3e21abeefa7f97b5889189a93d962d615e4bf",
+      "pyproject.toml": "aed7972081e5419b3c7d7de57201f54ec9eaa3f21686f426d489527168a447e8",
+      "tests/test_scorer.py": "32b7b93f91ad6149e84f45f433a8658f676589232be274adf1c76e0a2de82fb0"
+    }
+  },
+  "final": {
+    "fingerprint": "f1c5167652acaca7231dc6e41bf5331876f2eebb9cb39cb1cc0c3bdc19502500",
+    "files": {
+      "factory/__init__.py": "f73c362ffad4b1ca2a138a261d72df20749c9fd8dfb1d8605fa5728d8c56f9c8",
+      "factory/__main__.py": "c3af5b794f119f34447a586cb5c21a3c9f648ef2d52f741a27e4decdde1fc4e2",
+      "factory/cli.py": "3ca43afb1e9596e055ddd3d3c3813bfbbf310f9e5be117d42b480a457c0a2e9b",
+      "factory/families.py": "3ef5156367e35b1023f6bd32a0169ea6e1fd79676955a400d50698152b9d791b",
+      "factory/harbor_runner.py": "c6f690beeba087d2b16f0c4bcec293b6a0036eef97d185e90607296be89caeab",
+      "factory/model_client.py": "d919a6c1f846d5e683183bc641471f836a0ef39d87bd9ae728d0e5e2b24e7536",
+      "factory/packager.py": "4a37c53f4dae0ccb0a4522bf7215ad6c3a3661489b1da6f528ea5dae7510a3b1",
+      "factory/repo_inspector.py": "b0e9f1c091f3f0e4d43d2d1848150b581619f8597cb3dbf7f947d10e114b3e58",
+      "factory/scorer.py": "2c761f039e2e20bcff028c33b13f1bb85326cb3d8ab5ef0c975d751dbac517a0",
+      "factory/specs.py": "299031f2c7c029438833026beb7a5acead37d2f5a510db0793934d3e6dbcaa2e",
+      "factory/synthesizer.py": "15c611f1f2503d2d0d5a02c2fac3e21abeefa7f97b5889189a93d962d615e4bf",
+      "pyproject.toml": "aed7972081e5419b3c7d7de57201f54ec9eaa3f21686f426d489527168a447e8",
+      "tests/test_scorer.py": "32b7b93f91ad6149e84f45f433a8658f676589232be274adf1c76e0a2de82fb0",
+      "tests/test_verifier.py": "1883701d3232d9ac9157ef42ee1975d8eafc9ba8f0cb16a33d896e140e63a81d"
+    }
+  },
+  "original_inventory_record_count": 884,
+  "original_inventory_digest": "fe74b8c6f6615bb1bc6f75cb78132817af9094709ae2b7f2e726b050c0d42f0c"
+}

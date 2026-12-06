@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "-B",
+    "../logs/probe_source.py",
+    "."
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:11:32.319957+05:30",
+  "exit": 0,
+  "seconds": 10.743
+}

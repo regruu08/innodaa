@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    {
+      "package": "../../../../runs/judge-final/packages/click-mutex-option-groups",
+      "nop": "nop/2026-12-06__10-15-42/click-mutex-option-groups__AXyQhA8/result.json",
+      "oracle": "oracle/2026-12-06__10-16-37/click-mutex-option-groups__4KpKBvc/result.json"
+    }
+  ]
+}

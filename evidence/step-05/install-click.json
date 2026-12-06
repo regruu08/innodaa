@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "-e",
+    ".",
+    "--group",
+    "tests"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\click",
+  "started": "2026-12-06T00:01:57.497939+05:30",
+  "exit": 0,
+  "seconds": 48.546
+}

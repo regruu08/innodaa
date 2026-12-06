@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\packages\\click-group-help-sections"
+    },
+    "trial_name": "click-group-help-sections__TcdASD6",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-final\\harbor\\click-group-help-sections\\oracle\\2026-12-06__10-17-49",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "98ec3397-1d3b-4eaa-908f-6c46a8422c3d"
+}

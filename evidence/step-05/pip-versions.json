@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "--version"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:14:00.054026+05:30",
+  "exit": 0,
+  "seconds": 1.554
+}

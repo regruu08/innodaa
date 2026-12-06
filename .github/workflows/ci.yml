@@ -20,14 +20,18 @@ jobs:
           python -m pip install -e "." --group dev
       - name: Lint and format check
         run: |
-          ruff check factory tests .agents
-          ruff format --check factory tests .agents
+          ruff check factory tests tools
+          ruff format --check factory tests tools
       - name: Type check
         run: mypy factory tests
       - name: Unit tests
         run: pytest tests -v
-      - name: Verify exported package layouts
+      - name: Verify final five packages and batch index
         run: |
-          for pkg in runs/step03-batch-20261205-2210/packages/* runs/local-demo-20261205-2321/packages/*; do
-            python .agents/skills/innodata-harbor-pilot/scripts/check_package.py "$pkg"
+          test -f runs/judge-final/batch-index.json
+          shopt -s nullglob
+          pkgs=(runs/judge-final/packages/*)
+          test "${#pkgs[@]}" -eq 5 || { echo "Expected 5 final packages, found ${#pkgs[@]}"; exit 1; }
+          for pkg in "${pkgs[@]}"; do
+            python tools/check_package.py "$pkg"
           done

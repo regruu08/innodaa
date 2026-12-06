@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical PASSED [ 10%]
+tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum PASSED [ 20%]
+tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error PASSED [ 30%]
+tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs PASSED [ 40%]
+tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message PASSED [ 50%]
+tests/test_basic.py::test_choice_option PASSED                           [ 60%]
+tests/test_basic.py::test_choice_argument_enum PASSED                    [ 70%]
+tests/test_options.py::test_case_insensitive_choice PASSED               [ 80%]
+tests/test_options.py::test_case_insensitive_choice_returned_exactly PASSED [ 90%]
+tests/test_options.py::test_missing_choice PASSED                        [100%]
+
+==================================== PASSES ====================================
+------------ generated xml file: /logs/verifier/step3-combined.xml -------------
+=========================== short test summary info ============================
+PASSED tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical
+PASSED tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum
+PASSED tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error
+PASSED tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs
+PASSED tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message
+PASSED tests/test_basic.py::test_choice_option
+PASSED tests/test_basic.py::test_choice_argument_enum
+PASSED tests/test_options.py::test_case_insensitive_choice
+PASSED tests/test_options.py::test_case_insensitive_choice_returned_exactly
+PASSED tests/test_options.py::test_missing_choice
+============================== 10 passed in 0.72s ==============================

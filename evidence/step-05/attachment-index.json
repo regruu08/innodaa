@@ -1,0 +1,206 @@
+[
+  {
+    "file": "C:\\Users\\anujs\\Downloads\\STEP-01-ANTIGRAVITY.md",
+    "sha256": "51f26b1716d999376b0c97f6d21430a9744b3110c82150fe218157beb06a8cef"
+  },
+  {
+    "file": "C:\\Users\\anujs\\Downloads\\Innodata-Track1-Antigravity-Kit (2).zip",
+    "sha256": "145085dcea0ec0eeb6d2547b1d94d6eadee5308f608f833aa801ef3c09fdceed",
+    "members": [
+      "track1-kit/ARCHITECTURE.md",
+      "track1-kit/BUILD-CHECKLIST.md",
+      "track1-kit/CODEX-REVIEW.md",
+      "track1-kit/MASTER-PROMPT.md",
+      "track1-kit/Participant-Guide.pdf",
+      "track1-kit/README.md",
+      "track1-kit/REQUIREMENTS.md"
+    ],
+    "matching_workspace_files": {
+      "track1-kit/ARCHITECTURE.md": {
+        "path": "Innodata-Track1-Antigravity-Kit/track1-kit/ARCHITECTURE.md",
+        "same_bytes": true
+      },
+      "track1-kit/BUILD-CHECKLIST.md": {
+        "path": "Innodata-Track1-Antigravity-Kit/track1-kit/BUILD-CHECKLIST.md",
+        "same_bytes": false
+      },
+      "track1-kit/CODEX-REVIEW.md": {
+        "path": "Innodata-Track1-Antigravity-Kit/track1-kit/CODEX-REVIEW.md",
+        "same_bytes": true
+      },
+      "track1-kit/MASTER-PROMPT.md": {
+        "path": "Innodata-Track1-Antigravity-Kit/track1-kit/MASTER-PROMPT.md",
+        "same_bytes": true
+      },
+      "track1-kit/Participant-Guide.pdf": {
+        "path": "Innodata-Track1-Antigravity-Kit/track1-kit/Participant-Guide.pdf",
+        "same_bytes": true
+      },
+      "track1-kit/README.md": {
+        "path": "Innodata-Track1-Antigravity-Kit/track1-kit/README.md",
+        "same_bytes": true
+      },
+      "track1-kit/REQUIREMENTS.md": {
+        "path": "Innodata-Track1-Antigravity-Kit/track1-kit/REQUIREMENTS.md",
+        "same_bytes": true
+      }
+    }
+  },
+  {
+    "file": "C:\\Users\\anujs\\Downloads\\Innodata-Step-02-Antigravity.zip",
+    "sha256": "a7510080602d5f3cc87f24a692bdf52d83803e14c8cc1f55f0f04dffe2bf3f9d",
+    "members": [
+      "STEP-02-ANTIGRAVITY.md",
+      "STEP-02-START.txt",
+      ".agents/skills/innodata-harbor-pilot/SKILL.md",
+      ".agents/skills/innodata-harbor-pilot/scripts/check_package.py"
+    ],
+    "matching_workspace_files": {
+      "STEP-02-ANTIGRAVITY.md": {
+        "path": "STEP-02-ANTIGRAVITY.md",
+        "same_bytes": true
+      },
+      "STEP-02-START.txt": {
+        "path": "STEP-02-START.txt",
+        "same_bytes": true
+      },
+      ".agents/skills/innodata-harbor-pilot/SKILL.md": {
+        "path": ".agents/skills/innodata-harbor-pilot/SKILL.md",
+        "same_bytes": true
+      },
+      ".agents/skills/innodata-harbor-pilot/scripts/check_package.py": {
+        "path": ".agents/skills/innodata-harbor-pilot/scripts/check_package.py",
+        "same_bytes": true
+      }
+    }
+  },
+  {
+    "file": "C:\\Users\\anujs\\Downloads\\Innodata-Step-03-Antigravity.zip",
+    "sha256": "955cd4c4f506bd02c49377d44fcd66938e933b14894d62c76a7704f0e4d2d7e6",
+    "members": [
+      ".agents/skills/innodata-harbor-batch/SKILL.md",
+      ".agents/skills/innodata-harbor-batch/scripts/check_batch.py",
+      "STEP-03-ANTIGRAVITY.md",
+      "STEP-03-START.txt",
+      "step-03/CANDIDATES.md",
+      "step-03/EVIDENCE.md",
+      "step-03/REPORT-TEMPLATE.md",
+      "step-03/batch-index.example.json"
+    ],
+    "matching_workspace_files": {
+      ".agents/skills/innodata-harbor-batch/SKILL.md": {
+        "path": ".agents/skills/innodata-harbor-batch/SKILL.md",
+        "same_bytes": true
+      },
+      ".agents/skills/innodata-harbor-batch/scripts/check_batch.py": {
+        "path": ".agents/skills/innodata-harbor-batch/scripts/check_batch.py",
+        "same_bytes": true
+      },
+      "STEP-03-ANTIGRAVITY.md": {
+        "path": "STEP-03-ANTIGRAVITY.md",
+        "same_bytes": true
+      },
+      "STEP-03-START.txt": {
+        "path": "STEP-03-START.txt",
+        "same_bytes": true
+      },
+      "step-03/CANDIDATES.md": {
+        "path": "step-03/CANDIDATES.md",
+        "same_bytes": true
+      },
+      "step-03/EVIDENCE.md": {
+        "path": "step-03/EVIDENCE.md",
+        "same_bytes": true
+      },
+      "step-03/REPORT-TEMPLATE.md": {
+        "path": "step-03/REPORT-TEMPLATE.md",
+        "same_bytes": true
+      },
+      "step-03/batch-index.example.json": {
+        "path": "step-03/batch-index.example.json",
+        "same_bytes": true
+      }
+    }
+  },
+  {
+    "file": "C:\\Users\\anujs\\Downloads\\Innodata-Step-04-Antigravity.zip",
+    "sha256": "31799a4376fdb56f1fd77f7f2a3893acce9621c22ff5f2b3ec24d0a8f7759cf2",
+    "members": [
+      ".agents/skills/innodata-submission-docs/SKILL.md",
+      ".agents/skills/innodata-submission-docs/scripts/render_results.py",
+      "STEP-04-ANTIGRAVITY.md",
+      "STEP-04-START.txt",
+      "step-04/drafts/README.draft.md",
+      "step-04/drafts/TECHNICAL-EXPLANATION.draft.md"
+    ],
+    "matching_workspace_files": {
+      ".agents/skills/innodata-submission-docs/SKILL.md": {
+        "path": ".agents/skills/innodata-submission-docs/SKILL.md",
+        "same_bytes": true
+      },
+      ".agents/skills/innodata-submission-docs/scripts/render_results.py": {
+        "path": ".agents/skills/innodata-submission-docs/scripts/render_results.py",
+        "same_bytes": true
+      },
+      "STEP-04-ANTIGRAVITY.md": {
+        "path": "STEP-04-ANTIGRAVITY.md",
+        "same_bytes": true
+      },
+      "STEP-04-START.txt": {
+        "path": "STEP-04-START.txt",
+        "same_bytes": true
+      },
+      "step-04/drafts/README.draft.md": {
+        "path": "step-04/drafts/README.draft.md",
+        "same_bytes": true
+      },
+      "step-04/drafts/TECHNICAL-EXPLANATION.draft.md": {
+        "path": "step-04/drafts/TECHNICAL-EXPLANATION.draft.md",
+        "same_bytes": true
+      }
+    }
+  },
+  {
+    "file": "C:\\Users\\anujs\\Downloads\\Innodata-Step-05-Codex-Audit.zip",
+    "sha256": "77a182f82afcb10a7a6258c0a0bbea962d83aba454514afe17103257a44c960b",
+    "members": [
+      "00-START-HERE.md",
+      "PREPARE-HANDOFF.txt",
+      "START-CODEX.txt",
+      "step-05/AUDIT-MATRIX.md",
+      "step-05/MASTER-PROMPT.md",
+      "step-05/Participant-Guide.pdf",
+      "step-05/REPORT-TEMPLATE.md"
+    ],
+    "matching_workspace_files": {
+      "00-START-HERE.md": {
+        "path": "audit-05/brief/00-START-HERE.md",
+        "same_bytes": true
+      },
+      "PREPARE-HANDOFF.txt": {
+        "path": "audit-05/brief/PREPARE-HANDOFF.txt",
+        "same_bytes": true
+      },
+      "START-CODEX.txt": {
+        "path": "audit-05/brief/START-CODEX.txt",
+        "same_bytes": true
+      },
+      "step-05/AUDIT-MATRIX.md": {
+        "path": "audit-05/brief/step-05/AUDIT-MATRIX.md",
+        "same_bytes": true
+      },
+      "step-05/MASTER-PROMPT.md": {
+        "path": "audit-05/brief/step-05/MASTER-PROMPT.md",
+        "same_bytes": true
+      },
+      "step-05/Participant-Guide.pdf": {
+        "path": "audit-05/brief/step-05/Participant-Guide.pdf",
+        "same_bytes": true
+      },
+      "step-05/REPORT-TEMPLATE.md": {
+        "path": "audit-05/brief/step-05/REPORT-TEMPLATE.md",
+        "same_bytes": true
+      }
+    }
+  }
+]

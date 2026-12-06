@@ -1,0 +1,7 @@
+[
+  "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt",
+  "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt",
+  "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid",
+  "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch",
+  "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values"
+]

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "C:/Users/anujs/OneDrive/Desktop/click",
+    "rev-parse",
+    "HEAD",
+    "origin/main",
+    "8.5.1^{}"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T00:02:57.635376+05:30",
+  "exit": 0,
+  "seconds": 0.178
+}

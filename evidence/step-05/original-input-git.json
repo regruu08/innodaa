@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "C:/Users/anujs/OneDrive/Desktop/click",
+    "status",
+    "--porcelain"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T00:02:57.154361+05:30",
+  "exit": 0,
+  "seconds": 0.169
+}

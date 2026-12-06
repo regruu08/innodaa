@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "../logs/probe_click.py",
+    "mutation"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:13:22.849793+05:30",
+  "exit": 0,
+  "seconds": 6.722
+}

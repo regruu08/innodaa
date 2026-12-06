@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="26" skipped="0" tests="26" time="3.775" timestamp="2026-12-06T10:12:36.208510+05:30" hostname="Regru"><testcase classname="tests.test_choice_aliases" name="test_choice_aliases_resolve_to_canonical_and_accept_canonical" time="0.002"><failure message="TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'">tests\test_choice_aliases.py:20: in test_choice_aliases_resolve_to_canonical_and_accept_canonical
+    type=click.Choice(["json", "yaml"], aliases={"j": "json", "y": "yaml"}),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="tests.test_choice_aliases" name="test_choice_aliases_respect_case_sensitivity_and_enum" time="0.002"><failure message="TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'">tests\test_choice_aliases.py:46: in test_choice_aliases_respect_case_sensitivity_and_enum
+    type=click.Choice(
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="tests.test_choice_aliases" name="test_choice_aliases_reject_unknown_input_with_standard_error" time="0.002"><failure message="TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'">tests\test_choice_aliases.py:69: in test_choice_aliases_reject_unknown_input_with_standard_error
+    type=click.Choice(["json", "yaml"], aliases={"j": "json"}),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="tests.test_choice_aliases" name="test_choice_aliases_reject_invalid_or_colliding_configs" time="0.002"><failure message="TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'">tests\test_choice_aliases.py:83: in test_choice_aliases_reject_invalid_or_colliding_configs
+    click.Choice(["json", "yaml"], aliases={"x": "xml"})
+E   TypeError: Choice.__init__() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="tests.test_completion_ranking" name="test_completion_ranking_sorts_by_priority_with_stable_ties" time="0.003"><failure message="TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'">tests\test_completion_ranking.py:35: in test_completion_ranking_sorts_by_priority_with_stable_ties
+    comp = ShellComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'</failure></testcase><testcase classname="tests.test_completion_ranking" name="test_completion_default_order_preserved_when_ranking_disabled" time="0.003"><failure message="TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'">tests\test_completion_ranking.py:55: in test_completion_default_order_preserved_when_ranking_disabled
+    comp = ShellComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'</failure></testcase><testcase classname="tests.test_completion_ranking" name="test_completion_ranking_preserves_formatting_and_filters_nonmatching" time="0.006"><failure message="TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'">tests\test_completion_ranking.py:70: in test_completion_ranking_preserves_formatting_and_filters_nonmatching
+    comp = BashComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'</failure></testcase><testcase classname="tests.test_completion_ranking" name="test_completion_item_rejects_non_int_priority" time="0.003"><failure message="Failed: DID NOT RAISE TypeError">tests\test_completion_ranking.py:83: in test_completion_item_rejects_non_int_priority
+    with pytest.raises(TypeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE TypeError</failure></testcase><testcase classname="tests.test_group_help_sections" name="test_group_help_renders_ordered_sections_and_unassigned" time="0.003"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section_order'">tests\test_group_help_sections.py:14: in test_group_help_renders_ordered_sections_and_unassigned
+    @click.group(section_order=["Database", "Deployment"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:244: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1766: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'section_order'</failure></testcase><testcase classname="tests.test_group_help_sections" name="test_group_help_omits_empty_and_all_hidden_sections" time="0.007"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section_order'">tests\test_group_help_sections.py:52: in test_group_help_omits_empty_and_all_hidden_sections
+    @click.group(section_order=["EmptySection", "SecretOps", "PublicOps"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:244: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1766: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'section_order'</failure></testcase><testcase classname="tests.test_group_help_sections" name="test_group_help_unsectioned_preserves_single_commands_header" time="0.006"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section_order'">tests\test_group_help_sections.py:82: in test_group_help_unsectioned_preserves_single_commands_header
+    @click.group(section_order=None)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:244: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1766: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'section_order'</failure></testcase><testcase classname="tests.test_group_help_sections" name="test_group_help_section_validation_errors" time="0.004"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section'">tests\test_group_help_sections.py:106: in test_group_help_section_validation_errors
+    click.Command("bad", section="   ")
+E   TypeError: Command.__init__() got an unexpected keyword argument 'section'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_rejects_conflicting_options" time="0.002"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:16: in test_mutex_group_rejects_conflicting_options
+    @click.option("--yaml", "use_yaml", is_flag=True, mutex_group="format")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_required_group_rejects_missing_options" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:33: in test_mutex_required_group_rejects_missing_options
+    @click.option("--yaml", "use_yaml", is_flag=True, mutex_group="format")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_accepts_single_or_optional_empty" time="0.002"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:52: in test_mutex_group_accepts_single_or_optional_empty
+    @click.option("--stdin", is_flag=True, mutex_group="source", mutex_required=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_multiple_independent_mutex_groups" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:73: in test_multiple_independent_mutex_groups
+    @click.option("--y", is_flag=True, mutex_group="g2")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_allows_repeated_same_option" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:92: in test_mutex_group_allows_repeated_same_option
+    @click.option("--stdin", is_flag=True, mutex_group="input", mutex_required=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_rejects_envvar_plus_cli_conflict" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:107: in test_mutex_group_rejects_envvar_plus_cli_conflict
+    @click.option("--anonymous", is_flag=True, mutex_group="auth", mutex_required=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_rejects_shared_dest_feature_switches" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:126: in test_mutex_group_rejects_shared_dest_feature_switches
+    @click.option("--yaml", "fmt", flag_value="yaml", mutex_group="fmt", mutex_required=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_ignores_unset_defaults_and_preserves_help" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:145: in test_mutex_group_ignores_unset_defaults_and_preserves_help
+    @click.option("--url", default=None, mutex_group="src", mutex_required=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:370: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_required_without_group_raises_type_error" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">tests\test_mutex_groups.py:171: in test_mutex_required_without_group_raises_type_error
+    click.Option(["--empty"], mutex_group="   ")
+src\click\core.py:3154: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'</failure></testcase><testcase classname="tests.test_prompt_retry_limit" name="test_prompt_max_attempts_succeeds_on_last_attempt" time="0.004"><failure message="assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_attempts'&quot;)&gt;.exit_code">tests\test_prompt_retry_limit.py:23: in test_prompt_max_attempts_succeeds_on_last_attempt
+    assert res.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")&gt;.exit_code</failure></testcase><testcase classname="tests.test_prompt_retry_limit" name="test_prompt_max_attempts_aborts_without_reading_extra_attempt" time="0.003"><failure message="assert 0 == 2&#10; +  where 0 = &lt;built-in method count of str object at 0x00007FFA0974A790&gt;('Count:')&#10; +    where &lt;built-in method count of str object at 0x00007FFA0974A790&gt; = ''.count&#10; +      where '' = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_attempts'&quot;)&gt;.output">tests\test_prompt_retry_limit.py:43: in test_prompt_max_attempts_aborts_without_reading_extra_attempt
+    assert res.output.count("Count:") == 2
+E   assert 0 == 2
+E    +  where 0 = &lt;built-in method count of str object at 0x00007FFA0974A790&gt;('Count:')
+E    +    where &lt;built-in method count of str object at 0x00007FFA0974A790&gt; = ''.count
+E    +      where '' = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")&gt;.output</failure></testcase><testcase classname="tests.test_prompt_retry_limit" name="test_prompt_max_attempts_one_aborts_on_first_invalid" time="0.003"><failure message="assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_attempts'&quot;)&gt;.exit_code">tests\test_prompt_retry_limit.py:58: in test_prompt_max_attempts_one_aborts_on_first_invalid
+    assert ok.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")&gt;.exit_code</failure></testcase><testcase classname="tests.test_prompt_retry_limit" name="test_prompt_max_attempts_applies_to_confirmation_mismatch" time="0.003"><failure message="assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_attempts'&quot;)&gt;.exit_code">tests\test_prompt_retry_limit.py:76: in test_prompt_max_attempts_applies_to_confirmation_mismatch
+    assert ok.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")&gt;.exit_code</failure></testcase><testcase classname="tests.test_prompt_retry_limit" name="test_prompt_max_attempts_rejects_invalid_budget_values" time="0.001"><failure message="TypeError: prompt() got an unexpected keyword argument 'max_attempts'">tests\test_prompt_retry_limit.py:90: in test_prompt_max_attempts_rejects_invalid_budget_values
+    click.prompt("Item", max_attempts=bad)
+E   TypeError: prompt() got an unexpected keyword argument 'max_attempts'</failure></testcase></testsuite></testsuites>

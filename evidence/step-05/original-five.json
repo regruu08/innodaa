@@ -1,0 +1,26 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\python.exe",
+    "-m",
+    "factory",
+    "generate",
+    "--repo",
+    "../click",
+    "--base",
+    "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "--count",
+    "5",
+    "--out",
+    "../project/runs/judge-original",
+    "--provider",
+    "local",
+    "--click-python",
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "--harbor-bin",
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\harbor.exe"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\original-source",
+  "started": "2026-12-06T10:09:46.895948+05:30",
+  "exit": 0,
+  "seconds": 669.617
+}

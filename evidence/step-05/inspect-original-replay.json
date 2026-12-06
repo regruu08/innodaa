@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\harbor\\Scripts\\python.exe",
+    "../logs/inspect_trials.py",
+    "runs/judge-original/batch-index.json",
+    "../logs/replay-per-test.json"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project",
+  "started": "2026-12-06T10:21:18.987268+05:30",
+  "exit": 0,
+  "seconds": 3.425
+}

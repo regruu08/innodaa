@@ -1,0 +1,45 @@
+{
+  "requested_count": 5,
+  "generated_count": 5,
+  "accepted_count": 5,
+  "elapsed_sec": 669.03,
+  "out_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original",
+  "manifest": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\runs\\judge-original\\run_manifest.json",
+  "packages": [
+    {
+      "task_id": "click-mutex-option-groups",
+      "status": "ACCEPTED",
+      "content_sha256": "188cf9a3741566fb1c04e74a334affb98aeb5dc52fcf7ebb5714c87420689fee",
+      "feature_ids": 9,
+      "regression_ids": 5
+    },
+    {
+      "task_id": "click-prompt-retry-limit",
+      "status": "ACCEPTED",
+      "content_sha256": "e5b968566bd49e2331c866a5ae29cf40e31d671e3189f55870b6f6cb8e87f77a",
+      "feature_ids": 5,
+      "regression_ids": 5
+    },
+    {
+      "task_id": "click-group-help-sections",
+      "status": "ACCEPTED",
+      "content_sha256": "aff4a55c16280714b23ca5ad9dd45b9af92cb814ba54e002660af78d4f89ff3d",
+      "feature_ids": 4,
+      "regression_ids": 5
+    },
+    {
+      "task_id": "click-completion-ranking",
+      "status": "ACCEPTED",
+      "content_sha256": "1d1480adc679aaed5218d5295b78d7e6bfe1aa698ba043c94a6166594f677b28",
+      "feature_ids": 4,
+      "regression_ids": 5
+    },
+    {
+      "task_id": "click-choice-aliases",
+      "status": "ACCEPTED",
+      "content_sha256": "59c0b8bbdb7abfeed1581c7d520aee6ff34304c8f2c81be5ca7222ba41da46b5",
+      "feature_ids": 4,
+      "regression_ids": 6
+    }
+  ]
+}

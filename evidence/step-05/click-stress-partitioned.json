@@ -1,0 +1,10 @@
+{
+  "command": [
+    "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\project\\.venvs\\click\\Scripts\\python.exe",
+    "../logs/stress_parts.py"
+  ],
+  "cwd": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\audit-05\\click",
+  "started": "2026-12-06T10:25:17.286765+05:30",
+  "exit": 0,
+  "seconds": 355.381
+}
