@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__22-16-50",
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\harbor\\click-choice-aliases\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\packages\\click-choice-aliases"
+        }
+    ]
+}

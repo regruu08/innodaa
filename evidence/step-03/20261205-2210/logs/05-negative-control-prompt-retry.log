@@ -1,0 +1,40 @@
+﻿=== NEGATIVE CONTROL (click-prompt-retry-limit): commented confirmation-mismatch attempts += 1 ===
+MUTATION_EXIT_CODE=1
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\anujs\OneDrive\Desktop\innodaa\.venvs\click\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\anujs\AppData\Local\Temp\innodaa-mut3b-1638018656
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt PASSED [ 20%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt PASSED [ 40%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid PASSED [ 60%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch FAILED [ 80%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values PASSED [100%]
+
+================================== FAILURES ===================================
+__________ test_prompt_max_attempts_applies_to_confirmation_mismatch __________
+
+    def test_prompt_max_attempts_applies_to_confirmation_mismatch() -> None:
+        """Confirmation mismatch consumes an attempt and aborts upon exhaustion."""
+    
+        @click.command()
+        def cmd() -> None:
+            secret = click.prompt("Token", confirmation_prompt=True, max_attempts=2)
+            click.echo(f"token={secret}")
+    
+        runner = CliRunner()
+        ok = runner.invoke(cmd, input="a\nb\nok\nok\n")
+        assert ok.exit_code == 0
+        assert "token=ok" in ok.output
+    
+        aborted = runner.invoke(cmd, input="a\nb\nc\nd\nok\nok\n")
+>       assert aborted.exit_code == 1
+E       assert 0 == 1
+E        +  where 0 = <Result okay>.exit_code
+
+tests\test_prompt_retry_limit.py:80: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch
+========================= 1 failed, 4 passed in 0.21s =========================

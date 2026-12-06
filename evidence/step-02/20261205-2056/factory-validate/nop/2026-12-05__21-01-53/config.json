@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\evidence\\step-02\\20261205-2056\\factory-validate\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step02-pilot-20261205-2056\\packages\\click-mutex-option-groups"
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+﻿=== CLONE (exit=0) ===
+git : Cloning into 'c:\Users\anujs\OneDrive\Desktop\click'...
+At line:11 char:13
++ $cloneOut = git clone https://github.com/pallets/click.git $clickDir  ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'c...sktop\click'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== TAG 8.5.1^{commit} (exit=0) ===
+cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+=== CHECKOUT DETACHED (exit=0) ===
+git : HEAD is now at cf19179 Release version 8.5.1
+At line:17 char:13
++   $coOut = (git checkout --detach $expectedSha 2>&1)
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (HEAD is now at ...e version 8.5.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== HEAD (exit=0) ===
+cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+=== STATUS PORCELAIN (exit=0) ===
+<clean>

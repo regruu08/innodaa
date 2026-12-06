@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="14" time="0.824" timestamp="2026-12-05T16:40:27.426534+00:00" hostname="5810a3302e71"><testcase classname="tests.test_mutex_groups" name="test_mutex_group_rejects_conflicting_options" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_group_rejects_conflicting_options() -&gt; None:
+        """Passing two options from the same mutex_group fails with UsageError (exit 2)."""
+    
+        @click.command()
+        @click.option("--json", "use_json", is_flag=True, mutex_group="format")
+&gt;       @click.option("--yaml", "use_yaml", is_flag=True, mutex_group="format")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba5ce480&gt;
+param_decls = ('--yaml', 'use_yaml'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': 'format'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_required_group_rejects_missing_options" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_required_group_rejects_missing_options() -&gt; None:
+        """Omitting all options in a mutex_required=True group fails with exit code 2."""
+    
+        @click.command()
+        @click.option("--json", "use_json", is_flag=True, mutex_group="format", mutex_required=True)
+&gt;       @click.option("--yaml", "use_yaml", is_flag=True, mutex_group="format")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba5cf6b0&gt;
+param_decls = ('--yaml', 'use_yaml'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': 'format'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_accepts_single_or_optional_empty" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_group_accepts_single_or_optional_empty() -&gt; None:
+        """Optional mutex_group allows zero or one selection; required group accepts one."""
+    
+        @click.command()
+        @click.option("--fast", is_flag=True, mutex_group="mode")
+        @click.option("--safe", is_flag=True, mutex_group="mode")
+        @click.option("--in-file", mutex_group="source", mutex_required=True)
+&gt;       @click.option("--stdin", is_flag=True, mutex_group="source", mutex_required=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba347140&gt;
+param_decls = ('--stdin',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': 'source', 'mutex_required': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_multiple_independent_mutex_groups" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_multiple_independent_mutex_groups() -&gt; None:
+        """Separate mutex_group names validate independently without cross-conflict."""
+    
+        @click.command()
+        @click.option("--a", is_flag=True, mutex_group="g1", mutex_required=True)
+        @click.option("--b", is_flag=True, mutex_group="g1", mutex_required=True)
+        @click.option("--x", is_flag=True, mutex_group="g2")
+&gt;       @click.option("--y", is_flag=True, mutex_group="g2")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba345a90&gt;
+param_decls = ('--y',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': 'g2'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_allows_repeated_same_option" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_group_allows_repeated_same_option() -&gt; None:
+        """Repeating the same multiple=True option counts as one provided option."""
+    
+        @click.command()
+        @click.option("-f", "--file", "files", multiple=True, mutex_group="input", mutex_required=True)
+&gt;       @click.option("--stdin", is_flag=True, mutex_group="input", mutex_required=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba5ce2a0&gt;
+param_decls = ('--stdin',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': 'input', 'mutex_required': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_rejects_envvar_plus_cli_conflict" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_group_rejects_envvar_plus_cli_conflict() -&gt; None:
+        """An envvar-supplied option conflicts with a sibling CLI flag in the same group."""
+    
+        @click.command()
+        @click.option("--token", envvar="APP_TOKEN", mutex_group="auth", mutex_required=True)
+&gt;       @click.option("--anonymous", is_flag=True, mutex_group="auth", mutex_required=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba3424e0&gt;
+param_decls = ('--anonymous',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': 'auth', 'mutex_required': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_rejects_shared_dest_feature_switches" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_group_rejects_shared_dest_feature_switches() -&gt; None:
+        """Two options sharing a destination parameter name still conflict when both are passed."""
+    
+        @click.command()
+        @click.option("--json", "fmt", flag_value="json", mutex_group="fmt", mutex_required=True)
+&gt;       @click.option("--yaml", "fmt", flag_value="yaml", mutex_group="fmt", mutex_required=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba3424b0&gt;
+param_decls = ('--yaml', 'fmt'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = 'yaml', multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': 'fmt', 'mutex_required': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_group_ignores_unset_defaults_and_preserves_help" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_group_ignores_unset_defaults_and_preserves_help() -&gt; None:
+        """Default values and default_map do not satisfy/conflict; --help and resilient_parsing work."""
+    
+        @click.command()
+        @click.option("--file", default="fallback.txt", mutex_group="src", mutex_required=True)
+&gt;       @click.option("--url", default=None, mutex_group="src", mutex_required=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mutex_groups.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba3445f0&gt;
+param_decls = ('--url',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': None, 'mutex_group': 'src', 'mutex_required': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_mutex_groups" name="test_mutex_required_without_group_raises_type_error" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'">def test_mutex_required_without_group_raises_type_error() -&gt; None:
+        """Invalid Option mutex configuration fails eagerly at construction time."""
+        with pytest.raises(TypeError):
+            click.Option(["--bad"], mutex_required=True)
+    
+        with pytest.raises(ValueError):
+&gt;           click.Option(["--empty"], mutex_group="   ")
+
+tests/test_mutex_groups.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71e4ba340e00&gt;
+param_decls = ['--empty'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'mutex_group': '   '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError</failure></testcase><testcase classname="tests.test_options" name="test_multiple_required" time="0.003" /><testcase classname="tests.test_options" name="test_missing_required_flag" time="0.001" /><testcase classname="tests.test_options" name="test_missing_choice" time="0.001" /><testcase classname="tests.test_options" name="test_missing_envvar" time="0.002" /><testcase classname="tests.test_options" name="test_option_custom_class" time="0.001" /></testsuite></testsuites>

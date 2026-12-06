@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "package": "PATH/TO/TASK_1",
+      "nop": "PATH/TO/NOP_TRIAL_1/result.json",
+      "oracle": "PATH/TO/ORACLE_TRIAL_1/result.json"
+    },
+    {
+      "package": "PATH/TO/TASK_2",
+      "nop": "PATH/TO/NOP_TRIAL_2/result.json",
+      "oracle": "PATH/TO/ORACLE_TRIAL_2/result.json"
+    },
+    {
+      "package": "PATH/TO/TASK_3",
+      "nop": "PATH/TO/NOP_TRIAL_3/result.json",
+      "oracle": "PATH/TO/ORACLE_TRIAL_3/result.json"
+    },
+    {
+      "package": "PATH/TO/TASK_4",
+      "nop": "PATH/TO/NOP_TRIAL_4/result.json",
+      "oracle": "PATH/TO/ORACLE_TRIAL_4/result.json"
+    },
+    {
+      "package": "PATH/TO/TASK_5",
+      "nop": "PATH/TO/NOP_TRIAL_5/result.json",
+      "oracle": "PATH/TO/ORACLE_TRIAL_5/result.json"
+    }
+  ]
+}

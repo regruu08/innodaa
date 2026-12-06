@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "package": "..\\..\\..\\runs\\step03-batch-20261205-2201\\packages\\click-mutex-option-groups",
+      "nop": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-mutex-option-groups\\nop\\2026-12-05__22-01-00\\click-mutex-option-groups__DYhXvTf\\result.json",
+      "oracle": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-mutex-option-groups\\oracle\\2026-12-05__22-01-51\\click-mutex-option-groups__8qRRwqf\\result.json"
+    },
+    {
+      "package": "..\\..\\..\\runs\\step03-batch-20261205-2201\\packages\\click-prompt-retry-limit",
+      "nop": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-prompt-retry-limit\\nop\\2026-12-05__22-02-45\\click-prompt-retry-limit__LMbiwYc\\result.json",
+      "oracle": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-prompt-retry-limit\\oracle\\2026-12-05__22-03-30\\click-prompt-retry-limit__huCrCLN\\result.json"
+    },
+    {
+      "package": "..\\..\\..\\runs\\step03-batch-20261205-2201\\packages\\click-group-help-sections",
+      "nop": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-group-help-sections\\nop\\2026-12-05__22-04-18\\click-group-help-sections__83bvA2z\\result.json",
+      "oracle": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-group-help-sections\\oracle\\2026-12-05__22-04-56\\click-group-help-sections__wUnr3Lp\\result.json"
+    },
+    {
+      "package": "..\\..\\..\\runs\\step03-batch-20261205-2201\\packages\\click-completion-ranking",
+      "nop": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-completion-ranking\\nop\\2026-12-05__22-05-46\\click-completion-ranking__p3srSiQ\\result.json",
+      "oracle": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-completion-ranking\\oracle\\2026-12-05__22-06-24\\click-completion-ranking__qUdRJtA\\result.json"
+    },
+    {
+      "package": "..\\..\\..\\runs\\step03-batch-20261205-2201\\packages\\click-choice-aliases",
+      "nop": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-choice-aliases\\nop\\2026-12-05__22-07-13\\click-choice-aliases__WAAgBFx\\result.json",
+      "oracle": "..\\..\\..\\runs\\step03-batch-20261205-2201\\harbor\\click-choice-aliases\\oracle\\2026-12-05__22-07-50\\click-choice-aliases__CCbWbmS\\result.json"
+    }
+  ]
+}

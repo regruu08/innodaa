@@ -1,0 +1,6 @@
+[
+  "tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical",
+  "tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum",
+  "tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error",
+  "tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs"
+]

@@ -1,0 +1,7 @@
+[
+  "tests/test_options.py::test_multiple_required",
+  "tests/test_options.py::test_missing_required_flag",
+  "tests/test_options.py::test_missing_choice",
+  "tests/test_options.py::test_missing_envvar",
+  "tests/test_options.py::test_option_custom_class"
+]

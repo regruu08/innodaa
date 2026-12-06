@@ -1,0 +1,99 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..fc7a546 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1384,6 +1384,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._validate_mutex_groups(ctx, param_order)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1400,50 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _validate_mutex_groups(
++        self, ctx: Context, param_order: cabc.Sequence[Parameter]
++    ) -> None:
++        """Enforce declarative mutually exclusive option group constraints."""
++        groups: dict[str, list[Option]] = {}
++        for param in self.get_params(ctx):
++            if isinstance(param, Option) and param.mutex_group is not None:
++                groups.setdefault(param.mutex_group, []).append(param)
++
++        for group_name, group_options in groups.items():
++            is_required = any(opt.mutex_required for opt in group_options)
++            provided: list[Option] = []
++            for opt in group_options:
++                if opt in param_order:
++                    provided.append(opt)
++                    continue
++                if opt.name is None:
++                    continue
++                source = ctx.get_parameter_source(opt.name)
++                if source is not None and source < ParameterSource.DEFAULT_MAP:
++                    sibling_on_cli = any(
++                        other is not opt and other.name == opt.name and other in param_order
++                        for other in group_options
++                    )
++                    if not sibling_on_cli:
++                        provided.append(opt)
++
++            if len(provided) > 1:
++                hints = ", ".join(opt.get_error_hint(ctx) for opt in provided)
++                raise UsageError(
++                    _("Illegal usage: options {hints} in mutually exclusive group {group!r} cannot be used together.").format(
++                        hints=hints, group=group_name
++                    ),
++                    ctx=ctx,
++                )
++            if is_required and not provided:
++                hints = ", ".join(opt.get_error_hint(ctx) for opt in group_options)
++                raise UsageError(
++                    _("Missing required option from mutually exclusive group {group!r}: choose one of {hints}.").format(
++                        group=group_name, hints=hints
++                    ),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2979,6 +3026,8 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    mutex_group: str | None
++    mutex_required: bool
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3048,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutex_group: str | None = None,
++        mutex_required: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3055,6 +3106,15 @@ class Option(Parameter):
+         self.show_envvar = show_envvar
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
++
++        if mutex_group is not None and not isinstance(mutex_group, str):
++            raise TypeError("'mutex_group' must be a string or None.")
++        if mutex_group is not None and not mutex_group.strip():
++            raise ValueError("'mutex_group' must not be empty.")
++        if mutex_required and not mutex_group:
++            raise TypeError("'mutex_group' is required when 'mutex_required=True'.")
++        self.mutex_group = mutex_group
++        self.mutex_required = bool(mutex_required)
+         self._validate(prompt, deprecated)
+ 
+     @property

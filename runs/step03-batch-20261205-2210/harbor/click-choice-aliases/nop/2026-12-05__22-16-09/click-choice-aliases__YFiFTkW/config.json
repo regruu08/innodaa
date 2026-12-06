@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\packages\\click-choice-aliases"
+    },
+    "trial_name": "click-choice-aliases__YFiFTkW",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\harbor\\click-choice-aliases\\nop\\2026-12-05__22-16-09",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "62be7aa2-b683-4d06-8423-24fb317a68a5"
+}

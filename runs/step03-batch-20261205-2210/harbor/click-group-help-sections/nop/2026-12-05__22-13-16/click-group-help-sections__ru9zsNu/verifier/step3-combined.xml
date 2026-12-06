@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="9" time="0.334" timestamp="2026-12-05T16:43:30.497408+00:00" hostname="41477a5ea92e"><testcase classname="tests.test_group_help_sections" name="test_group_help_renders_ordered_sections_and_unassigned" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section_order'">def test_group_help_renders_ordered_sections_and_unassigned() -&gt; None:
+        """Configured section_order controls heading order; unassigned fall under Commands."""
+    
+&gt;       @click.group(section_order=["Database", "Deployment"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_group_help_sections.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x765bfd8f64e0&gt;
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function test_group_help_renders_ordered_sections_and_unassigned.&lt;locals&gt;.cli at 0x765bfd7dafc0&gt;, 'params': [], 'section_order': ['Database', 'Deployment'], 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'section_order'
+
+src/click/core.py:1743: TypeError</failure></testcase><testcase classname="tests.test_group_help_sections" name="test_group_help_omits_empty_and_all_hidden_sections" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section_order'">def test_group_help_omits_empty_and_all_hidden_sections() -&gt; None:
+        """Empty configured sections and sections with only hidden commands are omitted."""
+    
+&gt;       @click.group(section_order=["EmptySection", "SecretOps", "PublicOps"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_group_help_sections.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x765bfd8f7020&gt;
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function test_group_help_omits_empty_and_all_hidden_sections.&lt;locals&gt;.cli at 0x765bfd7dbb00&gt;, 'params': [], 'section_order': ['EmptySection', 'SecretOps', 'PublicOps'], 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'section_order'
+
+src/click/core.py:1743: TypeError</failure></testcase><testcase classname="tests.test_group_help_sections" name="test_group_help_unsectioned_preserves_single_commands_header" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section_order'">def test_group_help_unsectioned_preserves_single_commands_header() -&gt; None:
+        """Explicit section=None and section_order=None preserve a single Commands section."""
+    
+&gt;       @click.group(section_order=None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_group_help_sections.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x765bfd792a20&gt;
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': &lt;function test_group_help_unsectioned_preserves_single_commands_header.&lt;locals&gt;.cli at 0x765bfd7db380&gt;, 'params': [], 'section_order': None, 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -&gt; None:
+&gt;       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'section_order'
+
+src/click/core.py:1743: TypeError</failure></testcase><testcase classname="tests.test_group_help_sections" name="test_group_help_section_validation_errors" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'section'">def test_group_help_section_validation_errors() -&gt; None:
+        """Invalid section or section_order entries raise ValueError or TypeError."""
+        with pytest.raises(ValueError):
+&gt;           click.Command("bad", section="   ")
+E           TypeError: Command.__init__() got an unexpected keyword argument 'section'
+
+tests/test_group_help_sections.py:106: TypeError</failure></testcase><testcase classname="tests.test_formatting" name="test_basic_functionality" time="0.005" /><testcase classname="tests.test_formatting" name="test_wrapping_long_options_strings" time="0.002" /><testcase classname="tests.test_formatting" name="test_wrapping_long_command_name" time="0.002" /><testcase classname="tests.test_commands" name="test_auto_shorthelp" time="0.002" /><testcase classname="tests.test_commands" name="test_group_add_command_name" time="0.001" /></testsuite></testsuites>

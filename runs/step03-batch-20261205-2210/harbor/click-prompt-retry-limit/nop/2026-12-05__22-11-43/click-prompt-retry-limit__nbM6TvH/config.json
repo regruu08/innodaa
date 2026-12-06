@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\packages\\click-prompt-retry-limit"
+    },
+    "trial_name": "click-prompt-retry-limit__nbM6TvH",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\harbor\\click-prompt-retry-limit\\nop\\2026-12-05__22-11-43",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ba28dd08-c9cd-487c-8bd0-6a9e9b6560cf"
+}

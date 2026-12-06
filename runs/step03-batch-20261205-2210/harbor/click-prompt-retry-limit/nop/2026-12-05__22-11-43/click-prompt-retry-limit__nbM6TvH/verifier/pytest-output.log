@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt FAILED [ 10%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt FAILED [ 20%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid FAILED [ 30%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch FAILED [ 40%]
+tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values FAILED [ 50%]
+tests/test_utils/test_prompt.py::test_prompt_cast_default PASSED         [ 60%]
+tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type PASSED [ 70%]
+tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type PASSED [ 80%]
+tests/test_utils/test_prompt.py::test_prompts_eof PASSED                 [ 90%]
+tests/test_termui.py::test_choices_list_in_prompt PASSED                 [100%]
+
+=================================== FAILURES ===================================
+______________ test_prompt_max_attempts_succeeds_on_last_attempt _______________
+
+    def test_prompt_max_attempts_succeeds_on_last_attempt() -> None:
+        """Two-attempt prompt accepts invalid input followed by valid input on attempt 2."""
+    
+        @click.command()
+        def cmd() -> None:
+            val = click.prompt("Port", type=int, max_attempts=2)
+            click.echo(f"port={val}")
+    
+        runner = CliRunner()
+        res = runner.invoke(cmd, input="not-an-int\n8080\n")
+>       assert res.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_prompt_retry_limit.py:23: AssertionError
+________ test_prompt_max_attempts_aborts_without_reading_extra_attempt _________
+
+    def test_prompt_max_attempts_aborts_without_reading_extra_attempt() -> None:
+        """Two-attempt prompt aborts after 2nd invalid value without consuming 3rd line."""
+    
+        @click.command()
+        def cmd() -> None:
+            try:
+                click.prompt("Count", type=int, max_attempts=2)
+            except click.Abort:
+                leftover = sys.stdin.readline().strip()
+                click.echo(f"ABORTED;leftover={leftover}")
+                raise
+    
+        runner = CliRunner()
+        res = runner.invoke(cmd, input="bad1\nbad2\n999\n")
+        assert res.exit_code == 1
+>       assert res.output.count("Count:") == 2
+E       assert 0 == 2
+E        +  where 0 = <built-in method count of str object at 0x72e306add290>('Count:')
+E        +    where <built-in method count of str object at 0x72e306add290> = ''.count
+E        +      where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+
+tests/test_prompt_retry_limit.py:43: AssertionError
+_____________ test_prompt_max_attempts_one_aborts_on_first_invalid _____________
+
+    def test_prompt_max_attempts_one_aborts_on_first_invalid() -> None:
+        """max_attempts=1 succeeds on valid first input and aborts on first invalid input."""
+    
+        @click.command()
+        def cmd() -> None:
+            val = click.prompt("Num", type=int, max_attempts=1)
+            click.echo(f"num={val}")
+    
+        runner = CliRunner()
+        ok = runner.invoke(cmd, input="7\n")
+>       assert ok.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_prompt_retry_limit.py:58: AssertionError
+__________ test_prompt_max_attempts_applies_to_confirmation_mismatch ___________
+
+    def test_prompt_max_attempts_applies_to_confirmation_mismatch() -> None:
+        """Confirmation mismatch consumes an attempt and aborts upon exhaustion."""
+    
+        @click.command()
+        def cmd() -> None:
+            secret = click.prompt("Token", confirmation_prompt=True, max_attempts=2)
+            click.echo(f"token={secret}")
+    
+        runner = CliRunner()
+        ok = runner.invoke(cmd, input="a\nb\nok\nok\n")
+>       assert ok.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_prompt_retry_limit.py:76: AssertionError
+____________ test_prompt_max_attempts_rejects_invalid_budget_values ____________
+
+    def test_prompt_max_attempts_rejects_invalid_budget_values() -> None:
+        """Zero, negative, or bool max_attempts fails eagerly with ValueError."""
+        for bad in (0, -2, True):
+            with pytest.raises(ValueError):
+>               click.prompt("Item", max_attempts=bad)
+E               TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_prompt_retry_limit.py:90: TypeError
+==================================== PASSES ====================================
+------------ generated xml file: /logs/verifier/step3-combined.xml -------------
+=========================== short test summary info ============================
+PASSED tests/test_utils/test_prompt.py::test_prompt_cast_default
+PASSED tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type
+PASSED tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type
+PASSED tests/test_utils/test_prompt.py::test_prompts_eof
+PASSED tests/test_termui.py::test_choices_list_in_prompt
+FAILED tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt
+FAILED tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt
+FAILED tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid
+FAILED tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch
+FAILED tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values
+========================= 5 failed, 5 passed in 0.46s ==========================

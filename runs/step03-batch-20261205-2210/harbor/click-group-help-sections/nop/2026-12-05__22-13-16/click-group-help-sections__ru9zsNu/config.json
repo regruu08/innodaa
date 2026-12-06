@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\packages\\click-group-help-sections"
+    },
+    "trial_name": "click-group-help-sections__ru9zsNu",
+    "trials_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\step03-batch-20261205-2210\\harbor\\click-group-help-sections\\nop\\2026-12-05__22-13-16",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "79ea0ea0-064e-4fcc-836d-7daecf87ec19"
+}

@@ -1,0 +1,66 @@
+﻿=== NEGATIVE CONTROL (MUTATION TEST): disabled 'is_required and not provided' branch ===
+MUTATION_EXIT_CODE=1
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\anujs\OneDrive\Desktop\innodaa\.venvs\click\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\anujs\AppData\Local\Temp\innodaa-mut-726848170
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options PASSED [  9%]
+tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options FAILED [ 18%]
+tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty PASSED [ 27%]
+tests/test_mutex_groups.py::test_multiple_independent_mutex_groups PASSED [ 36%]
+tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option PASSED [ 45%]
+tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict PASSED [ 54%]
+tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches PASSED [ 63%]
+tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help FAILED [ 72%]
+tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error PASSED [ 81%]
+tests/test_options.py::test_multiple_required PASSED                     [ 90%]
+tests/test_options.py::test_missing_required_flag PASSED                 [100%]
+
+================================== FAILURES ===================================
+______________ test_mutex_required_group_rejects_missing_options ______________
+
+    def test_mutex_required_group_rejects_missing_options() -> None:
+        """Omitting all options in a mutex_required=True group fails with exit code 2."""
+    
+        @click.command()
+        @click.option("--json", "use_json", is_flag=True, mutex_group="format", mutex_required=True)
+        @click.option("--yaml", "use_yaml", is_flag=True, mutex_group="format")
+        def cmd(use_json: bool, use_yaml: bool) -> None:
+            click.echo(f"json={use_json},yaml={use_yaml}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cmd, [])
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests\test_mutex_groups.py:39: AssertionError
+_________ test_mutex_group_ignores_unset_defaults_and_preserves_help __________
+
+    def test_mutex_group_ignores_unset_defaults_and_preserves_help() -> None:
+        """Default values and default_map do not satisfy/conflict; --help and resilient_parsing work."""
+    
+        @click.command()
+        @click.option("--file", default="fallback.txt", mutex_group="src", mutex_required=True)
+        @click.option("--url", default=None, mutex_group="src", mutex_required=True)
+        def cmd(file: str, url: str | None) -> None:
+            click.echo(f"{file}|{url}")
+    
+        runner = CliRunner()
+        help_res = runner.invoke(cmd, ["--help"])
+        assert help_res.exit_code == 0
+        assert "--file" in help_res.output
+    
+        missing_res = runner.invoke(cmd, [], default_map={"file": "mapped.txt"})
+>       assert missing_res.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests\test_mutex_groups.py:155: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options
+FAILED tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help
+========================= 2 failed, 9 passed in 0.40s =========================

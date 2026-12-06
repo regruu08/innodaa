@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 14 items
+
+tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options PASSED [  7%]
+tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options PASSED [ 14%]
+tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty PASSED [ 21%]
+tests/test_mutex_groups.py::test_multiple_independent_mutex_groups PASSED [ 28%]
+tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option PASSED [ 35%]
+tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict PASSED [ 42%]
+tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches PASSED [ 50%]
+tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help PASSED [ 57%]
+tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error PASSED [ 64%]
+tests/test_options.py::test_multiple_required PASSED                     [ 71%]
+tests/test_options.py::test_missing_required_flag PASSED                 [ 78%]
+tests/test_options.py::test_missing_choice PASSED                        [ 85%]
+tests/test_options.py::test_missing_envvar PASSED                        [ 92%]
+tests/test_options.py::test_option_custom_class PASSED                   [100%]
+
+==================================== PASSES ====================================
+------------ generated xml file: /logs/verifier/step3-combined.xml -------------
+=========================== short test summary info ============================
+PASSED tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options
+PASSED tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options
+PASSED tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty
+PASSED tests/test_mutex_groups.py::test_multiple_independent_mutex_groups
+PASSED tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option
+PASSED tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict
+PASSED tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches
+PASSED tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help
+PASSED tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error
+PASSED tests/test_options.py::test_multiple_required
+PASSED tests/test_options.py::test_missing_required_flag
+PASSED tests/test_options.py::test_missing_choice
+PASSED tests/test_options.py::test_missing_envvar
+PASSED tests/test_options.py::test_option_custom_class
+============================== 14 passed in 0.41s ==============================

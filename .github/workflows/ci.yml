@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install factory and dev tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "." --group dev
+      - name: Lint and format check
+        run: |
+          ruff check factory tests .agents
+          ruff format --check factory tests .agents
+      - name: Type check
+        run: mypy factory tests
+      - name: Unit tests
+        run: pytest tests -v
+      - name: Verify exported package layouts
+        run: |
+          for pkg in runs/step03-batch-20261205-2210/packages/* runs/local-demo-20261205-2321/packages/*; do
+            python .agents/skills/innodata-harbor-pilot/scripts/check_package.py "$pkg"
+          done

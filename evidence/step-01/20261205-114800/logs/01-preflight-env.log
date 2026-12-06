@@ -1,0 +1,22 @@
+﻿=== TIMESTAMP ===
+2026-12-05T11:48:23.1545413+05:30
+=== OS ===
+Caption        : Microsoft Windows 11 Home Single Language
+Version        : 10.0.26300
+OSArchitecture : 64-bit
+=== SHELL ===
+Name                           Value                                                                                   
+----                           -----                                                                                   
+PSVersion                      5.1.26100.9818                                                                          
+PSEdition                      Desktop                                                                                 
+PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0...}                                                                 
+BuildVersion                   10.0.26100.9818                                                                         
+CLRVersion                     4.0.30319.42000                                                                         
+WSManStackVersion              3.0                                                                                     
+PSRemotingProtocolVersion      2.3                                                                                     
+SerializationVersion           1.1.0.1
+=== GIT ===
+git version 2.49.0.windows.1
+=== PYTHON ===
+Python 3.14.3
+C:\Users\anujs\AppData\Local\Programs\Python\Python314\python.exe

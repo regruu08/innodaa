@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "package": "packages/click-mutex-option-groups",
+      "nop": "harbor/click-mutex-option-groups/nop/2026-12-05__22-10-08/click-mutex-option-groups__QHZvRPN/result.json",
+      "oracle": "harbor/click-mutex-option-groups/oracle/2026-12-05__22-10-50/click-mutex-option-groups__Pbjee4E/result.json"
+    },
+    {
+      "package": "packages/click-prompt-retry-limit",
+      "nop": "harbor/click-prompt-retry-limit/nop/2026-12-05__22-11-43/click-prompt-retry-limit__nbM6TvH/result.json",
+      "oracle": "harbor/click-prompt-retry-limit/oracle/2026-12-05__22-12-23/click-prompt-retry-limit__ppMrA4M/result.json"
+    },
+    {
+      "package": "packages/click-group-help-sections",
+      "nop": "harbor/click-group-help-sections/nop/2026-12-05__22-13-16/click-group-help-sections__ru9zsNu/result.json",
+      "oracle": "harbor/click-group-help-sections/oracle/2026-12-05__22-13-53/click-group-help-sections__rv2jUAT/result.json"
+    },
+    {
+      "package": "packages/click-completion-ranking",
+      "nop": "harbor/click-completion-ranking/nop/2026-12-05__22-14-41/click-completion-ranking__keMdkXu/result.json",
+      "oracle": "harbor/click-completion-ranking/oracle/2026-12-05__22-15-19/click-completion-ranking__hyLZbNe/result.json"
+    },
+    {
+      "package": "packages/click-choice-aliases",
+      "nop": "harbor/click-choice-aliases/nop/2026-12-05__22-16-09/click-choice-aliases__YFiFTkW/result.json",
+      "oracle": "harbor/click-choice-aliases/oracle/2026-12-05__22-16-50/click-choice-aliases__7bhU9t2/result.json"
+    }
+  ]
+}

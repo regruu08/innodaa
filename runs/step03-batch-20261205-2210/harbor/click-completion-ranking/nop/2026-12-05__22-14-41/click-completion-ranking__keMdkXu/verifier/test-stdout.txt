@@ -1,0 +1,97 @@
+=== VERIFIER CLICK IMPORT CHECK ===
+IMPORTED_CLICK: /app/src/click/__init__.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties FAILED [ 11%]
+tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled FAILED [ 22%]
+tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching FAILED [ 33%]
+tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority FAILED [ 44%]
+tests/test_shell_completion.py::test_command PASSED                      [ 55%]
+tests/test_shell_completion.py::test_group PASSED                        [ 66%]
+tests/test_shell_completion.py::test_chained PASSED                      [ 77%]
+tests/test_shell_completion.py::test_completion_item_data PASSED         [ 88%]
+tests/test_shell_completion.py::test_add_completion_class PASSED         [100%]
+
+=================================== FAILURES ===================================
+__________ test_completion_ranking_sorts_by_priority_with_stable_ties __________
+
+    def test_completion_ranking_sorts_by_priority_with_stable_ties() -> None:
+        """rank_by_priority=True orders highest priority first and preserves tie order."""
+        cli = _make_ranked_cli()
+>       comp = ShellComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'
+
+tests/test_completion_ranking.py:35: TypeError
+________ test_completion_default_order_preserved_when_ranking_disabled _________
+
+    def test_completion_default_order_preserved_when_ranking_disabled() -> None:
+        """Explicit rank_by_priority=False leaves completion emission order unchanged."""
+        cli = _make_ranked_cli()
+>       comp = ShellComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'
+
+tests/test_completion_ranking.py:55: TypeError
+_____ test_completion_ranking_preserves_formatting_and_filters_nonmatching _____
+
+    def test_completion_ranking_preserves_formatting_and_filters_nonmatching() -> None:
+        """Nonmatching items stay excluded and shell formatters keep help metadata."""
+        cli = _make_ranked_cli()
+>       comp = BashComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'
+
+tests/test_completion_ranking.py:70: TypeError
+________________ test_completion_item_rejects_non_int_priority _________________
+
+    def test_completion_item_rejects_non_int_priority() -> None:
+        """Invalid priority values fail eagerly on CompletionItem construction."""
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_completion_ranking.py:83: Failed
+==================================== PASSES ====================================
+------------ generated xml file: /logs/verifier/step3-combined.xml -------------
+=========================== short test summary info ============================
+PASSED tests/test_shell_completion.py::test_command
+PASSED tests/test_shell_completion.py::test_group
+PASSED tests/test_shell_completion.py::test_chained
+PASSED tests/test_shell_completion.py::test_completion_item_data
+PASSED tests/test_shell_completion.py::test_add_completion_class
+FAILED tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties
+FAILED tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled
+FAILED tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching
+FAILED tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority
+========================= 4 failed, 5 passed in 0.16s ==========================
+PYTEST_EXIT_CODE=1
+{
+  "reward": 0.0,
+  "valid": true,
+  "feature_total": 4,
+  "feature_passed": 0,
+  "feature_failed": 4,
+  "regression_total": 5,
+  "regression_passed": 5,
+  "regression_failed": 0,
+  "invalid_reasons": [],
+  "feature_outcomes": {
+    "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": "failed",
+    "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": "failed",
+    "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": "failed",
+    "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": "failed"
+  },
+  "regression_outcomes": {
+    "tests/test_shell_completion.py::test_command": "passed",
+    "tests/test_shell_completion.py::test_group": "passed",
+    "tests/test_shell_completion.py::test_chained": "passed",
+    "tests/test_shell_completion.py::test_completion_item_data": "passed",
+    "tests/test_shell_completion.py::test_add_completion_class": "passed"
+  }
+}

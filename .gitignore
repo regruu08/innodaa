@@ -1,0 +1,19 @@
+.venvs/
+audit-05/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+tmp/
+.env
+.env.*
+!.env.example
+
+# Ignore scratch runs while preserving delivered evidence runs linked by README/reports.
+runs/*
+!runs/step02-pilot-20261205-2056/
+!runs/step03-batch-20261205-2210/
+!runs/local-demo-20261205-2321/

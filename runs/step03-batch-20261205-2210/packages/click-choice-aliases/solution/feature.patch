@@ -1,0 +1,55 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..5fbd588 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -371,12 +371,39 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    aliases: dict[str, _ValueT_co]
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        aliases: cabc.Mapping[str, _ValueT_co] | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.aliases: dict[str, _ValueT_co] = {}
++        if aliases is not None:
++            canonical_keys = {
++                (
++                    (c.name if isinstance(c, enum.Enum) else str(c))
++                    if self.case_sensitive
++                    else (c.name if isinstance(c, enum.Enum) else str(c)).casefold()
++                )
++                for c in self.choices
++            }
++            seen_aliases: set[str] = set()
++            for alias_key, target in aliases.items():
++                if not isinstance(alias_key, str) or not alias_key.strip():
++                    raise ValueError("Alias keys must be non-empty strings.")
++                if target not in self.choices:
++                    raise ValueError(f"Alias target {target!r} is not in choices.")
++                norm_key = alias_key if self.case_sensitive else alias_key.casefold()
++                if norm_key in canonical_keys:
++                    raise ValueError(f"Alias {alias_key!r} collides with a canonical choice.")
++                if norm_key in seen_aliases:
++                    raise ValueError(f"Ambiguous duplicate alias {alias_key!r}.")
++                seen_aliases.add(norm_key)
++                self.aliases[alias_key] = target
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -469,6 +496,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+                 if normalized == normed_value
+             )
+         except StopIteration:
++            for alias_key, target in self.aliases.items():
++                if self.normalize_choice(choice=alias_key, ctx=ctx) == normed_value:
++                    return target
+             self.fail(
+                 self.get_invalid_choice_message(value=value, ctx=ctx),
+                 param=param,

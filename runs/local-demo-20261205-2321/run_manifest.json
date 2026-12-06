@@ -1,0 +1,241 @@
+{
+  "generated_at": "2026-12-05T23:23:34.150554+05:30",
+  "elapsed_sec": 125.42,
+  "repo": "C:\\Users\\anujs\\OneDrive\\Desktop\\click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "generation_mode": "local-ast",
+  "model_id": "none (local AST synthesizer)",
+  "requested_count": 1,
+  "accepted_count": 1,
+  "tasks": [
+    {
+      "elapsed_sec": 124.58,
+      "blueprint": {
+        "task_id": "click-mutex-option-groups",
+        "dimension": "declarative-option-group-constraints",
+        "title": "Declarative Mutually Exclusive Option Groups on click.Option",
+        "cli_example": "@click.command()\n@click.option('--json', 'fmt_json', is_flag=True, mutex_group='output_format', mutex_required=True)\n@click.option('--yaml', 'fmt_yaml', is_flag=True, mutex_group='output_format', mutex_required=True)\ndef export(fmt_json, fmt_yaml): ...",
+        "expected_behavior": "Options sharing `mutex_group` allow at most one explicit selection; if any sets `mutex_required=True`, at least one must be provided (`UsageError`, exit 2).",
+        "edge_case": "Repeating the same option (`multiple=True`) succeeds; `DEFAULT`/`DEFAULT_MAP` values do not trigger conflicts; `--help` and `resilient_parsing=True` stay functional; invalid constructor combinations raise `TypeError`/`ValueError`.",
+        "preserved_behavior": "Ungrouped options, `required=True`, `multiple=True`, boolean `--on/--off` flags, and existing `UsageError` behavior remain unchanged.",
+        "target_files": [
+          "src/click/core.py"
+        ],
+        "regression_targets": [
+          "tests/test_options.py::test_multiple_required",
+          "tests/test_options.py::test_missing_required_flag",
+          "tests/test_options.py::test_missing_choice",
+          "tests/test_options.py::test_missing_envvar",
+          "tests/test_options.py::test_option_custom_class"
+        ],
+        "requirement_to_tests": {
+          "REQ-1 (Mutual exclusion conflict -> exit 2)": [
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options",
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict",
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches"
+          ],
+          "REQ-2 (Required group missing -> exit 2)": [
+            "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options"
+          ],
+          "REQ-3 (Optional/required valid selection & independent groups)": [
+            "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty",
+            "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups"
+          ],
+          "REQ-4 (Edge cases: repeated flag, defaults, help, invalid ctor)": [
+            "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option",
+            "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help",
+            "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error"
+          ]
+        },
+        "novelty": {
+          "keywords": [
+            "mutex_group",
+            "mutex_required",
+            "mutually_exclusive_group"
+          ],
+          "base_hits": {},
+          "upstream_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+          "upstream_hits": {},
+          "changelog_hits": [],
+          "is_novel": true,
+          "summary": "No matching symbols or rules found at base commit, CHANGES.md, or upstream HEAD."
+        },
+        "symbol_locations": {
+          "src/click/core.py:ParameterSource": {
+            "file_path": "src/click/core.py",
+            "symbol": "ParameterSource",
+            "start_line": 174,
+            "end_line": 210
+          },
+          "src/click/core.py:Command.__init__": {
+            "file_path": "src/click/core.py",
+            "symbol": "Command.__init__",
+            "start_line": 1036,
+            "end_line": 1078
+          },
+          "src/click/core.py:Command.parse_args": {
+            "file_path": "src/click/core.py",
+            "symbol": "Command.parse_args",
+            "start_line": 1367,
+            "end_line": 1398
+          },
+          "src/click/core.py:Group.__init__": {
+            "file_path": "src/click/core.py",
+            "symbol": "Group.__init__",
+            "start_line": 1730,
+            "end_line": 1783
+          },
+          "src/click/core.py:Group.format_commands": {
+            "file_path": "src/click/core.py",
+            "symbol": "Group.format_commands",
+            "start_line": 1978,
+            "end_line": 2004
+          },
+          "src/click/core.py:Option.__init__": {
+            "file_path": "src/click/core.py",
+            "symbol": "Option.__init__",
+            "start_line": 2983,
+            "end_line": 3058
+          }
+        }
+      },
+      "static_check": {
+        "content_sha256": "188cf9a3741566fb1c04e74a334affb98aeb5dc52fcf7ebb5714c87420689fee",
+        "feature_ids": 9,
+        "regression_ids": 5,
+        "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+      },
+      "attempt": {
+        "attempt": 1,
+        "task_id": "click-mutex-option-groups",
+        "dimension": "declarative-option-group-constraints",
+        "generation_mode": "local-ast",
+        "model_id": "none (local AST synthesizer)",
+        "status": "ACCEPTED",
+        "reason": "Nop=0.0 (all features fail, all regressions pass) and Oracle=1.0 (all pass).",
+        "package_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\packages\\click-mutex-option-groups",
+        "content_sha256": "188cf9a3741566fb1c04e74a334affb98aeb5dc52fcf7ebb5714c87420689fee",
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "errors": []
+      },
+      "nop": {
+        "agent": "nop",
+        "command": [
+          "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\.venvs\\harbor\\Scripts\\harbor.exe",
+          "run",
+          "-p",
+          "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\packages\\click-mutex-option-groups",
+          "-a",
+          "nop",
+          "-k",
+          "1",
+          "-o",
+          "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\nop",
+          "--no-delete",
+          "-y"
+        ],
+        "returncode": 0,
+        "wall_sec": 77.79,
+        "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\nop",
+        "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\nop\\2026-12-05__23-21-37\\result.json",
+        "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\nop\\2026-12-05__23-21-37\\click-mutex-option-groups__zEoXZgo",
+        "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\nop\\2026-12-05__23-21-37\\click-mutex-option-groups__zEoXZgo\\result.json",
+        "reward": 0.0,
+        "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\nop\\2026-12-05__23-21-37\\click-mutex-option-groups__zEoXZgo\\verifier\\outcome-summary.json",
+        "outcome_summary": {
+          "reward": 0.0,
+          "valid": true,
+          "feature_total": 9,
+          "feature_passed": 0,
+          "feature_failed": 9,
+          "regression_total": 5,
+          "regression_passed": 5,
+          "regression_failed": 0,
+          "invalid_reasons": [],
+          "feature_outcomes": {
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": "failed",
+            "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": "failed",
+            "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": "failed",
+            "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": "failed",
+            "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": "failed",
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": "failed",
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": "failed",
+            "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": "failed",
+            "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": "failed"
+          },
+          "regression_outcomes": {
+            "tests/test_options.py::test_multiple_required": "passed",
+            "tests/test_options.py::test_missing_required_flag": "passed",
+            "tests/test_options.py::test_missing_choice": "passed",
+            "tests/test_options.py::test_missing_envvar": "passed",
+            "tests/test_options.py::test_option_custom_class": "passed"
+          }
+        },
+        "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\nop\\2026-12-05__23-21-37\\click-mutex-option-groups__zEoXZgo\\verifier\\pytest-output.log",
+        "oracle_log_path": null,
+        "stdout_tail": "  1/1 Mean: 0.000 ---------------------------------------- 0:00:51 0:00:00\nadhoc \u2022 nop\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 51s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\cl\nick-mutex-option-groups\\nop\\2026-12-05__23-21-37\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\cl\nick-mutex-option-groups\\nop`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\cl\nick-mutex-option-groups\\nop\\2026-12-05__23-21-37`\n",
+        "stderr_tail": "fatal: bad revision 'HEAD'"
+      },
+      "oracle": {
+        "agent": "oracle",
+        "command": [
+          "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\.venvs\\harbor\\Scripts\\harbor.exe",
+          "run",
+          "-p",
+          "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\packages\\click-mutex-option-groups",
+          "-a",
+          "oracle",
+          "-k",
+          "1",
+          "-o",
+          "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle",
+          "--no-delete",
+          "-y"
+        ],
+        "returncode": 0,
+        "wall_sec": 41.31,
+        "jobs_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle",
+        "job_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle\\2026-12-05__23-22-56\\result.json",
+        "trial_dir": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle\\2026-12-05__23-22-56\\click-mutex-option-groups__VvVYudA",
+        "trial_result_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle\\2026-12-05__23-22-56\\click-mutex-option-groups__VvVYudA\\result.json",
+        "reward": 1.0,
+        "outcome_summary_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle\\2026-12-05__23-22-56\\click-mutex-option-groups__VvVYudA\\verifier\\outcome-summary.json",
+        "outcome_summary": {
+          "reward": 1.0,
+          "valid": true,
+          "feature_total": 9,
+          "feature_passed": 9,
+          "feature_failed": 0,
+          "regression_total": 5,
+          "regression_passed": 5,
+          "regression_failed": 0,
+          "invalid_reasons": [],
+          "feature_outcomes": {
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": "passed",
+            "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": "passed",
+            "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": "passed",
+            "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": "passed",
+            "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": "passed",
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": "passed",
+            "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": "passed",
+            "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": "passed",
+            "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": "passed"
+          },
+          "regression_outcomes": {
+            "tests/test_options.py::test_multiple_required": "passed",
+            "tests/test_options.py::test_missing_required_flag": "passed",
+            "tests/test_options.py::test_missing_choice": "passed",
+            "tests/test_options.py::test_missing_envvar": "passed",
+            "tests/test_options.py::test_option_custom_class": "passed"
+          }
+        },
+        "pytest_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle\\2026-12-05__23-22-56\\click-mutex-option-groups__VvVYudA\\verifier\\pytest-output.log",
+        "oracle_log_path": "C:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\click-mutex-option-groups\\oracle\\2026-12-05__23-22-56\\click-mutex-option-groups__VvVYudA\\agent\\oracle.txt",
+        "stdout_tail": "  1/1 Mean: 1.000 ---------------------------------------- 0:00:19 0:00:00\nadhoc \u2022 oracle\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Trials \u2502 Exceptions \u2502  Mean \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Reward \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 19s\nResults written to \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\cl\nick-mutex-option-groups\\oracle\\2026-12-05__23-22-56\\result.json\nInspect results by running `harbor view \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\cl\nick-mutex-option-groups\\oracle`\nShare results by running `harbor upload \nC:\\Users\\anujs\\OneDrive\\Desktop\\innodaa\\runs\\local-demo-20261205-2321\\harbor\\cl\nick-mutex-option-groups\\oracle\\2026-12-05__23-22-56`\n",
+        "stderr_tail": "fatal: bad revision 'HEAD'"
+      }
+    }
+  ]
+}

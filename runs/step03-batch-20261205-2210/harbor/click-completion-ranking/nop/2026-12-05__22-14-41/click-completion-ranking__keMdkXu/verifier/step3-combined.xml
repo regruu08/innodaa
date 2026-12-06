@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="9" time="0.166" timestamp="2026-12-05T16:44:56.794782+00:00" hostname="2813731e97c7"><testcase classname="tests.test_completion_ranking" name="test_completion_ranking_sorts_by_priority_with_stable_ties" time="0.001"><failure message="TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'">def test_completion_ranking_sorts_by_priority_with_stable_ties() -&gt; None:
+        """rank_by_priority=True orders highest priority first and preserves tie order."""
+        cli = _make_ranked_cli()
+&gt;       comp = ShellComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'
+
+tests/test_completion_ranking.py:35: TypeError</failure></testcase><testcase classname="tests.test_completion_ranking" name="test_completion_default_order_preserved_when_ranking_disabled" time="0.000"><failure message="TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'">def test_completion_default_order_preserved_when_ranking_disabled() -&gt; None:
+        """Explicit rank_by_priority=False leaves completion emission order unchanged."""
+        cli = _make_ranked_cli()
+&gt;       comp = ShellComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'
+
+tests/test_completion_ranking.py:55: TypeError</failure></testcase><testcase classname="tests.test_completion_ranking" name="test_completion_ranking_preserves_formatting_and_filters_nonmatching" time="0.000"><failure message="TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'">def test_completion_ranking_preserves_formatting_and_filters_nonmatching() -&gt; None:
+        """Nonmatching items stay excluded and shell formatters keep help metadata."""
+        cli = _make_ranked_cli()
+&gt;       comp = BashComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ShellComplete.__init__() got an unexpected keyword argument 'rank_by_priority'
+
+tests/test_completion_ranking.py:70: TypeError</failure></testcase><testcase classname="tests.test_completion_ranking" name="test_completion_item_rejects_non_int_priority" time="0.000"><failure message="Failed: DID NOT RAISE TypeError">def test_completion_item_rejects_non_int_priority() -&gt; None:
+        """Invalid priority values fail eagerly on CompletionItem construction."""
+&gt;       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_completion_ranking.py:83: Failed</failure></testcase><testcase classname="tests.test_shell_completion" name="test_command" time="0.001" /><testcase classname="tests.test_shell_completion" name="test_group" time="0.001" /><testcase classname="tests.test_shell_completion" name="test_chained" time="0.001" /><testcase classname="tests.test_shell_completion" name="test_completion_item_data" time="0.000" /><testcase classname="tests.test_shell_completion" name="test_add_completion_class" time="0.003" /></testsuite></testsuites>
