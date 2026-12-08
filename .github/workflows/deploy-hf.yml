@@ -1,0 +1,64 @@
+name: Deploy to Hugging Face Spaces
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tooling and verify checks before deploy
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[web]" --group dev
+          ruff check factory app tests tools
+          ruff format --check factory app tests tools
+          mypy factory app tests
+          pytest tests -v
+      - name: Stage HF Space bundle and push when configured
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
+        run: |
+          if [ -z "${HF_TOKEN:-}" ] || [ -z "${HF_SPACE_ID:-}" ]; then
+            echo "HF_TOKEN or HF_SPACE_ID not configured; skipping Space sync."
+            exit 0
+          fi
+
+          stage_dir="$RUNNER_TEMP/hf-space"
+          rm -rf "$stage_dir"
+          mkdir -p "$stage_dir"
+          git archive HEAD | tar -x -C "$stage_dir"
+
+          python - "$stage_dir/README.md" <<'PY'
+          import sys
+          from pathlib import Path
+
+          readme = Path(sys.argv[1])
+          header = (
+              "---\n"
+              "title: Click Coding Task Factory\n"
+              "emoji: 🛠️\n"
+              "colorFrom: teal\n"
+              "colorTo: slate\n"
+              "sdk: docker\n"
+              "app_port: 7860\n"
+              "pinned: false\n"
+              "---\n\n"
+          )
+          readme.write_text(header + readme.read_text(encoding="utf-8"), encoding="utf-8")
+          PY
+
+          git -C "$stage_dir" init -b main
+          git -C "$stage_dir" config user.name "GitHub Actions Deploy"
+          git -C "$stage_dir" config user.email "actions@users.noreply.github.com"
+          git -C "$stage_dir" add -A
+          git -C "$stage_dir" commit -q -m "Deploy Click Coding Task Factory (${GITHUB_SHA::7})"
+          git -C "$stage_dir" push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE_ID}" main

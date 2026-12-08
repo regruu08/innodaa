@@ -20,10 +20,10 @@ jobs:
           python -m pip install -e "." --group dev
       - name: Lint and format check
         run: |
-          ruff check factory tests tools
-          ruff format --check factory tests tools
+          ruff check factory app tests tools
+          ruff format --check factory app tests tools
       - name: Type check
-        run: mypy factory tests
+        run: mypy factory app tests
       - name: Unit tests
         run: pytest tests -v
       - name: Verify final five packages and batch index

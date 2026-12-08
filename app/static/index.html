@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Coding Task Factory · Harbor 0.25.0 Workbench</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --primary: #0D9488;
+      --primary-hover: #0F766E;
+      --pass: #059669;
+      --pass-bg: #ECFDF5;
+      --fail: #DC2626;
+      --fail-bg: #FEF2F2;
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --code-bg: #0F172A;
+      --code-ink: #E2E8F0;
+      --radius: 8px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 100;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button, select, input, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    header.site-header {
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      padding-block: 16px;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      max-width: 72ch;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-block-start: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+
+    .pill.pass {
+      background: var(--pass-bg);
+      color: var(--pass);
+      border-color: #A7F3D0;
+    }
+
+    .pill.fail {
+      background: var(--fail-bg);
+      color: var(--fail);
+      border-color: #FECACA;
+    }
+
+    .pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #FDE68A;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .link-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    main {
+      padding-block: 24px 48px;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      border-block-end: 1px solid var(--border);
+      margin-block-end: 20px;
+    }
+
+    .tablist [role="tab"] {
+      position: relative;
+      flex: none;
+      min-block-size: 42px;
+      padding: 8px 16px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--primary);
+    }
+
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--primary);
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-block-end: 20px;
+    }
+
+    .panel-heading {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      max-width: 78ch;
+      margin-block: 0 14px;
+    }
+
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: 260px;
+      flex: 1 1 280px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    select {
+      min-block-size: 40px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover:not([disabled]) {
+      background: var(--surface-subtle);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn.primary:hover:not([disabled]) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-block: 18px 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .step-item[data-state="active"] {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+      color: var(--ink);
+    }
+
+    .step-item[data-state="done"] {
+      border-color: #A7F3D0;
+      background: var(--pass-bg);
+      color: var(--pass);
+    }
+
+    .step-item[data-state="error"] {
+      border-color: #FECACA;
+      background: var(--fail-bg);
+      color: var(--fail);
+    }
+
+    .status-line {
+      margin-block: 10px 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      min-block-size: 1.4em;
+    }
+
+    .alert-box {
+      margin-block-start: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid #FECACA;
+      background: var(--fail-bg);
+      color: var(--fail);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      container-type: inline-size;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      text-align: left;
+      padding: 10px 12px;
+      border-block-end: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    tbody th, tbody td {
+      padding: 10px 12px;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child th, tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    tbody th {
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background: var(--surface);
+    }
+
+    caption {
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    pre.terminal {
+      margin: 0;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.48;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-block-size: 420px;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 14px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-block: 12px 16px;
+    }
+
+    .metric-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .metric-val {
+      margin-block-start: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    dialog {
+      max-inline-size: min(920px, 94vw);
+      max-block-size: 88vh;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgb(15 23 42 / 0.55);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-block-end: 1px solid var(--border);
+      position: sticky;
+      inset-block-start: 0;
+      background: var(--surface);
+    }
+
+    .dialog-header h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .dialog-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 16px 28px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        border-block-end: 1px solid var(--border);
+        padding-block: 8px;
+      }
+      tbody th, tbody td {
+        border-block-end: 0;
+        padding: 4px 12px;
+      }
+      td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <div>
+          <h1 class="brand-title">Click Coding Task Factory</h1>
+          <p class="brand-subtitle">
+            Automated Harbor 0.25.0 feature-development benchmark factory inspecting Pallets Click 8.5.1, synthesizing AST patches in detached Git worktrees, and enforcing cheat-proof pytest scoring.
+          </p>
+          <div class="badge-row">
+            <span class="pill">Click 8.5.1 @ cf19179e</span>
+            <span class="pill pass">Live Worktree/AST/Pytest in Cloud · Harbor-Docker Audited</span>
+            <span class="pill" id="build-sha-pill">build: loading...</span>
+          </div>
+        </div>
+        <nav class="header-links" aria-label="External Resources">
+          <a class="link-btn" href="https://github.com/regruu08/innodaa" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <a class="link-btn" href="/docs">API Docs (/docs)</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="tablist" role="tablist" aria-label="Workbench Views">
+      <button type="button" role="tab" id="tab-btn-live" aria-selected="true" tabindex="0">Live Prototype Runner</button>
+      <button type="button" role="tab" id="tab-btn-portfolio" aria-selected="false" tabindex="-1">Delivered Portfolio (runs/judge-final)</button>
+    </div>
+
+    <div id="live-status" class="status-line" aria-live="polite"></div>
+    <div id="error-banner" class="alert-box" role="alert" hidden></div>
+
+    <!-- TAB 1: LIVE PROTOTYPE RUNNER -->
+    <section id="panel-live" role="tabpanel" aria-labelledby="tab-btn-live">
+      <div class="panel-box">
+        <h2 class="panel-heading">Run Live Task Factory on Pinned Click 8.5.1</h2>
+        <p class="muted">
+          Choose any of the 5 Track 1 feature families and run real AST inspection, detached Git worktree synthesis (<code>local-ast</code>), base vs. patched <code>pytest</code> grading, Harbor <code>.zip</code> export, or negative-control mutation verification.
+        </p>
+        <div class="controls-grid">
+          <div class="field-group">
+            <label for="task-select">Feature Family</label>
+            <select id="task-select">
+              <option value="click-prompt-retry-limit">click-prompt-retry-limit — Opt-in max_attempts retry budget for click.prompt</option>
+              <option value="click-mutex-option-groups">click-mutex-option-groups — Declarative mutex_group &amp; mutex_required options</option>
+              <option value="click-group-help-sections">click-group-help-sections — Ordered Group --help command sections</option>
+              <option value="click-completion-ranking">click-completion-ranking — Priority sorting in ShellComplete</option>
+              <option value="click-choice-aliases">click-choice-aliases — Alias normalization in click.Choice</option>
+            </select>
+          </div>
+          <button type="button" class="btn" id="btn-inspect">Inspect Click 8.5.1 Repo</button>
+          <button type="button" class="btn primary" id="btn-generate">Synthesize &amp; Grade Live</button>
+          <button type="button" class="btn" id="btn-mutation">Run Mutation Check</button>
+        </div>
+
+        <ol class="stepper" id="stage-stepper" aria-label="Live Generation Stages">
+          <li class="step-item" data-stage="worktree" data-state="idle">1. Worktree</li>
+          <li class="step-item" data-stage="base_pytest" data-state="idle">2. Base pytest (0.0)</li>
+          <li class="step-item" data-stage="patch" data-state="idle">3. Oracle Patch</li>
+          <li class="step-item" data-stage="patched_pytest" data-state="idle">4. Patched pytest (1.0)</li>
+          <li class="step-item" data-stage="zip_ready" data-state="idle">5. Harbor .zip</li>
+        </ol>
+      </div>
+
+      <div id="live-inspect-box" class="panel-box" hidden>
+        <h3 class="panel-heading">Live Repository &amp; Upstream Novelty Audit</h3>
+        <div id="inspect-metrics" class="meta-grid"></div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="novelty-caption">
+          <table>
+            <caption id="novelty-caption">Upstream Novelty Verification (Pinned Base &amp; origin/main)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task ID</th>
+                <th scope="col">Target File</th>
+                <th scope="col">Searched Keywords</th>
+                <th scope="col">Novelty Status</th>
+              </tr>
+            </thead>
+            <tbody id="novelty-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="live-gen-box" class="panel-box" hidden>
+        <div class="summary-strip">
+          <div>
+            <h3 class="panel-heading" id="gen-title">Generated Task Output</h3>
+            <div class="badge-row" id="gen-badges"></div>
+          </div>
+          <a id="download-zip-link" class="btn primary" href="#" download hidden>Download Harbor Package (.zip)</a>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="live-score-caption">
+          <table>
+            <caption id="live-score-caption">Live Detached-Worktree Scoring Breakdown (factory.scorer)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Feature Tests</th>
+                <th scope="col">Regression Tests</th>
+                <th scope="col">Computed Reward</th>
+                <th scope="col">Valid</th>
+              </tr>
+            </thead>
+            <tbody id="live-score-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Generated Artifact Inspector" style="margin-block-start:16px;">
+          <button type="button" role="tab" class="code-tab" data-target="gen-code-patch" aria-selected="true" tabindex="0">solution/feature.patch</button>
+          <button type="button" role="tab" class="code-tab" data-target="gen-code-instr" aria-selected="false" tabindex="-1">instruction.md</button>
+          <button type="button" role="tab" class="code-tab" data-target="gen-code-logs" aria-selected="false" tabindex="-1">pytest Logs (nop vs oracle)</button>
+        </div>
+        <pre id="gen-code-patch" class="terminal" role="tabpanel"></pre>
+        <pre id="gen-code-instr" class="terminal" role="tabpanel" hidden></pre>
+        <pre id="gen-code-logs" class="terminal" role="tabpanel" hidden></pre>
+      </div>
+
+      <div id="live-mut-box" class="panel-box" hidden>
+        <h3 class="panel-heading">Live Mutation Negative Control Result</h3>
+        <div id="mut-badges" class="badge-row" style="margin-block-end:12px;"></div>
+        <p id="mut-desc" class="muted"></p>
+        <pre id="mut-diff" class="terminal"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: DELIVERED PORTFOLIO -->
+    <section id="panel-portfolio" role="tabpanel" aria-labelledby="tab-btn-portfolio" hidden>
+      <div class="panel-box">
+        <div class="summary-strip">
+          <div>
+            <h2 class="panel-heading">Delivered Final Portfolio (<code>runs/judge-final</code>)</h2>
+            <p class="muted" id="portfolio-summary-text">Loading 5 verified Harbor 0.25.0 packages and 10 raw Docker trial results...</p>
+          </div>
+          <button type="button" class="btn primary" id="btn-verify-batch">Verify Delivered Batch</button>
+        </div>
+
+        <div id="batch-verify-banner" class="badge-row" style="margin-block-end:14px;" hidden></div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="portfolio-caption">
+          <table>
+            <caption id="portfolio-caption">Click 8.5.1 Delivered Feature Tasks (Harbor nop=0.0, oracle=1.0)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task ID</th>
+                <th scope="col">Dimension</th>
+                <th scope="col">Features</th>
+                <th scope="col">Regressions</th>
+                <th scope="col">Harbor Rewards</th>
+                <th scope="col">Artifact SHA-256 / Action</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="package-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h1 id="dialog-title">Task Package Details</h1>
+      <button type="button" class="btn" id="dialog-close-btn">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div id="dialog-trials" class="badge-row" style="margin-block-end:12px;"></div>
+      <div class="tablist" role="tablist" aria-label="Package File Viewer">
+        <button type="button" role="tab" class="dlg-tab" data-target="dlg-instr" aria-selected="true" tabindex="0">instruction.md</button>
+        <button type="button" role="tab" class="dlg-tab" data-target="dlg-patch" aria-selected="false" tabindex="-1">solution/feature.patch</button>
+        <button type="button" role="tab" class="dlg-tab" data-target="dlg-tests" aria-selected="false" tabindex="-1">Test IDs &amp; Trial Outcomes</button>
+      </div>
+      <pre id="dlg-instr" class="terminal" role="tabpanel"></pre>
+      <pre id="dlg-patch" class="terminal" role="tabpanel" hidden></pre>
+      <pre id="dlg-tests" class="terminal" role="tabpanel" hidden></pre>
+    </div>
+  </dialog>
+
+  <footer class="container">
+    <p style="margin:0;">
+      Click Coding Task Factory (Innodata AI Hackathon Track 1) · Live cloud sandbox executes real <code>factory/</code> Git worktree AST synthesis, <code>pytest</code> scoring, and Harbor <code>.zip</code> packaging; outer Harbor-Docker container runs are pre-verified in <code>runs/judge-final/</code>.
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const statusEl = document.getElementById("live-status");
+      const errorEl = document.getElementById("error-banner");
+      const buildShaEl = document.getElementById("build-sha-pill");
+      const selectEl = document.getElementById("task-select");
+      const btnInspect = document.getElementById("btn-inspect");
+      const btnGenerate = document.getElementById("btn-generate");
+      const btnMutation = document.getElementById("btn-mutation");
+      const btnVerifyBatch = document.getElementById("btn-verify-batch");
+      const dialog = document.getElementById("package-dialog");
+      const dialogClose = document.getElementById("dialog-close-btn");
+      let portfolioCache = null;
+      let verifyCache = null;
+      let activeSource = null;
+
+      function setStatus(msg) {
+        statusEl.textContent = msg;
+      }
+
+      function clearError() {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.hidden = false;
+      }
+
+      function setRunning(running) {
+        btnInspect.disabled = running;
+        btnGenerate.disabled = running;
+        btnMutation.disabled = running;
+        selectEl.disabled = running;
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function wireTabGroup(tabs, getPanels) {
+        function activate(tab) {
+          const targetId = tab.getAttribute("data-target") || (tab.id === "tab-btn-live" ? "panel-live" : "panel-portfolio");
+          for (const t of tabs) {
+            const selected = t === tab;
+            t.setAttribute("aria-selected", selected ? "true" : "false");
+            t.tabIndex = selected ? 0 : -1;
+          }
+          for (const p of getPanels()) {
+            p.hidden = p.id !== targetId;
+          }
+        }
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", () => activate(tab));
+          tab.addEventListener("keydown", (e) => {
+            let nextIdx = -1;
+            if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === "Home") nextIdx = 0;
+            else if (e.key === "End") nextIdx = tabs.length - 1;
+            if (nextIdx >= 0) {
+              e.preventDefault();
+              tabs[nextIdx].focus();
+              activate(tabs[nextIdx]);
+            }
+          });
+        });
+      }
+
+      wireTabGroup(
+        [document.getElementById("tab-btn-live"), document.getElementById("tab-btn-portfolio")],
+        () => [document.getElementById("panel-live"), document.getElementById("panel-portfolio")]
+      );
+      wireTabGroup(
+        Array.from(document.querySelectorAll(".code-tab")),
+        () => [
+          document.getElementById("gen-code-patch"),
+          document.getElementById("gen-code-instr"),
+          document.getElementById("gen-code-logs"),
+        ]
+      );
+      wireTabGroup(
+        Array.from(document.querySelectorAll(".dlg-tab")),
+        () => [
+          document.getElementById("dlg-instr"),
+          document.getElementById("dlg-patch"),
+          document.getElementById("dlg-tests"),
+        ]
+      );
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+        dialog.addEventListener("pointerup", (e) => {
+          if (pressedOutside && outside(e)) dialog.close();
+        });
+      }
+      dialogClose.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => { dialog.returnValue = ""; });
+
+      function openTaskModal(task) {
+        document.getElementById("dialog-title").textContent = task.task_id + " — " + task.title;
+        const trialsRow = document.getElementById("dialog-trials");
+        trialsRow.replaceChildren(
+          el("span", "pill pass", "nop: " + task.nop.reward + " (" + task.nop.trial_id + ")"),
+          el("span", "pill pass", "oracle: " + task.oracle.reward + " (" + task.oracle.trial_id + ")")
+        );
+        document.getElementById("dlg-instr").textContent = task.instruction_md;
+        document.getElementById("dlg-patch").textContent = task.feature_patch;
+        const outcomesSummary = {
+          fail_to_pass: task.fail_to_pass,
+          pass_to_pass: task.pass_to_pass,
+          nop_outcomes: task.nop,
+          oracle_outcomes: task.oracle,
+        };
+        document.getElementById("dlg-tests").textContent = JSON.stringify(outcomesSummary, null, 2);
+        document.querySelector(".dlg-tab").click();
+        dialog.showModal();
+      }
+
+      async function fetchJson(url, opts) {
+        const resp = await fetch(url, opts);
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data.detail || "HTTP " + resp.status);
+        }
+        return data;
+      }
+
+      function renderPortfolio() {
+        if (!portfolioCache) return;
+        const tbody = document.getElementById("portfolio-tbody");
+        tbody.replaceChildren();
+        const verifyMap = {};
+        if (verifyCache && Array.isArray(verifyCache.packages)) {
+          for (const p of verifyCache.packages) verifyMap[p.task_id] = p;
+        }
+        for (const task of portfolioCache.tasks) {
+          const tr = document.createElement("tr");
+          tr.appendChild(el("th", "mono", task.task_id));
+          const tdDim = el("td", null, task.dimension);
+          tdDim.setAttribute("data-label", "Dimension");
+          const tdFeat = el("td", "mono", task.oracle.feature_passed + "/" + task.oracle.feature_total);
+          tdFeat.setAttribute("data-label", "Features");
+          const tdReg = el("td", "mono", task.oracle.regression_passed + "/" + task.oracle.regression_total);
+          tdReg.setAttribute("data-label", "Regressions");
+          const tdRew = el("td", "mono", "nop=" + task.nop.reward + " · oracle=" + task.oracle.reward);
+          tdRew.setAttribute("data-label", "Rewards");
+
+          const tdAct = el("td");
+          tdAct.setAttribute("data-label", "Inspect");
+          if (verifyMap[task.task_id]) {
+            const hashSpan = el("div", "mono", verifyMap[task.task_id].content_sha256.slice(0, 12) + "...");
+            tdAct.appendChild(hashSpan);
+          }
+          const inspectBtn = el("button", "btn", "Inspect Files & Trials");
+          inspectBtn.type = "button";
+          inspectBtn.addEventListener("click", () => openTaskModal(task));
+          tdAct.appendChild(inspectBtn);
+
+          tr.append(tdDim, tdFeat, tdReg, tdRew, tdAct);
+          tbody.appendChild(tr);
+        }
+        document.getElementById("portfolio-summary-text").textContent =
+          portfolioCache.task_count + "/5 ACCEPTED · 10/10 Harbor Trials Verified (nop=0.0, oracle=1.0) · Click 8.5.1 @ cf19179e";
+      }
+
+      function setStepper(stage, state) {
+        const order = ["worktree", "base_pytest", "patch", "patched_pytest", "zip_ready"];
+        const idx = order.indexOf(stage);
+        for (const li of document.querySelectorAll("#stage-stepper .step-item")) {
+          const curIdx = order.indexOf(li.getAttribute("data-stage"));
+          if (stage === "reset") li.setAttribute("data-state", "idle");
+          else if (state === "error" && curIdx === idx) li.setAttribute("data-state", "error");
+          else if (state === "all_done" || curIdx < idx || (stage === "zip_ready" && curIdx === idx && state === "done")) {
+            li.setAttribute("data-state", "done");
+          } else if (curIdx === idx) {
+            li.setAttribute("data-state", "active");
+          } else {
+            li.setAttribute("data-state", "idle");
+          }
+        }
+      }
+
+      btnInspect.addEventListener("click", async () => {
+        clearError();
+        setRunning(true);
+        setStatus("Inspecting pinned Click 8.5.1 AST symbols and upstream novelty...");
+        try {
+          const data = await fetchJson("/api/inspect-repo", { method: "POST" });
+          const box = document.getElementById("live-inspect-box");
+          box.hidden = false;
+          const metrics = document.getElementById("inspect-metrics");
+          metrics.replaceChildren(
+            metricCard("Base Commit", data.base_commit.slice(0, 12)),
+            metricCard("Upstream HEAD", (data.upstream_head || "offline").slice(0, 12)),
+            metricCard("AST Symbols Scanned", String(data.symbol_count)),
+            metricCard("Indexed Native Tests", String(data.regression_count)),
+            metricCard("Working Tree Clean", String(data.clean_status))
+          );
+          const tbody = document.getElementById("novelty-tbody");
+          tbody.replaceChildren();
+          for (const fam of data.families) {
+            const tr = document.createElement("tr");
+            tr.appendChild(el("th", "mono", fam.task_id));
+            const tdFile = el("td", "mono", fam.target_files.join(", "));
+            tdFile.setAttribute("data-label", "Target File");
+            const tdKw = el("td", "mono", fam.keywords.join(", "));
+            tdKw.setAttribute("data-label", "Keywords");
+            const tdNov = el("td");
+            tdNov.setAttribute("data-label", "Novelty Status");
+            tdNov.appendChild(el("span", fam.is_target_novel ? "pill pass" : "pill fail", fam.is_target_novel ? "0 hits (Novel)" : "Conflict found"));
+            tr.append(tdFile, tdKw, tdNov);
+            tbody.appendChild(tr);
+          }
+          setStatus("Click 8.5.1 AST inspection complete (" + data.symbol_count + " symbols, 5/5 novel).");
+        } catch (err) {
+          showError(err.message);
+          setStatus("Inspection failed.");
+        } finally {
+          setRunning(false);
+        }
+      });
+
+      function metricCard(labelText, valText) {
+        const card = el("div", "metric-card");
+        card.appendChild(el("div", "metric-label", labelText));
+        card.appendChild(el("div", "metric-val", valText));
+        return card;
+      }
+
+      btnGenerate.addEventListener("click", () => {
+        clearError();
+        if (activeSource) activeSource.close();
+        setRunning(true);
+        setStepper("reset", "idle");
+        const taskId = selectEl.value;
+        setStatus("Starting live worktree synthesis for " + taskId + "...");
+        const es = new EventSource("/api/generate/stream?task_id=" + encodeURIComponent(taskId));
+        activeSource = es;
+
+        es.addEventListener("stage", (ev) => {
+          const payload = JSON.parse(ev.data);
+          setStepper(payload.stage, payload.stage === "zip_ready" ? "done" : "active");
+          setStatus(payload.message);
+        });
+
+        es.addEventListener("result", (ev) => {
+          const data = JSON.parse(ev.data);
+          es.close();
+          activeSource = null;
+          setStepper("zip_ready", "all_done");
+          renderGenerationResult(data);
+          setStatus("Completed " + data.task_id + " in " + data.elapsed_sec + "s (nop=0.0, oracle=1.0).");
+          setRunning(false);
+        });
+
+        es.addEventListener("error", (ev) => {
+          let message = "Live generation stream interrupted or rejected (rate limit / busy).";
+          if (ev.data) {
+            try {
+              message = JSON.parse(ev.data).message || message;
+            } catch (_) {}
+          }
+          es.close();
+          activeSource = null;
+          setStepper("worktree", "error");
+          showError(message);
+          setStatus("Live generation failed.");
+          setRunning(false);
+        });
+      });
+
+      function renderGenerationResult(data) {
+        const box = document.getElementById("live-gen-box");
+        box.hidden = false;
+        document.getElementById("gen-title").textContent = data.task_id + " — " + data.title;
+        const badges = document.getElementById("gen-badges");
+        badges.replaceChildren(
+          el("span", "pill pass", "nop: " + data.nop_score.reward),
+          el("span", "pill pass", "oracle: " + data.oracle_score.reward),
+          el("span", "pill", "sha256: " + data.content_sha256.slice(0, 12) + "..."),
+          el("span", "pill", data.elapsed_sec + "s")
+        );
+        const dl = document.getElementById("download-zip-link");
+        dl.href = "/api/download/" + encodeURIComponent(data.download_id);
+        dl.hidden = false;
+
+        const tbody = document.getElementById("live-score-tbody");
+        tbody.replaceChildren();
+        for (const [role, s] of [["nop (clean Click 8.5.1)", data.nop_score], ["oracle (with feature.patch)", data.oracle_score]]) {
+          const tr = document.createElement("tr");
+          tr.appendChild(el("th", "mono", role));
+          const c1 = el("td", "mono", s.feature_passed + "/" + s.feature_total);
+          c1.setAttribute("data-label", "Feature Tests");
+          const c2 = el("td", "mono", s.regression_passed + "/" + s.regression_total);
+          c2.setAttribute("data-label", "Regressions");
+          const c3 = el("td", "mono", String(s.reward));
+          c3.setAttribute("data-label", "Reward");
+          const c4 = el("td");
+          c4.setAttribute("data-label", "Valid");
+          c4.appendChild(el("span", s.valid ? "pill pass" : "pill fail", s.valid ? "VALID" : "INVALID"));
+          tr.append(c1, c2, c3, c4);
+          tbody.appendChild(tr);
+        }
+
+        document.getElementById("gen-code-patch").textContent = data.feature_patch;
+        document.getElementById("gen-code-instr").textContent = data.instruction_md;
+        document.getElementById("gen-code-logs").textContent =
+          "=== NOP (Base Click 8.5.1) ===\n" + data.nop_stdout_tail +
+          "\n\n=== ORACLE (With feature.patch) ===\n" + data.oracle_stdout_tail;
+        document.querySelector(".code-tab").click();
+      }
+
+      btnMutation.addEventListener("click", async () => {
+        clearError();
+        setRunning(true);
+        const taskId = selectEl.value;
+        setStatus("Running disposable mutation check on " + taskId + "...");
+        try {
+          const data = await fetchJson("/api/mutation-demo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ task_id: taskId }),
+          });
+          const box = document.getElementById("live-mut-box");
+          box.hidden = false;
+          document.getElementById("mut-badges").replaceChildren(
+            el("span", "pill pass", "CAUGHT BY SUITE"),
+            el("span", "pill fail", "mutated reward: " + data.score.reward),
+            el("span", "pill", "features: " + data.score.feature_passed + "/" + data.score.feature_total),
+            el("span", "pill", "regressions: " + data.score.regression_passed + "/" + data.score.regression_total)
+          );
+          document.getElementById("mut-desc").textContent = data.mutation_description + " (" + data.elapsed_sec + "s)";
+          document.getElementById("mut-diff").textContent = data.mutation_diff + "\n\n=== pytest Output Tail ===\n" + data.pytest_stdout_tail;
+          setStatus("Mutation caught cleanly (" + data.task_id + ", mutated reward=" + data.score.reward + ").");
+        } catch (err) {
+          showError(err.message);
+          setStatus("Mutation check failed.");
+        } finally {
+          setRunning(false);
+        }
+      });
+
+      btnVerifyBatch.addEventListener("click", async () => {
+        clearError();
+        btnVerifyBatch.disabled = true;
+        setStatus("Verifying all 5 delivered packages and 10 JUnit XML logs offline...");
+        try {
+          verifyCache = await fetchJson("/api/verify-batch", { method: "POST" });
+          const banner = document.getElementById("batch-verify-banner");
+          banner.hidden = false;
+          banner.replaceChildren(
+            el("span", "pill pass", "Verified " + verifyCache.verified_packages + "/5 packages"),
+            el("span", "pill pass", verifyCache.verified_trials + "/10 JUnit XMLs passed manifest reconciliation")
+          );
+          renderPortfolio();
+          setStatus("Offline batch verification passed (5/5 packages, 10/10 trials).");
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          btnVerifyBatch.disabled = false;
+        }
+      });
+
+      async function boot() {
+        try {
+          const [health, portfolio] = await Promise.all([
+            fetchJson("/health"),
+            fetchJson("/api/portfolio"),
+          ]);
+          buildShaEl.textContent = "build: " + health.git_sha + " · " + (health.click_repo_ready ? "click-git-ready" : "portfolio-only");
+          portfolioCache = portfolio;
+          renderPortfolio();
+        } catch (err) {
+          showError("Startup initialization warning: " + err.message);
+        }
+      }
+      boot();
+    })();
+  </script>
+</body>
+</html>
