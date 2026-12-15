@@ -11,7 +11,7 @@ Filled in during repository audit and kept current. Read before every task.
 - **Language / framework / versions:**
   - Core factory (`factory/`): Pure stdlib Python (`requires-python >= 3.11`, `dependencies = []`, tested on Python `3.14.3` host & `3.12-slim` Docker).
   - Web layer (`app/`): Optional extra `[web]` (`fastapi>=0.115`, `uvicorn[standard]>=0.32`), plus `harbor==0.25.0` in isolated `.venvs/harbor`.
-- **Styling / UI:** Zero-CDN self-contained vanilla HTML/CSS/JS in `app/static/index.html` (system sans/monospace typography, light engineering theme, native `<dialog closedby="any">`, ARIA `tablist` / `radiogroup`, SSE streaming).
+- **Styling / UI:** Zero-CDN self-contained vanilla HTML/CSS/JS in `app/static/          ` (system sans/monospace typography, light engineering theme, native `<dialog closedby="any">`, ARIA `tablist` / `radiogroup`, SSE streaming).
 - **Data / backend / auth:** File-based artifacts (`runs/judge-final/batch-index.json`, JUnit XML, Git worktrees of `../click` or `/opt/click`); no database or user auth. Optional external LLM review hooks (`GEMINI_API_KEY` / `GOOGLE_API_KEY` via `x-goog-api-key` header, `OPENAI_API_KEY` via `Bearer`) are unused in default deterministic `local-ast` mode.
 - **Package manager and Python version:** `pip` + `pyproject.toml` (`setuptools>=68`), Python `3.11+` (`3.14.3` host / `3.12-slim` container / `pytest==9.2.0` inside Click/Harbor containers).
 
@@ -47,7 +47,7 @@ innodaa/
 ├── app/                    # FastAPI web workbench & evaluator UI
 │   ├── server.py           # FastAPI routes, lifespan cache, rate limiting, SSE stream, safe ZIP downloads
 │   ├── runner.py           # Worktree lock wrapper over factory/, negative-control mutations, offline batch verifier
-│   └── static/index.html   # Zero-CDN accessible SPA evaluator console
+│   └── static/             # Zero-CDN accessible SPA evaluator console
 ├── tools/                  # Standalone verification & delivery helpers
 ├── tests/                  # Unit & integration tests (test_factory.py, test_scorer.py, test_verifier.py, test_web.py)
 ├── runs/                   # Delivered canonical `judge-final/` batch (5 packages, 10 trials) & historical `step03-batch-20261205-2210/`
@@ -64,7 +64,7 @@ innodaa/
 |---|---|---|---|
 | `INNO_CLICK_REPO` | Override local `pallets/click` checkout path (defaults to `/opt/click` then `../click`) | Config | No |
 | `INNO_CLICK_PYTHON` | Override Python binary with Click pytest environment (defaults to `.venvs/click` then `sys.executable`) | Config | No |
-| `INNO_GIT_SHA` | Build SHA displayed in UI header and `/health` (`dev` by default) | Public | No |
+| `INNO_GIT_SHA` | Build SHA returned by `/health` (`dev` by default) | Public | No |
 | `PORT` | Uvicorn listening port inside Docker (`7860` default) | Config | No |
 | `GEMINI_API_KEY` | Optional Gemini API key (`--provider gemini\|auto`, sent via `x-goog-api-key`) | Secret | No (`local-ast` default) |
 | `GOOGLE_API_KEY` | Fallback env var for Gemini API key | Secret | No |
@@ -82,4 +82,4 @@ innodaa/
 ## Decisions and known issues
 - `factory/families.py` (`1,781` lines) bundles all 5 Click `8.5.1` feature handlers in one file by design; targeting a different repository or adding new families requires new AST/patch adapters.
 - `app/runner.py` uses a non-blocking single-process `_WORKTREE_LOCK` paired with `--workers 1` in `Dockerfile`, returning HTTP `409` if two live synthesis/mutation runs overlap.
-- `POST /api/inspect-repo` is not rate-limited via `_enforce_rate_limit` (unlike `/api/generate*` and `/api/mutation-demo`), and `_client_key()` reads unvalidated `X-Forwarded-For` headers when directly exposed (documented in `docs/AUDIT.md`).
+- Inspection, verification, generation and mutation share the six-action limit. The ASGI client address is authoritative. See [the current audit](UPGRADE.md) for scope and proxy trade-offs.

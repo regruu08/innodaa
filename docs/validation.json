@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-15T11:43:53.777226+05:30",
+  "elapsed_sec": 896.7,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+  "requested_count": 5,
+  "accepted_count": 5,
+  "generation_mode": "local-ast",
+  "packages": [
+    {
+      "task": "click-mutex-option-groups",
+      "content_sha256": "2eb8c3f1dcdf83f7c871db8ee62ef59444d767cd91bd3bc7ce0cae2b66170dae",
+      "feature_ids": 9,
+      "regression_ids": 5,
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "nop": {
+        "trial": "74d1064b-9848-4d1f-9589-c0bd3bc75dc1",
+        "harbor_checksum": "c5683493cb1393032e3813b0eead92545337bcd9f4ab6bbe6f4c169644c98f76",
+        "xml_sha256": "a51f252d334ede03467fd093027c26a2992a9bba127f27864ec12de09200e58b",
+        "reward": 0.0,
+        "valid": true,
+        "feature_passed": 0,
+        "regression_passed": 5
+      },
+      "oracle": {
+        "trial": "f0eb0b08-e3b6-445a-bb2b-c22a69b3ffcc",
+        "harbor_checksum": "c5683493cb1393032e3813b0eead92545337bcd9f4ab6bbe6f4c169644c98f76",
+        "xml_sha256": "5ca46b31e935ad55a26067713371259c6dbfdc506294eb8f20fff8bd2fc62145",
+        "reward": 1.0,
+        "valid": true,
+        "feature_passed": 9,
+        "regression_passed": 5
+      }
+    },
+    {
+      "task": "click-prompt-retry-limit",
+      "content_sha256": "7098aa1c792a02970ce55043cd1ccfdb46cf290d7dbcf73cf97d9a6d01fe10bb",
+      "feature_ids": 5,
+      "regression_ids": 5,
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "nop": {
+        "trial": "a9879a9b-fb1b-4b9c-84cf-026d3fe29233",
+        "harbor_checksum": "b49df927e99cecec9bef0c182682991978817a8d4f6fd03a209c275e5603909f",
+        "xml_sha256": "df3e9fbda8acf6a117ced80823b4a3494bec11b7be7cb554a881106856bdc8de",
+        "reward": 0.0,
+        "valid": true,
+        "feature_passed": 0,
+        "regression_passed": 5
+      },
+      "oracle": {
+        "trial": "9c74c7a9-abc5-4486-8b06-2008847fca13",
+        "harbor_checksum": "b49df927e99cecec9bef0c182682991978817a8d4f6fd03a209c275e5603909f",
+        "xml_sha256": "e2edcfe6e4dfd95bfd97e6bd637c7c9f41222101b00fa48fde862c6f22ea80dd",
+        "reward": 1.0,
+        "valid": true,
+        "feature_passed": 5,
+        "regression_passed": 5
+      }
+    },
+    {
+      "task": "click-group-help-sections",
+      "content_sha256": "ee29f0b54f6e79dc59eed7c55a7415b963eddf36c13e8775c3c1c8a9364e8320",
+      "feature_ids": 4,
+      "regression_ids": 5,
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "nop": {
+        "trial": "427eda5b-0fda-4476-9536-6347bd07f69e",
+        "harbor_checksum": "ae1432e28c0ea82f159c62a771225dc73ede9ce17c7a8304b19d582279b6a73d",
+        "xml_sha256": "96936aad849ff4ebaa6f08231a93e0ab768491d41f54561e0e10e623e259e49e",
+        "reward": 0.0,
+        "valid": true,
+        "feature_passed": 0,
+        "regression_passed": 5
+      },
+      "oracle": {
+        "trial": "cd7e9af6-8354-4415-a28b-64722be26450",
+        "harbor_checksum": "ae1432e28c0ea82f159c62a771225dc73ede9ce17c7a8304b19d582279b6a73d",
+        "xml_sha256": "f17f5669aad04d028bb8da265e92499843e1dcf4a75c0adec31ce07e618b134d",
+        "reward": 1.0,
+        "valid": true,
+        "feature_passed": 4,
+        "regression_passed": 5
+      }
+    },
+    {
+      "task": "click-completion-ranking",
+      "content_sha256": "e0b5adbecaaef8ecd13e65a7fcffe1cd0353efdf640fcd652d9ddc6ee20c6c30",
+      "feature_ids": 4,
+      "regression_ids": 5,
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "nop": {
+        "trial": "f9e0bb6a-585b-4a25-9d1b-f25739e7a4c5",
+        "harbor_checksum": "b4e849b95a15e12f16136daa8ae6936cc01e864aa45ebe916efb915821c1fb9f",
+        "xml_sha256": "0e68d0b75955837f8fc96048a217a7d05c83a72c54513a07cf004d32670b7c27",
+        "reward": 0.0,
+        "valid": true,
+        "feature_passed": 0,
+        "regression_passed": 5
+      },
+      "oracle": {
+        "trial": "7f2983b8-e4f2-43e3-914e-f9272e7615de",
+        "harbor_checksum": "b4e849b95a15e12f16136daa8ae6936cc01e864aa45ebe916efb915821c1fb9f",
+        "xml_sha256": "e931905c3d079806f2cc46e27ecdaff52b781964ab0a480285032b1a24526d42",
+        "reward": 1.0,
+        "valid": true,
+        "feature_passed": 4,
+        "regression_passed": 5
+      }
+    },
+    {
+      "task": "click-choice-aliases",
+      "content_sha256": "0e99e5d5e4b6b28c46da41a9811f5463138d79750dd1f1da81102a6cf61c5c6d",
+      "feature_ids": 4,
+      "regression_ids": 6,
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "nop": {
+        "trial": "367f6d6b-2ad9-4701-8bd9-a6b3ccef5f79",
+        "harbor_checksum": "d888101f536622d2b1dab001ac6ff3fe0722a4e73a616f2b2f875dc92bbe55c2",
+        "xml_sha256": "202d93b06aa121b97e492b288097643537d3c8e4972fd9773c6df6cc1ef0e031",
+        "reward": 0.0,
+        "valid": true,
+        "feature_passed": 0,
+        "regression_passed": 6
+      },
+      "oracle": {
+        "trial": "49fa6b83-4046-4c6c-985b-ccc5c2ac3a39",
+        "harbor_checksum": "d888101f536622d2b1dab001ac6ff3fe0722a4e73a616f2b2f875dc92bbe55c2",
+        "xml_sha256": "418bc71a16f300ee63853d0fa4b544503189daf28454d335fba9d75bc27af7a2",
+        "reward": 1.0,
+        "valid": true,
+        "feature_passed": 4,
+        "regression_passed": 6
+      }
+    }
+  ]
+}

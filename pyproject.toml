@@ -13,10 +13,12 @@ dependencies = []
 web = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
+    "pytest>=8",
 ]
 
 [dependency-groups]
 dev = [
+    "uvicorn>=0.32",
     "fastapi>=0.115",
     "httpx>=0.27",
     "mypy>=1.11",
@@ -28,7 +30,7 @@ dev = [
 include = ["factory*", "app*"]
 
 [tool.setuptools.package-data]
-app = ["static/*.html"]
+app = ["static/*.html", "static/*.css", "static/*.js", "static/*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

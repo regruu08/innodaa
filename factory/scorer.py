@@ -85,11 +85,14 @@ def parse_junit_outcomes(
     duplicates: list[str] = []
     suite_errors: list[str] = []
 
+    if root.tag not in {"testsuites", "testsuite"}:
+        suite_errors.append("unexpected_junit_root")
+
     identifiers: dict[tuple[str, str], str] = {}
     for node_id in expected_ids or []:
         head, bracket, parameter = node_id.partition("[")
         filename, *names = head.split("::")
-        if not names:
+        if not names or not all(names):
             continue
         classname = ".".join([filename.removesuffix(".py").replace("/", "."), *names[:-1]])
         identifiers[classname, names[-1] + bracket + parameter] = node_id
@@ -107,12 +110,15 @@ def parse_junit_outcomes(
             file_attr = _classname_to_file(classname)
 
         if name == "pytest_collection" or not name:
-            if case.find("error") is not None or case.find("failure") is not None:
-                suite_errors.append(f"collection_error:{file_attr or classname}")
+            suite_errors.append(f"invalid_testcase:{file_attr or classname}")
             continue
 
         node_id = f"{file_attr}::{name}" if file_attr else name
+        if expected_ids and (classname, name) not in identifiers:
+            suite_errors.append(f"unknown_testcase:{classname}::{name}")
         node_id = identifiers.get((classname, name), node_id)
+        if file_attr and case.get("file") and file_attr != node_id.partition("::")[0]:
+            suite_errors.append(f"inconsistent_testcase:{node_id}")
 
         if case.find("error") is not None:
             status = "error"

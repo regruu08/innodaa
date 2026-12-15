@@ -14,6 +14,7 @@ from factory import cli
 from factory.harbor_runner import (
     TrialOutcome,
     check_static_package,
+    harbor_checksum,
     trial_matches_manifest,
 )
 from factory.model_client import (
@@ -47,6 +48,7 @@ def _write_minimal_package(task_dir: Path, base_sha: str = "a" * 40) -> None:
     (task_dir / "solution").mkdir(parents=True, exist_ok=True)
     (task_dir / "tests").mkdir(parents=True, exist_ok=True)
 
+    (task_dir / "tests/test_f.py").write_text("def test_one(): pass", encoding="utf-8")
     (task_dir / "instruction.md").write_text("# Task\n", encoding="utf-8", newline="\n")
     (task_dir / "task.toml").write_text(
         f'schema_version = "1.4"\n[metadata]\nbase_commit = "{base_sha}"\n',
@@ -96,6 +98,7 @@ def test_model_client_resolve_and_gemini_header_auth(
         _post_json("http://insecure.invalid", b"{}", {})
 
     monkeypatch.setenv("GEMINI_API_KEY", "secret-gemini-value")
+    assert resolve_backend().mode == "local-ast"
     backend = resolve_backend("auto")
     assert backend.mode == "gemini"
 
@@ -104,6 +107,7 @@ def test_model_client_resolve_and_gemini_header_auth(
     def _fake_urlopen(req: urllib.request.Request, timeout: int = 45) -> _FakeHTTPResponse:
         captured["url"] = req.full_url
         captured["headers"] = dict(req.header_items())
+        assert "X-goog-api-key" not in req.headers
         captured["timeout"] = timeout
         return _FakeHTTPResponse({"candidates": [{"content": {"parts": [{"text": "ok"}]}}]})
 
@@ -170,6 +174,7 @@ def test_trial_matches_manifest_validates_raw_xml_and_exceptions(tmp_path: Path)
     result_payload: dict[str, Any] = {
         "finished_at": "2026-12-06T00:00:00Z",
         "task_name": "demo-task",
+        "task_checksum": harbor_checksum(pkg),
         "agent_info": {"name": "oracle"},
         "exception_info": None,
         "step_results": [],
@@ -345,3 +350,13 @@ def test_packager_templates_stay_aligned_with_scorer() -> None:
     test_sh = _render_test_sh("test_demo.py")
     assert "set -euo pipefail" in test_sh
     assert '(( PYTEST_RC <= 1 )) || exit "$PYTEST_RC"' in test_sh
+
+
+def test_package_requires_real_feature_file_and_full_sha(tmp_path: Path) -> None:
+    _write_minimal_package(tmp_path, base_sha="abcd")
+    with pytest.raises(ValueError, match="base_commit"):
+        check_static_package(tmp_path)
+    _write_minimal_package(tmp_path)
+    (tmp_path / "tests/test_f.py").unlink()
+    with pytest.raises(ValueError, match="Missing feature test"):
+        check_static_package(tmp_path)

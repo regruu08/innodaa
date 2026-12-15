@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -35,7 +38,8 @@ jobs:
           stage_dir="$RUNNER_TEMP/hf-space"
           rm -rf "$stage_dir"
           mkdir -p "$stage_dir"
-          git archive HEAD | tar -x -C "$stage_dir"
+          git archive HEAD Dockerfile .dockerignore README.md pyproject.toml app factory runs/judge-final | tar -x -C "$stage_dir"
+          sed -i "s/^ARG GIT_SHA=dev$/ARG GIT_SHA=$GITHUB_SHA/" "$stage_dir/Dockerfile"
 
           python - "$stage_dir/README.md" <<'PY'
           import sys
@@ -53,7 +57,7 @@ jobs:
               "pinned: false\n"
               "---\n\n"
           )
-          readme.write_text(header + readme.read_text(encoding="utf-8"), encoding="utf-8")
+          readme.write_text(header + "# Click Factory\n\n[Source, setup and evidence](https://github.com/regruu08/innodaa)\n", encoding="utf-8")
           PY
 
           git -C "$stage_dir" init -b main
@@ -61,4 +65,12 @@ jobs:
           git -C "$stage_dir" config user.email "actions@users.noreply.github.com"
           git -C "$stage_dir" add -A
           git -C "$stage_dir" commit -q -m "Deploy Click Coding Task Factory (${GITHUB_SHA::7})"
-          git -C "$stage_dir" push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE_ID}" main
+          [[ "$HF_SPACE_ID" =~ ^[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$ ]] || exit 1
+          export GIT_TERMINAL_PROMPT=0
+          export GIT_ASKPASS="$RUNNER_TEMP/space-askpass"
+          cat > "$GIT_ASKPASS" <<'SH'
+          #!/bin/sh
+          printf '%s\n' "$HF_TOKEN"
+          SH
+          chmod 700 "$GIT_ASKPASS"
+          git -C "$stage_dir" push --force "https://user@huggingface.co/spaces/$HF_SPACE_ID" main

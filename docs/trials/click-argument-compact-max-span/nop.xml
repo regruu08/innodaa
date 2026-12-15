@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="11" time="1.675" timestamp="2026-12-15T06:52:27.115922+00:00" hostname="cd3893c1d54d"><testcase classname="tests.test_click_argument_compact_max_span" name="test_conversion" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'">def test_conversion():
+&gt;       result = invoke(("03", 3, 1, 3, 2), compact_values=True, max_span=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_click_argument_compact_max_span.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_click_argument_compact_max_span.py:11: in invoke
+    param = make(type=int, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_click_argument_compact_max_span.py:7: in make
+    return click.Argument(['items'], nargs=-1, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74b57d326de0&gt;
+param_decls = ['items'], required = False, help = None
+attrs = {'nargs': -1, 'type': &lt;class 'int'&gt;, 'compact_values': True, 'max_span': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -&gt; None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) &gt; 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+&gt;       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'
+
+src/click/core.py:3733: TypeError</failure></testcase><testcase classname="tests.test_click_argument_compact_max_span" name="test_guard" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'max_span'">def test_guard():
+&gt;       result = invoke((1, 20), max_span=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_click_argument_compact_max_span.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_click_argument_compact_max_span.py:11: in invoke
+    param = make(type=int, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_click_argument_compact_max_span.py:7: in make
+    return click.Argument(['items'], nargs=-1, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74b57d3cbaa0&gt;
+param_decls = ['items'], required = False, help = None
+attrs = {'nargs': -1, 'type': &lt;class 'int'&gt;, 'max_span': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -&gt; None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) &gt; 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+&gt;       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'max_span'
+
+src/click/core.py:3733: TypeError</failure></testcase><testcase classname="tests.test_click_argument_compact_max_span" name="test_configuration" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'">def test_configuration():
+&gt;       make(compact_values=False, max_span=None)
+
+tests/test_click_argument_compact_max_span.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_click_argument_compact_max_span.py:7: in make
+    return click.Argument(['items'], nargs=-1, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74b57d4872c0&gt;
+param_decls = ['items'], required = False, help = None
+attrs = {'nargs': -1, 'compact_values': False, 'max_span': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -&gt; None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) &gt; 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+&gt;       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'
+
+src/click/core.py:3733: TypeError</failure></testcase><testcase classname="tests.test_click_argument_compact_max_span" name="test_fallback" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'">def test_fallback():
+        for source in (dict(default=(3,3,1,3,2)), dict(envvar="BATCH_INPUT")):
+&gt;           param = make(type=int, compact_values=True, max_span=2, **source)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_click_argument_compact_max_span.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_click_argument_compact_max_span.py:7: in make
+    return click.Argument(['items'], nargs=-1, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74b57d168530&gt;
+param_decls = ['items'], required = False, help = None
+attrs = {'nargs': -1, 'type': &lt;class 'int'&gt;, 'compact_values': True, 'max_span': 2, ...}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -&gt; None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) &gt; 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+&gt;       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'
+
+src/click/core.py:3733: TypeError</failure></testcase><testcase classname="tests.test_click_argument_compact_max_span" name="test_callback" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'">def test_callback():
+        seen = []
+&gt;       result = invoke((3,3,1,3,2), compact_values=True, callback=lambda c,p,v: seen.append(v) or v)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_click_argument_compact_max_span.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_click_argument_compact_max_span.py:11: in invoke
+    param = make(type=int, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_click_argument_compact_max_span.py:7: in make
+    return click.Argument(['items'], nargs=-1, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74b57d487770&gt;
+param_decls = ['items'], required = False, help = None
+attrs = {'nargs': -1, 'type': &lt;class 'int'&gt;, 'compact_values': True, 'callback': &lt;function test_callback.&lt;locals&gt;.&lt;lambda&gt; at 0x74b57ce6b9c0&gt;}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -&gt; None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) &gt; 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+&gt;       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'
+
+src/click/core.py:3733: TypeError</failure></testcase><testcase classname="tests.test_click_argument_compact_max_span" name="test_legacy" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'">def test_legacy():
+&gt;       result = invoke((3,3,1,3,2), compact_values=False, max_span=None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_click_argument_compact_max_span.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_click_argument_compact_max_span.py:11: in invoke
+    param = make(type=int, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_click_argument_compact_max_span.py:7: in make
+    return click.Argument(['items'], nargs=-1, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74b57d3c88c0&gt;
+param_decls = ['items'], required = False, help = None
+attrs = {'nargs': -1, 'type': &lt;class 'int'&gt;, 'compact_values': False, 'max_span': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -&gt; None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) &gt; 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+&gt;       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'compact_values'
+
+src/click/core.py:3733: TypeError</failure></testcase><testcase classname="tests.test_arguments" name="test_nargs_star" time="0.003" /><testcase classname="tests.test_arguments" name="test_empty_nargs" time="0.013" /><testcase classname="tests.test_arguments" name="test_missing_arg" time="0.002" /><testcase classname="tests.test_arguments" name="test_implicit_non_required" time="0.002" /><testcase classname="tests.test_arguments" name="test_nargs_star_ordering" time="0.005" /></testsuite></testsuites>

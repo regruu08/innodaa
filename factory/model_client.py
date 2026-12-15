@@ -19,7 +19,7 @@ class GeneratorBackend:
 
 
 def resolve_backend(
-    requested_provider: str = "auto", requested_model: str | None = None
+    requested_provider: str = "local", requested_model: str | None = None
 ) -> GeneratorBackend:
     """Select an authorized backend using environment variables only."""
     provider = requested_provider.lower().strip()
@@ -79,8 +79,11 @@ def _post_json(url: str, payload: bytes, headers: dict[str, str]) -> dict[str, o
     if not url.startswith("https://"):
         raise ValueError(f"Refusing non-HTTPS outbound URL: {url}")
     req = urllib.request.Request(  # noqa: S310 - scheme validated above
-        url, data=payload, headers=headers, method="POST"
+        url, data=payload, method="POST"
     )
+    # Credentials are scoped to the first request even if a provider redirects.
+    for name, value in headers.items():
+        req.add_unredirected_header(name, value)
     with urllib.request.urlopen(req, timeout=45) as resp:  # noqa: S310 - scheme validated above
         data = json.loads(resp.read().decode("utf-8"))
     if not isinstance(data, dict):

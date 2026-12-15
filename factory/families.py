@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import ast
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from factory.model_client import GeneratorBackend, optional_llm_review
 from factory.repo_inspector import check_keyword_novelty
-from factory.specs import FeatureBlueprint, RepoContext
+from factory.specs import FeatureBlueprint, NoveltyCheck, RepoContext
 
 
 @dataclass(frozen=True)
@@ -356,6 +356,24 @@ def test_mutex_group_rejects_envvar_plus_cli_conflict() -> None:
     assert "auth" in conflict.output
 
 
+def test_mutex_group_counts_prompt_and_excludes_default_map() -> None:
+    """A prompted answer conflicts with a CLI selection, but a default does not."""
+
+    @click.command()
+    @click.option("--name", prompt=True, mutex_group="identity")
+    @click.option("--anonymous", is_flag=True, mutex_group="identity")
+    def cmd(name: str, anonymous: bool) -> None:
+        click.echo(name)
+
+    runner = CliRunner()
+    conflict = runner.invoke(cmd, ["--anonymous"], input="Tom\\n")
+    assert conflict.exit_code == 2
+    assert "identity" in conflict.output
+    ok = runner.invoke(cmd, default_map={"anonymous": True}, input="Tom\\n")
+    assert ok.exit_code == 0
+    assert ok.output.strip().endswith("Tom")
+
+
 def test_mutex_group_rejects_shared_dest_feature_switches() -> None:
     """Two options sharing a destination parameter name still conflict when both are passed."""
 
@@ -620,9 +638,26 @@ def test_prompt_max_attempts_applies_to_confirmation_mismatch() -> None:
     assert "token=ok" not in aborted.output
 
 
+def test_prompt_mixed_failures_share_budget() -> None:
+    """A conversion failure and a confirmation mismatch exhaust a two-try budget."""
+
+    @click.command()
+    def cmd() -> None:
+        try:
+            click.prompt("Port", type=int, confirmation_prompt=True, max_attempts=2)
+        except click.Abort:
+            click.echo(f"remaining={sys.stdin.readline().strip()}")
+            raise
+
+    result = CliRunner().invoke(cmd, input="bad\n5\n6\n8\n8\n")
+    assert result.exit_code == 1
+    assert "do not match" in result.output
+    assert "remaining=8" in result.output
+
+
 def test_prompt_max_attempts_rejects_invalid_budget_values() -> None:
     """Zero, negative, or bool max_attempts fails eagerly with ValueError."""
-    for bad in (0, -2, True):
+    for bad in (0, -2, True, 1.5, "2"):
         with pytest.raises(ValueError):
             click.prompt("Item", max_attempts=bad)
 '''
@@ -945,6 +980,21 @@ def test_group_help_unsectioned_preserves_single_commands_header() -> None:
     assert res.output.count("Commands:") == 1
 
 
+def test_group_help_explicit_commands_then_first_seen_sections() -> None:
+    """Ordering Commands explicitly overrides its normal last position."""
+    cli = click.Group("cli", section_order=["Commands", "Deploy"])
+    for name, section in (("alpha", "Zoo"), ("beta", "Admin"), ("gamma", "Zoo"),
+                          ("push", "Deploy"), ("status", None)):
+        cli.add_command(click.Command(name, section=section))
+    assert cli.section_order == ("Commands", "Deploy")
+    result = CliRunner().invoke(cli, ["--help"])
+    assert result.exit_code == 0
+    out = result.output
+    assert out.index("Commands:") < out.index("Deploy:") < out.index("Zoo:") < out.index("Admin:")
+    assert out.index("Zoo:") < out.index("alpha") < out.index("gamma") < out.index("Admin:")
+    assert out.count("Zoo:") == 1
+
+
 def test_group_help_section_validation_errors() -> None:
     """Invalid section or section_order entries raise ValueError or TypeError."""
     with pytest.raises(ValueError):
@@ -953,6 +1003,8 @@ def test_group_help_section_validation_errors() -> None:
         click.Command("bad", section=123)  # type: ignore[arg-type]
     with pytest.raises(ValueError):
         click.Group("bad", section_order=["Core", ""])
+    with pytest.raises(TypeError):
+        click.Group("bad", section_order=["Core", 1])
 '''
 
 
@@ -1113,6 +1165,7 @@ import pytest
 
 import click
 from click.shell_completion import BashComplete, CompletionItem, FishComplete, ShellComplete
+from click.shell_completion import PowerShellComplete, ZshComplete
 
 
 def _make_ranked_cli() -> click.Command:
@@ -1122,7 +1175,7 @@ def _make_ranked_cli() -> click.Command:
         candidates = [
             CompletionItem("dev-legacy", help="Legacy env", priority=-10),
             CompletionItem("dev-local", help="Local env"),
-            CompletionItem("dev-staging", help="Staging env", priority=10),
+            CompletionItem("dev-staging", help="Staging env", priority=10, region="west"),
             CompletionItem("dev-canary", help="Canary env", priority=10),
             CompletionItem("prod", help="Production env", priority=100),
         ]
@@ -1183,6 +1236,18 @@ def test_completion_ranking_preserves_formatting_and_filters_nonmatching() -> No
     fish_comp = FishComplete(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
     fish_items = fish_comp.get_completions(["--env"], "dev-s")
     assert fish_comp.format_completion(fish_items[0]) == "plain,dev-staging\tStaging env"
+
+
+def test_completion_default_and_ranked_metadata() -> None:
+    """The default stays unsorted and ranked candidates retain custom metadata."""
+    cli = _make_ranked_cli()
+    default = ShellComplete(cli, {}, "app", "_APP_COMPLETE")
+    assert default.get_completions(["--env"], "dev")[0].value == "dev-legacy"
+    for shell in (ZshComplete, PowerShellComplete):
+        comp = shell(cli, {}, "app", "_APP_COMPLETE", rank_by_priority=True)
+        first = comp.get_completions(["--env"], "dev")[0]
+        assert first.region == "west"
+        assert comp.format_completion(first) == "plain\ndev-staging\nStaging env"
 
 
 def test_completion_item_rejects_non_int_priority() -> None:
@@ -1250,6 +1315,7 @@ def _apply_choice_aliases(worktree_dir: Path) -> None:
         [
             "        self.aliases: dict[str, _ValueT_co] = {}",
             "        if aliases is not None:",
+            "            canonical = {choice: choice for choice in self.choices}",
             "            canonical_keys = {",
             "                (",
             "                    (c.name if isinstance(c, enum.Enum) else str(c))",
@@ -1262,15 +1328,17 @@ def _apply_choice_aliases(worktree_dir: Path) -> None:
             "            for alias_key, target in aliases.items():",
             "                if not isinstance(alias_key, str) or not alias_key.strip():",
             '                    raise ValueError("Alias keys must be non-empty strings.")',
-            "                if target not in self.choices:",
-            '                    raise ValueError(f"Alias target {target!r} is not in choices.")',
+            "                try:",
+            "                    original = canonical[target]",
+            "                except (KeyError, TypeError):",
+            '                    raise ValueError(f"Alias target {target!r} is not in choices.") from None',
             "                norm_key = alias_key if self.case_sensitive else alias_key.casefold()",
             "                if norm_key in canonical_keys:",
             '                    raise ValueError(f"Alias {alias_key!r} collides with a canonical choice.")',
             "                if norm_key in seen_aliases:",
             '                    raise ValueError(f"Ambiguous duplicate alias {alias_key!r}.")',
             "                seen_aliases.add(norm_key)",
-            "                self.aliases[alias_key] = target",
+            "                self.aliases[alias_key] = original",
         ],
     )
     lines = _replace_line_range(
@@ -1322,7 +1390,8 @@ Add opt-in input alias support to `click.Choice` so a CLI can accept short or al
    - `--format xml` -> fails with `BadParameter` (exit `2`) using the standard invalid-choice message listing canonical choices.
 3. **Behavioral & Edge Cases:**
    - `case_sensitive=False` and `Context.token_normalize_func` apply consistently to aliases via `normalize_choice`.
-   - Works with both `str` choices and `enum.Enum` choices.
+   - Works with both `str` choices and `enum.Enum` choices. If a target compares equal to a choice, return the actual object from `self.choices` (e.g. the `IntEnum` member for an equal integer).
+   - Canonical choices take precedence if a context's token normalizer makes an alias and a choice equivalent.
    - `Choice.get_metavar`, `Choice.get_invalid_choice_message`, and `Choice.to_info_dict()` remain backwards-compatible for canonical choices.
 """
 
@@ -1387,6 +1456,20 @@ def test_choice_aliases_respect_case_sensitivity_and_enum() -> None:
     res = runner.invoke(cmd, ["--color", "R"])
     assert res.exit_code == 0
     assert res.output.strip() == "RED"
+
+
+def test_choice_aliases_return_original_and_normalize_with_context() -> None:
+    """An equal target must resolve to the stored object, with canonical priority."""
+
+    class Color(enum.IntEnum):
+        RED = 1
+        BLUE = 2
+
+    choices = click.Choice([Color.RED, Color.BLUE], aliases={"r-1": 1, "R-ED": Color.BLUE})
+    ctx = click.Context(click.Command("cli"), token_normalize_func=lambda s: s.replace("-", ""))
+    assert choices.convert("r1", None, ctx) is Color.RED
+    assert choices.convert("R-ED", None, ctx) is Color.RED
+    assert choices.to_info_dict() == click.Choice([Color.RED, Color.BLUE]).to_info_dict()
 
 
 def test_choice_aliases_reject_unknown_input_with_standard_error() -> None:
@@ -1465,6 +1548,7 @@ FAMILY_DEFINITIONS: tuple[FamilyDefinition, ...] = (
             "REQ-1 (Mutual exclusion conflict -> exit 2)": [
                 "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options",
                 "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict",
+                "tests/test_mutex_groups.py::test_mutex_group_counts_prompt_and_excludes_default_map",
                 "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches",
             ],
             "REQ-2 (Required group missing -> exit 2)": [
@@ -1528,6 +1612,7 @@ FAMILY_DEFINITIONS: tuple[FamilyDefinition, ...] = (
             ],
             "REQ-3 (Confirmation mismatch & eager budget validation)": [
                 "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch",
+                "tests/test_prompt_retry_limit.py::test_prompt_mixed_failures_share_budget",
                 "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values",
             ],
         },
@@ -1568,6 +1653,7 @@ FAMILY_DEFINITIONS: tuple[FamilyDefinition, ...] = (
         requirement_to_tests={
             "REQ-1 (Ordered headings & unassigned Commands section)": [
                 "tests/test_group_help_sections.py::test_group_help_renders_ordered_sections_and_unassigned",
+                "tests/test_group_help_sections.py::test_group_help_explicit_commands_then_first_seen_sections",
             ],
             "REQ-2 (Empty/hidden section omission & direct dispatch)": [
                 "tests/test_group_help_sections.py::test_group_help_omits_empty_and_all_hidden_sections",
@@ -1622,6 +1708,7 @@ FAMILY_DEFINITIONS: tuple[FamilyDefinition, ...] = (
             ],
             "REQ-3 (Formatting metadata, filtering & priority type guard)": [
                 "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching",
+                "tests/test_completion_ranking.py::test_completion_default_and_ranked_metadata",
                 "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority",
             ],
         },
@@ -1668,6 +1755,7 @@ FAMILY_DEFINITIONS: tuple[FamilyDefinition, ...] = (
             ],
             "REQ-2 (Case-insensitivity & Enum choice support)": [
                 "tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum",
+                "tests/test_choice_aliases.py::test_choice_aliases_return_original_and_normalize_with_context",
             ],
             "REQ-3 (Standard error path & constructor collision validation)": [
                 "tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error",
@@ -1706,35 +1794,56 @@ _TEST_HANDLERS = {
 }
 
 
+def target_novelty_hits(
+    family: FamilyDefinition, novelty: NoveltyCheck
+) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """Filter raw keyword evidence to the exact files this family would change."""
+    targets = set(family.target_files)
+    base = {path: hits for path, hits in novelty.base_hits.items() if path in targets}
+    upstream: dict[str, list[str]] = {}
+    for keyword, lines in novelty.upstream_hits.items():
+        matches = [line for line in lines if line.partition(":")[0] in targets]
+        if matches:
+            upstream[keyword] = matches
+    return base, upstream
+
+
+def evaluate_family_novelty(family: FamilyDefinition, repo_ctx: RepoContext) -> NoveltyCheck:
+    """Decide target-file novelty and keep the full scan for manual review."""
+    scan = check_keyword_novelty(
+        repo_ctx.repo_path, family.novelty_keywords, repo_ctx.upstream_head
+    )
+    base, upstream = target_novelty_hits(family, scan)
+    if not scan.upstream_sha:
+        summary = "Cannot check upstream target files without origin/main."
+    elif base or upstream:
+        paths = set(base)
+        paths.update(line.partition(":")[0] for lines in upstream.values() for line in lines)
+        summary = f"Target keyword matches in {', '.join(sorted(paths))}."
+    else:
+        summary = "No target-file keyword matches at the base or upstream revision."
+        if scan.base_hits or scan.upstream_hits or scan.changelog_hits:
+            summary += " Matches outside the target files are retained for review."
+    return replace(
+        scan, is_novel=bool(scan.upstream_sha) and not base and not upstream, summary=summary
+    )
+
+
 def build_blueprint_for_family(
     family: FamilyDefinition,
     repo_ctx: RepoContext,
     backend: GeneratorBackend,
 ) -> FeatureBlueprint:
     """Verify AST symbol anchors, upstream novelty, and regression selectors for one family."""
+    if not repo_ctx.clean_status or not repo_ctx.upstream_head:
+        raise ValueError("Generation needs a clean Click checkout with origin/main.")
     for sym in family.required_symbols:
         if sym not in repo_ctx.symbol_locations:
             raise RuntimeError(f"Required AST symbol missing in repo: {sym}")
 
-    # Scope novelty search to target module(s) + CHANGES.md + upstream HEAD so unrelated names
-    # (like 'aliases' in CHANGELOG or Choice) are explicitly inspected cleanly.
-    novelty = check_keyword_novelty(
-        repo_ctx.repo_path, family.novelty_keywords, repo_ctx.upstream_head
-    )
-    # Wait: `aliases` appears in upstream CHANGES.md line 1441 (`short aliases for the false flag on toggles`)
-    # which is unrelated to Choice; verify base/upstream hits specifically inside target_files!
-    target_set = set(family.target_files)
-    relevant_base = {k: v for k, v in novelty.base_hits.items() if k in target_set}
-    relevant_upstream = {
-        kw: [line for line in lines if any(line.startswith(f"{tf}:") for tf in target_set)]
-        for kw, lines in novelty.upstream_hits.items()
-    }
-    relevant_upstream = {k: v for k, v in relevant_upstream.items() if v}
-
-    if relevant_base or relevant_upstream:
-        raise RuntimeError(
-            f"Candidate {family.task_id} rejected: keyword hits in target files base={relevant_base}, upstream={relevant_upstream}"
-        )
+    novelty = evaluate_family_novelty(family, repo_ctx)
+    if not novelty.is_novel:
+        raise RuntimeError(f"Candidate {family.task_id} rejected. {novelty.summary}")
 
     available = set(repo_ctx.collected_regressions)
     regressions = [nid for nid in family.preferred_regressions if nid in available]

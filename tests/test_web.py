@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import zipfile
 from io import BytesIO
 from pathlib import Path
@@ -113,11 +115,13 @@ def test_live_inspect_generate_download_and_mutation_with_local_click() -> None:
         assert gen["nop_score"]["reward"] == 0.0
         assert gen["oracle_score"]["reward"] == 1.0
         assert len(gen["download_id"]) == 32
+        assert str(Path.home()) not in gen["nop_stdout_tail"]
 
         zip_resp = client.get(f"/api/download/{gen['download_id']}")
         assert zip_resp.status_code == 200
         with zipfile.ZipFile(BytesIO(zip_resp.content), "r") as zf:
             names = set(zf.namelist())
+            assert zf.getinfo("click-prompt-retry-limit/tests/test.sh").external_attr >> 16 & 0o111
         assert "click-prompt-retry-limit/instruction.md" in names
         assert "click-prompt-retry-limit/solution/feature.patch" in names
         assert "click-prompt-retry-limit/tests/score_results.py" in names
@@ -138,3 +142,79 @@ def test_live_inspect_generate_download_and_mutation_with_local_click() -> None:
             stream_body = "".join(stream_resp.iter_text())
         assert "event: stage" in stream_body
         assert "event: result" in stream_body
+
+
+def test_workbench_assets_and_foreign_run_requests() -> None:
+    with TestClient(server.app) as client:
+        html = client.get("/")
+        assert "default-src 'self'" in html.headers["content-security-policy"]
+        for file in ("workbench.js", "style.css", "assembly.svg", "mark.svg"):
+            assert client.get("/static/" + file).status_code == 200
+        assert (
+            client.get("/api/generate/stream", headers={"sec-fetch-site": "cross-site"}).status_code
+            == 403
+        )
+
+
+def test_inspection_and_audit_share_client_budget(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(runner, "run_repo_inspection", lambda: {})
+    with TestClient(server.app) as client:
+        for i in range(6):
+            assert (
+                client.post("/api/inspect-repo", headers={"x-forwarded-for": str(i)}).status_code
+                == 200
+            )
+        assert client.post("/api/verify-batch").status_code == 429
+        assert len(server._RATE_BUCKETS) == 1
+
+
+def test_error_hides_checkout_path(monkeypatch: pytest.MonkeyPatch) -> None:
+    def missing() -> None:
+        raise FileNotFoundError("/private/path")
+
+    monkeypatch.setattr(runner, "run_repo_inspection", missing)
+    with TestClient(server.app) as client:
+        resp = client.post("/api/inspect-repo")
+        assert resp.status_code == 400 and "/private/path" not in resp.text
+
+
+@pytest.mark.parametrize(
+    "target", ["instruction.md", "outcome-summary.json", "reward.txt", "task_name"]
+)
+def test_archive_rejects_disagreement(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, target: str
+) -> None:
+    batch = tmp_path / "archive"
+    row = json.loads((runner.JUDGE_FINAL_DIR / "batch-index.json").read_text())["tasks"][0]
+    batch.mkdir()
+    shutil.copyfile(runner.JUDGE_FINAL_DIR / "batch-index.json", batch / "batch-index.json")
+    shutil.copytree(runner.JUDGE_FINAL_DIR / row["package"], batch / row["package"])
+    result = batch / row["nop"]
+    shutil.copytree((runner.JUDGE_FINAL_DIR / row["nop"]).parent, result.parent)
+    monkeypatch.setattr(runner, "JUDGE_FINAL_DIR", batch)
+    if target == "instruction.md":
+        (batch / row["package"] / target).write_text("Different content")
+    elif target == "task_name":
+        result.write_text(json.dumps({**json.loads(result.read_text()), "task_name": "different"}))
+    else:
+        (result.parent / "verifier" / target).write_text("{}" if target.endswith(".json") else "1")
+    with pytest.raises(ValueError, match="identity mismatch|Inconsistent"):
+        runner.run_verify_batch()
+
+
+@pytest.mark.parametrize(("rc", "result"), [(1, "<skipped/>"), (1, "<failure/>"), (3, "")])
+def test_invalid_mutation_is_never_a_catch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, rc: int, result: str
+) -> None:
+    xml = tmp_path / "test.xml"
+    xml.write_text(
+        '<testsuite><testcase classname="tests.test_f" name="test_f"><failure/></testcase>'
+        f'<testcase classname="tests.test_r" name="test_r">{result}</testcase></testsuite>'
+    )
+    monkeypatch.setattr(
+        subprocess, "run", lambda *_a, **_kw: subprocess.CompletedProcess([], rc, "", "")
+    )
+    with pytest.raises(RuntimeError, match="Invalid test execution"):
+        runner._run_pytest_with_score(
+            Path("python"), tmp_path, xml, ["tests/test_f.py::test_f"], ["tests/test_r.py::test_r"]
+        )

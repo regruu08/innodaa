@@ -5,12 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from factory.composer import RECIPES, compose_batch
+from factory.families import build_blueprint_for_family
 from factory.harbor_runner import (
     check_static_package,
     resolve_harbor_bin,
@@ -20,7 +23,7 @@ from factory.harbor_runner import (
 from factory.model_client import resolve_backend
 from factory.packager import export_harbor_package
 from factory.repo_inspector import inspect_repository
-from factory.specs import AttemptRecord, FeatureBlueprint, RepoContext
+from factory.specs import BASE_COMMIT, AttemptRecord, FeatureBlueprint, RepoContext
 from factory.synthesizer import select_portfolio, synthesize_task
 
 
@@ -48,6 +51,7 @@ def _blueprint_manifest_entry(blueprint: FeatureBlueprint, repo_ctx: RepoContext
         "regression_targets": blueprint.regression_targets,
         "requirement_to_tests": blueprint.requirement_to_tests,
         "novelty": {
+            "scope": blueprint.target_files,
             "keywords": blueprint.novelty.keywords,
             "base_hits": blueprint.novelty.base_hits,
             "upstream_sha": blueprint.novelty.upstream_sha,
@@ -79,6 +83,9 @@ def _blueprint_manifest_entry(blueprint: FeatureBlueprint, repo_ctx: RepoContext
                     "ShellComplete.get_completions",
                     "Choice.__init__",
                     "Choice.convert",
+                    "Argument.__init__",
+                    "Parameter.type_cast_value",
+                    "Parameter.process_value",
                 )
             )
         },
@@ -102,13 +109,27 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     click_python = (
         Path(args.click_python).resolve() if args.click_python else _default_click_python()
     )
+    if click_python is not None and not click_python.is_file():
+        raise ValueError("Click interpreter does not exist")
     harbor_bin = (
         resolve_harbor_bin(Path(args.harbor_bin) if args.harbor_bin else None)
         if args.run_harbor
         else None
     )
 
-    portfolio = select_portfolio(repo_ctx, args.count, backend)
+    if args.recipe and args.count != 1:
+        raise ValueError("--recipe selects one task. Use --compose to generate a batch.")
+    if args.seed is not None and not args.compose:
+        raise ValueError("--seed requires --compose")
+    if args.compose or args.recipe:
+        recipes = (
+            [RECIPES[args.recipe]] if args.recipe else compose_batch(args.count, args.seed or 0)
+        )
+        portfolio = [
+            build_blueprint_for_family(r.family(repo_ctx), repo_ctx, backend) for r in recipes
+        ]
+    else:
+        portfolio = select_portfolio(repo_ctx, args.count, backend)
     packages_dir = out_dir / "packages"
     attempts_dir = out_dir / "attempts"
     attempts_dir.mkdir(parents=True, exist_ok=True)
@@ -184,6 +205,10 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         attempt_payload = {
             "elapsed_sec": round(time.monotonic() - t_task, 2),
             "blueprint": _blueprint_manifest_entry(blueprint, repo_ctx),
+            "local_prechecks": {
+                "base": synthesized.precheck_base_passed if click_python else None,
+                "patched": synthesized.precheck_patched_passed if click_python else None,
+            },
             "static_check": static_info,
             "attempt": attempt.to_dict(),
             "nop": nop_outcome.to_dict() if nop_outcome else None,
@@ -196,6 +221,8 @@ def _cmd_generate(args: argparse.Namespace) -> int:
 
     total_elapsed = round(time.monotonic() - t_start, 2)
     manifest = {
+        "strategy": "compose" if args.compose or args.recipe else "portfolio",
+        "seed": (args.seed or 0) if args.compose else None,
         "generated_at": datetime.now().astimezone().isoformat(),
         "elapsed_sec": total_elapsed,
         "repo": str(repo_ctx.repo_path),
@@ -248,7 +275,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         raise ValueError(f"Output directory must be empty for fresh validation: {out_dir}")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    static_info = check_static_package(task_dir)
+    static_info = check_static_package(task_dir, expected_base_sha=BASE_COMMIT)
     harbor_bin = resolve_harbor_bin(Path(args.harbor_bin) if args.harbor_bin else None)
     nop_outcome = run_harbor_trial(task_dir, "nop", out_dir / "nop", harbor_bin)
     oracle_outcome = run_harbor_trial(task_dir, "oracle", out_dir / "oracle", harbor_bin)
@@ -287,11 +314,28 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     gen = subparsers.add_parser("generate", help="Generate Harbor task package(s) from repo")
+    strategy = gen.add_mutually_exclusive_group()
+    strategy.add_argument(
+        "--compose",
+        action="store_true",
+        help="Compose sequence tasks using a transformation and a validation rule",
+    )
+    strategy.add_argument(
+        "--recipe", choices=tuple(RECIPES), help="Generate one explicit sequence task"
+    )
+    gen.add_argument(
+        "--seed", type=int, help="Deterministic rule selection for --compose (default 0)"
+    )
     gen.add_argument("--repo", required=True, help="Path to clean local Click clone")
     gen.add_argument("--base", required=True, help="Full 40-char pinned base commit SHA")
     gen.add_argument("--count", type=int, default=1, help="Number of tasks to generate")
     gen.add_argument("--out", required=True, help="Fresh empty output directory")
-    gen.add_argument("--provider", default="auto", help="Model backend: auto|local|gemini|openai")
+    gen.add_argument(
+        "--provider",
+        default="local",
+        choices=["local", "auto", "gemini", "openai"],
+        help="Optional specification review provider (default local)",
+    )
     gen.add_argument("--model", default=None, help="Explicit model ID override")
     gen.add_argument("--harbor-bin", default=None, help="Path to harbor 0.25.x executable")
     gen.add_argument("--click-python", default=None, help="Path to isolated Click venv python")
@@ -318,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_generate(args)
         if args.command == "validate":
             return _cmd_validate(args)
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"Factory error: {exc}", file=sys.stderr)
         return 2
     return 2
