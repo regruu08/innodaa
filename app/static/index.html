@@ -41,9 +41,13 @@
           <h1>Task workbench</h1>
           <p>Build, test and export feature tasks for Pallets Click.</p>
         </div>
-        <button class="button" id="verify">
-          <i data-icon="shield"></i> Verify batch
-        </button>
+        <div class="row header-actions">
+          <button class="button compose" id="compose">
+            <i data-icon="options"></i>Compose task</button
+          ><button class="button" id="verify">
+            <i data-icon="shield"></i> Verify batch
+          </button>
+        </div>
       </div>
       <div id="alert" role="alert" hidden></div>
       <div class="layout">
@@ -53,6 +57,10 @@
             <div id="choices" aria-label="Task families" role="group">
               Loading tasks…
             </div>
+          </section>
+          <section id="created" class="panel family" hidden>
+            <h2>Composed this session</h2>
+            <div id="custom"></div>
           </section>
           <section class="panel repo">
             <div class="row">

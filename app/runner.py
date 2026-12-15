@@ -16,15 +16,18 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from factory.composer import RECIPES, SOURCE
 from factory.families import (
     FAMILY_DEFINITIONS,
     FamilyDefinition,
     build_blueprint_for_family,
+    evaluate_family_novelty,
+    target_novelty_hits,
 )
 from factory.harbor_runner import check_static_package, harbor_checksum
 from factory.model_client import GeneratorBackend
 from factory.packager import export_harbor_package
-from factory.repo_inspector import check_keyword_novelty, inspect_repository
+from factory.repo_inspector import inspect_repository
 from factory.scorer import compute_reward, load_manifest_ids, parse_junit_outcomes
 from factory.specs import BASE_COMMIT, RepoContext, SynthesizedTask
 from factory.synthesizer import pytest_environment, synthesize_task
@@ -37,7 +40,7 @@ MAX_DOWNLOADS = 20
 
 _WORKTREE_LOCK = threading.Lock()
 _FAMILY_BY_ID: dict[str, FamilyDefinition] = {f.task_id: f for f in FAMILY_DEFINITIONS}
-ALLOWED_TASK_IDS: tuple[str, ...] = tuple(f.task_id for f in FAMILY_DEFINITIONS)
+ALLOWED_TASK_IDS = (*_FAMILY_BY_ID, *RECIPES)
 
 StageCallback = Callable[[str, str, dict[str, Any] | None], None]
 
@@ -83,18 +86,49 @@ def _resolve_under(base_dir: Path, rel_path: str) -> Path:
     return resolved
 
 
+def _readiness(repo: Path, python: Path) -> str | None:
+    """Probe once at startup. Task execution always rechecks the source tree."""
+    if not (repo / ".git").exists():
+        return "Connect the pinned Click checkout with INNO_CLICK_REPO."
+    try:
+        refs = subprocess.run(
+            ["git", "rev-parse", "HEAD", "origin/main"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            timeout=8,
+            check=True,
+        ).stdout.splitlines()
+        if len(refs) != 2 or refs[0] != BASE_COMMIT:
+            return "Check out Click 8.5.1 and fetch origin/main."
+        if subprocess.run(
+            ["git", "status", "--porcelain"], cwd=repo, capture_output=True, timeout=8, check=True
+        ).stdout:
+            return "Use a clean Click checkout for live tasks."
+    except (OSError, subprocess.SubprocessError):
+        return "Check Git and the Click origin/main reference."
+    try:
+        subprocess.run(
+            [str(python), "-I", "-c", "import pytest"], check=True, timeout=15, capture_output=True
+        )
+    except (OSError, subprocess.SubprocessError):
+        return "Set INNO_CLICK_PYTHON to an interpreter with pytest installed."
+    return None
+
+
 def get_health_info() -> dict[str, Any]:
-    """Return lightweight startup and configuration health without subprocess calls."""
+    """Report startup readiness without disclosing filesystem paths."""
     packages_dir = JUDGE_FINAL_DIR / "packages"
     pkg_count = (
         sum(1 for entry in packages_dir.iterdir() if entry.is_dir()) if packages_dir.is_dir() else 0
     )
-    click_repo = resolve_click_repo()
+    issue = _readiness(resolve_click_repo(), resolve_click_python())
     return {
         "status": "ok",
         "git_sha": os.environ.get("INNO_GIT_SHA", "dev"),
         "base_commit": BASE_COMMIT,
-        "click_repo_ready": (click_repo / ".git").exists(),
+        "click_repo_ready": issue is None,
+        "setup_issue": issue,
         "judge_final_packages": pkg_count,
     }
 
@@ -280,25 +314,15 @@ def run_verify_batch() -> dict[str, Any]:
 
 
 def _evaluate_novelty(repo_ctx: RepoContext, family: FamilyDefinition) -> dict[str, Any]:
-    novelty = check_keyword_novelty(
-        repo_ctx.repo_path, family.novelty_keywords, repo_ctx.upstream_head
-    )
-    target_set = set(family.target_files)
-    relevant_base = {k: v for k, v in novelty.base_hits.items() if k in target_set}
-    relevant_upstream = {
-        kw: [line for line in lines if any(line.startswith(f"{tf}:") for tf in target_set)]
-        for kw, lines in novelty.upstream_hits.items()
-    }
-    relevant_upstream = {k: v for k, v in relevant_upstream.items() if v}
+    novelty = evaluate_family_novelty(family, repo_ctx)
+    relevant_base, relevant_upstream = target_novelty_hits(family, novelty)
     return {
         "task_id": family.task_id,
         "dimension": family.dimension,
         "title": family.title,
         "target_files": list(family.target_files),
         "keywords": list(novelty.keywords),
-        "is_target_novel": bool(repo_ctx.upstream_head)
-        and not relevant_base
-        and not relevant_upstream,
+        "is_target_novel": novelty.is_novel,
         "target_base_hits": relevant_base,
         "target_upstream_hits": relevant_upstream,
         "upstream_sha": novelty.upstream_sha,
@@ -427,7 +451,7 @@ def _cleanup_worktree(click_repo: Path, worktree_dir: Path, tmp_root: Path) -> N
 
 
 def _validate_task_id(task_id: str) -> None:
-    if task_id not in _FAMILY_BY_ID:
+    if task_id not in ALLOWED_TASK_IDS:
         raise ValueError(f"Unsupported task_id {task_id!r}; expected one of {ALLOWED_TASK_IDS}")
 
 
@@ -439,8 +463,9 @@ def _prepare_synthesized(
     _validate_task_id(task_id)
     click_repo = resolve_click_repo()
     click_python = resolve_click_python()
-    family = _FAMILY_BY_ID[task_id]
     repo_ctx = inspect_repository(click_repo, BASE_COMMIT)
+    recipe = RECIPES.get(task_id)
+    family = recipe.family(repo_ctx) if recipe else _FAMILY_BY_ID[task_id]
     backend = GeneratorBackend(mode="local-ast", model_id="none (local AST synthesizer)")
     blueprint = build_blueprint_for_family(family, repo_ctx, backend)
     # Generation runs both suites below. Mutation needs a proven green reference first.
@@ -537,6 +562,11 @@ def run_live_generation(task_id: str, on_stage: StageCallback | None = None) -> 
         payload: dict[str, Any] = {
             "task_id": task_id,
             "dimension": blueprint.dimension,
+            "edge_case": blueprint.edge_case,
+            "requirement_to_tests": blueprint.requirement_to_tests,
+            "regression_targets": blueprint.regression_targets,
+            "novelty": blueprint.novelty.summary,
+            "strategy": "compose" if task_id in RECIPES else "portfolio",
             "title": blueprint.title,
             "base_commit": BASE_COMMIT,
             "upstream_head": repo_ctx.upstream_head,
@@ -615,7 +645,14 @@ def run_mutation_control(task_id: str) -> dict[str, Any]:
     try:
         click_repo, click_python, _, synthesized = _prepare_synthesized(task_id, precheck=True)
 
-        rel_target, needle, mutated, description = _MUTATION_SPECS[task_id]
+        recipe = RECIPES.get(task_id)
+        if recipe:
+            rel_target = SOURCE
+            needle = f"        limit = self.{recipe.guard}"
+            mutated = "        limit = None"
+            description = f"Disabled {recipe.guard} after {recipe.switch} processing."
+        else:
+            rel_target, needle, mutated, description = _MUTATION_SPECS[task_id]
         tmp_root = Path(tempfile.mkdtemp(prefix="innodaa-mut-"))
         worktree_dir = tmp_root / "wt"
         try:

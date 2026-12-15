@@ -6,3 +6,6 @@
 *.json text eol=lf
 *.md text eol=lf
 *.mp4 binary
+
+# Preserve raw pytest output byte for byte, including whitespace in tracebacks.
+docs/trials/**/*.xml -text -whitespace

@@ -1,7 +1,12 @@
 # Technical Explanation · Click Coding Task Factory
 
-> [!NOTE]
-> The canonical submission batch is [runs/judge-final/batch-index.json](runs/judge-final/batch-index.json), verified in [docs/VERIFICATION-REPORT.md](docs/VERIFICATION-REPORT.md) with follow-up hardening documented in [docs/AUDIT.md](docs/AUDIT.md). Archived initial-baseline runs (`runs/step03-batch-20261205-2210`) are retained and explicitly labeled as historical records below.
+## December 15 update
+
+Read [the current design and evaluation](docs/TRACK1.md) and [per-test results](docs/track1-results.json) first. The original design record below describes the December 6 batch. The new generator adds rule composition, stricter local validation, scoped novelty checks and additional behavioral coverage. The [bundled index](runs/judge-final/batch-index.json) identifies the actual five packages and ten raw trials in this copy.
+
+**Development tools.** OpenAI Codex (GPT-6) assisted implementation, testing and documentation. Three review agents evaluated regeneration, feature behavior and the judge workflow. Two additional agents independently attempted one task each. Their scores describe these two attempts only. The recorded factory runs used local Python AST generation without model inference or API credentials.
+
+## Original design record
 
 ## 1. Objective, Repository Choice & Design Contract
 

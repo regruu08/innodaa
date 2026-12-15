@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app import runner
+from factory.composer import RECIPES
 
 LOGGER = logging.getLogger(__name__)
 STATIC_INDEX = Path(__file__).resolve().parent / "static" / "index.html"
@@ -39,7 +40,7 @@ class TaskActionRequest(BaseModel):
         default="click-prompt-retry-limit",
         min_length=1,
         max_length=80,
-        description="One of the 5 verified Click 8.5.1 feature families.",
+        description="A portfolio task or an ID from /api/recipes.",
     )
 
 
@@ -126,6 +127,12 @@ def api_portfolio() -> dict[str, Any]:
     if isinstance(cached, dict):
         return cached
     return runner.get_portfolio_summary()
+
+
+@app.get("/api/recipes", tags=["Live Prototype"])
+def api_recipes() -> list[dict[str, str]]:
+    """Enumerate supported combinations without accepting user-supplied code."""
+    return [r.describe() for r in RECIPES.values()]
 
 
 @app.post("/api/verify-batch", tags=["Delivered Portfolio"])

@@ -1,0 +1,999 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "docker": {
+    "portfolio": {
+      "generated_at": "2026-12-15T12:25:02.331708+05:30",
+      "seed": null,
+      "tasks": {
+        "click-mutex-option-groups": {
+          "content_sha256": "c97de76ea35dc42b1309b06c7220f9c56ad554213a87d9de05809304f584a6c6",
+          "nop": {
+            "trial_id": "click-mutex-option-groups__BucNaFy",
+            "junit_sha256": "29c3b5adbd1cfdab161dd290feac1a003a5cccbba0fbf1c4e8121b3a9ee45ac5",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 10,
+            "feature_passed": 0,
+            "feature_failed": 10,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": "failed",
+              "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": "failed",
+              "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": "failed",
+              "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": "failed",
+              "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": "failed",
+              "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": "failed",
+              "tests/test_mutex_groups.py::test_mutex_group_counts_prompt_and_excludes_default_map": "failed",
+              "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": "failed",
+              "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": "failed",
+              "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_missing_required_flag": "passed",
+              "tests/test_options.py::test_missing_choice": "passed",
+              "tests/test_options.py::test_missing_envvar": "passed",
+              "tests/test_options.py::test_option_custom_class": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-mutex-option-groups__cJWQYnx",
+            "junit_sha256": "156acab8f274d193a759ef2e1c472f224a68c2e338994072051654f8f2713139",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 10,
+            "feature_passed": 10,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": "passed",
+              "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": "passed",
+              "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": "passed",
+              "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": "passed",
+              "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": "passed",
+              "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": "passed",
+              "tests/test_mutex_groups.py::test_mutex_group_counts_prompt_and_excludes_default_map": "passed",
+              "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": "passed",
+              "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": "passed",
+              "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_missing_required_flag": "passed",
+              "tests/test_options.py::test_missing_choice": "passed",
+              "tests/test_options.py::test_missing_envvar": "passed",
+              "tests/test_options.py::test_option_custom_class": "passed"
+            }
+          }
+        },
+        "click-prompt-retry-limit": {
+          "content_sha256": "5a0e6a1be873012fe73073eb40b00d23fc16e98d8a9a129413f8962951975a95",
+          "nop": {
+            "trial_id": "click-prompt-retry-limit__QMVjYp6",
+            "junit_sha256": "1ac98752899c6ca5aefb403a25de6d1bf91d72acb20ebb02528e58368b6658f3",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 0,
+            "feature_failed": 6,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": "failed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": "failed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": "failed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": "failed",
+              "tests/test_prompt_retry_limit.py::test_prompt_mixed_failures_share_budget": "failed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_utils/test_prompt.py::test_prompt_cast_default": "passed",
+              "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": "passed",
+              "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": "passed",
+              "tests/test_utils/test_prompt.py::test_prompts_eof": "passed",
+              "tests/test_termui.py::test_choices_list_in_prompt": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-prompt-retry-limit__Y6CJnkN",
+            "junit_sha256": "c9d92bb6e497a8a2f547b7428c4081798204b0cb034f23509d3bba08f9e5eef4",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 6,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": "passed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": "passed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": "passed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": "passed",
+              "tests/test_prompt_retry_limit.py::test_prompt_mixed_failures_share_budget": "passed",
+              "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_utils/test_prompt.py::test_prompt_cast_default": "passed",
+              "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": "passed",
+              "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": "passed",
+              "tests/test_utils/test_prompt.py::test_prompts_eof": "passed",
+              "tests/test_termui.py::test_choices_list_in_prompt": "passed"
+            }
+          }
+        },
+        "click-group-help-sections": {
+          "content_sha256": "501b86551acf3b412a8d12f3d0f887ca429e34a4541568be314eaea2fea6ccd6",
+          "nop": {
+            "trial_id": "click-group-help-sections__pkD5Q5k",
+            "junit_sha256": "c281206580c6a3403a25abfa8c13e7c0390e35a71456ae9e26bad1a5e49ad6ed",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 5,
+            "feature_passed": 0,
+            "feature_failed": 5,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_group_help_sections.py::test_group_help_renders_ordered_sections_and_unassigned": "failed",
+              "tests/test_group_help_sections.py::test_group_help_omits_empty_and_all_hidden_sections": "failed",
+              "tests/test_group_help_sections.py::test_group_help_unsectioned_preserves_single_commands_header": "failed",
+              "tests/test_group_help_sections.py::test_group_help_explicit_commands_then_first_seen_sections": "failed",
+              "tests/test_group_help_sections.py::test_group_help_section_validation_errors": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_formatting.py::test_basic_functionality": "passed",
+              "tests/test_formatting.py::test_wrapping_long_options_strings": "passed",
+              "tests/test_formatting.py::test_wrapping_long_command_name": "passed",
+              "tests/test_commands.py::test_auto_shorthelp": "passed",
+              "tests/test_commands.py::test_group_add_command_name": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-group-help-sections__yCATVwx",
+            "junit_sha256": "00fd20def8187412881cb09dfb5a6e1334885fefbd3907cd9aeb350da6adba21",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 5,
+            "feature_passed": 5,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_group_help_sections.py::test_group_help_renders_ordered_sections_and_unassigned": "passed",
+              "tests/test_group_help_sections.py::test_group_help_omits_empty_and_all_hidden_sections": "passed",
+              "tests/test_group_help_sections.py::test_group_help_unsectioned_preserves_single_commands_header": "passed",
+              "tests/test_group_help_sections.py::test_group_help_explicit_commands_then_first_seen_sections": "passed",
+              "tests/test_group_help_sections.py::test_group_help_section_validation_errors": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_formatting.py::test_basic_functionality": "passed",
+              "tests/test_formatting.py::test_wrapping_long_options_strings": "passed",
+              "tests/test_formatting.py::test_wrapping_long_command_name": "passed",
+              "tests/test_commands.py::test_auto_shorthelp": "passed",
+              "tests/test_commands.py::test_group_add_command_name": "passed"
+            }
+          }
+        },
+        "click-completion-ranking": {
+          "content_sha256": "3a917f382f96e01b8b8918a9764280d9cb3b097956b6304fd19bb19b5217eb12",
+          "nop": {
+            "trial_id": "click-completion-ranking__2s7ZAke",
+            "junit_sha256": "7382d7e8b8e00e4076988c097d35ab5956d356f64bc7a042a983a7bb1b85adec",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 5,
+            "feature_passed": 0,
+            "feature_failed": 5,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": "failed",
+              "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": "failed",
+              "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": "failed",
+              "tests/test_completion_ranking.py::test_completion_default_and_ranked_metadata": "failed",
+              "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_shell_completion.py::test_command": "passed",
+              "tests/test_shell_completion.py::test_group": "passed",
+              "tests/test_shell_completion.py::test_chained": "passed",
+              "tests/test_shell_completion.py::test_completion_item_data": "passed",
+              "tests/test_shell_completion.py::test_add_completion_class": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-completion-ranking__MCLjBXf",
+            "junit_sha256": "9ea47c7198439da25eb6b60710e3d82c39b1f137583443e0900d8a44ce2503fa",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 5,
+            "feature_passed": 5,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": "passed",
+              "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": "passed",
+              "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": "passed",
+              "tests/test_completion_ranking.py::test_completion_default_and_ranked_metadata": "passed",
+              "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_shell_completion.py::test_command": "passed",
+              "tests/test_shell_completion.py::test_group": "passed",
+              "tests/test_shell_completion.py::test_chained": "passed",
+              "tests/test_shell_completion.py::test_completion_item_data": "passed",
+              "tests/test_shell_completion.py::test_add_completion_class": "passed"
+            }
+          }
+        },
+        "click-choice-aliases": {
+          "content_sha256": "e3250c47769c14b878b66a868e2b906e6d7e411e13c70ef2287cbdc8652a4173",
+          "nop": {
+            "trial_id": "click-choice-aliases__2sCJAw4",
+            "junit_sha256": "98b43988799c9c2174ab7db9bce72c54a9a6dcdd20be09b94d6f050119498a85",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 5,
+            "feature_passed": 0,
+            "feature_failed": 5,
+            "regression_total": 6,
+            "regression_passed": 6,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical": "failed",
+              "tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum": "failed",
+              "tests/test_choice_aliases.py::test_choice_aliases_return_original_and_normalize_with_context": "failed",
+              "tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error": "failed",
+              "tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message": "passed",
+              "tests/test_basic.py::test_choice_option": "passed",
+              "tests/test_basic.py::test_choice_argument_enum": "passed",
+              "tests/test_options.py::test_case_insensitive_choice": "passed",
+              "tests/test_options.py::test_case_insensitive_choice_returned_exactly": "passed",
+              "tests/test_options.py::test_missing_choice": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-choice-aliases__Zikpwtf",
+            "junit_sha256": "7f5c7a3bd31c5f7dd1b24500d577e7c3949a781c0400112e7991fe32e5fd29fc",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 5,
+            "feature_passed": 5,
+            "feature_failed": 0,
+            "regression_total": 6,
+            "regression_passed": 6,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical": "passed",
+              "tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum": "passed",
+              "tests/test_choice_aliases.py::test_choice_aliases_return_original_and_normalize_with_context": "passed",
+              "tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error": "passed",
+              "tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message": "passed",
+              "tests/test_basic.py::test_choice_option": "passed",
+              "tests/test_basic.py::test_choice_argument_enum": "passed",
+              "tests/test_options.py::test_case_insensitive_choice": "passed",
+              "tests/test_options.py::test_case_insensitive_choice_returned_exactly": "passed",
+              "tests/test_options.py::test_missing_choice": "passed"
+            }
+          }
+        }
+      }
+    },
+    "compose": {
+      "generated_at": "2026-12-15T12:26:09.320931+05:30",
+      "seed": 8,
+      "tasks": {
+        "click-option-compact-max-items": {
+          "content_sha256": "f30e5ab0f6dbf30f7b0c95fb74186cfe6c5de33cd50de71ef5cdf22a7dd14074",
+          "nop": {
+            "trial_id": "click-option-compact-max-items__vFucGVn",
+            "junit_sha256": "a895a21e2ad3c3d6d4905efa51a8f1abacd9563962a75d86e641ce63d405ee62",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 0,
+            "feature_failed": 6,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_option_compact_max_items.py::test_conversion": "failed",
+              "tests/test_click_option_compact_max_items.py::test_guard": "failed",
+              "tests/test_click_option_compact_max_items.py::test_configuration": "failed",
+              "tests/test_click_option_compact_max_items.py::test_fallback": "failed",
+              "tests/test_click_option_compact_max_items.py::test_callback": "failed",
+              "tests/test_click_option_compact_max_items.py::test_legacy": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_invalid_nargs": "passed",
+              "tests/test_options.py::test_nargs_tup_composite_mult": "passed",
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_multiple_envvar": "passed",
+              "tests/test_options.py::test_multiple_default_help": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-option-compact-max-items__TCSjCZ4",
+            "junit_sha256": "e7bf04c78ca23cc4e110d734ebe13e1229a86a58e573b9b0d51939060292c85b",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 6,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_option_compact_max_items.py::test_conversion": "passed",
+              "tests/test_click_option_compact_max_items.py::test_guard": "passed",
+              "tests/test_click_option_compact_max_items.py::test_configuration": "passed",
+              "tests/test_click_option_compact_max_items.py::test_fallback": "passed",
+              "tests/test_click_option_compact_max_items.py::test_callback": "passed",
+              "tests/test_click_option_compact_max_items.py::test_legacy": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_invalid_nargs": "passed",
+              "tests/test_options.py::test_nargs_tup_composite_mult": "passed",
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_multiple_envvar": "passed",
+              "tests/test_options.py::test_multiple_default_help": "passed"
+            }
+          }
+        },
+        "click-argument-reverse-group-size": {
+          "content_sha256": "f852e23031d82aaf9397de788587ef9b761d043b19e2f63c6581565c373032ae",
+          "nop": {
+            "trial_id": "click-argument-reverse-group-siz__Cs44GY3",
+            "junit_sha256": "95f48ce40687f9866a6cf9592673b2848be823e5404ab14651cfb50cc59e8b8b",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 0,
+            "feature_failed": 6,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_argument_reverse_group_size.py::test_conversion": "failed",
+              "tests/test_click_argument_reverse_group_size.py::test_guard": "failed",
+              "tests/test_click_argument_reverse_group_size.py::test_configuration": "failed",
+              "tests/test_click_argument_reverse_group_size.py::test_fallback": "failed",
+              "tests/test_click_argument_reverse_group_size.py::test_callback": "failed",
+              "tests/test_click_argument_reverse_group_size.py::test_legacy": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_arguments.py::test_nargs_star": "passed",
+              "tests/test_arguments.py::test_empty_nargs": "passed",
+              "tests/test_arguments.py::test_missing_arg": "passed",
+              "tests/test_arguments.py::test_implicit_non_required": "passed",
+              "tests/test_arguments.py::test_nargs_star_ordering": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-argument-reverse-group-siz__nnFfHXR",
+            "junit_sha256": "f3f3c8339859428f6cd0fac210a66f74ca82ad78f27a0d90cc5c029c37a951fb",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 6,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_argument_reverse_group_size.py::test_conversion": "passed",
+              "tests/test_click_argument_reverse_group_size.py::test_guard": "passed",
+              "tests/test_click_argument_reverse_group_size.py::test_configuration": "passed",
+              "tests/test_click_argument_reverse_group_size.py::test_fallback": "passed",
+              "tests/test_click_argument_reverse_group_size.py::test_callback": "passed",
+              "tests/test_click_argument_reverse_group_size.py::test_legacy": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_arguments.py::test_nargs_star": "passed",
+              "tests/test_arguments.py::test_empty_nargs": "passed",
+              "tests/test_arguments.py::test_missing_arg": "passed",
+              "tests/test_arguments.py::test_implicit_non_required": "passed",
+              "tests/test_arguments.py::test_nargs_star_ordering": "passed"
+            }
+          }
+        },
+        "click-option-unique-max-total": {
+          "content_sha256": "e3ea715c6aa64ab45287ff0502f3b548b1417c69d3c9e4892e7341645f82d260",
+          "nop": {
+            "trial_id": "click-option-unique-max-total__BmJqaxn",
+            "junit_sha256": "add1101ef76ae53345f095abbd7a5e97cce974324724bf6a9373dfcaceeaf48c",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 0,
+            "feature_failed": 6,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_option_unique_max_total.py::test_conversion": "failed",
+              "tests/test_click_option_unique_max_total.py::test_guard": "failed",
+              "tests/test_click_option_unique_max_total.py::test_configuration": "failed",
+              "tests/test_click_option_unique_max_total.py::test_fallback": "failed",
+              "tests/test_click_option_unique_max_total.py::test_callback": "failed",
+              "tests/test_click_option_unique_max_total.py::test_legacy": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_invalid_nargs": "passed",
+              "tests/test_options.py::test_nargs_tup_composite_mult": "passed",
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_multiple_envvar": "passed",
+              "tests/test_options.py::test_multiple_default_help": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-option-unique-max-total__Y2H4d3t",
+            "junit_sha256": "ed88041dafa91308405c38849ca278e3cf59206023b846bea081251dbb9e92c5",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 6,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_option_unique_max_total.py::test_conversion": "passed",
+              "tests/test_click_option_unique_max_total.py::test_guard": "passed",
+              "tests/test_click_option_unique_max_total.py::test_configuration": "passed",
+              "tests/test_click_option_unique_max_total.py::test_fallback": "passed",
+              "tests/test_click_option_unique_max_total.py::test_callback": "passed",
+              "tests/test_click_option_unique_max_total.py::test_legacy": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_invalid_nargs": "passed",
+              "tests/test_options.py::test_nargs_tup_composite_mult": "passed",
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_multiple_envvar": "passed",
+              "tests/test_options.py::test_multiple_default_help": "passed"
+            }
+          }
+        },
+        "click-argument-compact-max-span": {
+          "content_sha256": "d6d7d5ab0b4b03cb1e43d4e23ba0213f4c7eb78a55b91eb7927aea9c58bb3ea7",
+          "nop": {
+            "trial_id": "click-argument-compact-max-span__aqNBqvp",
+            "junit_sha256": "70e58d6254463ddbd55568eb2196cbe7874114bd19b072d9debfcfb115e678e2",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 0,
+            "feature_failed": 6,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_argument_compact_max_span.py::test_conversion": "failed",
+              "tests/test_click_argument_compact_max_span.py::test_guard": "failed",
+              "tests/test_click_argument_compact_max_span.py::test_configuration": "failed",
+              "tests/test_click_argument_compact_max_span.py::test_fallback": "failed",
+              "tests/test_click_argument_compact_max_span.py::test_callback": "failed",
+              "tests/test_click_argument_compact_max_span.py::test_legacy": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_arguments.py::test_nargs_star": "passed",
+              "tests/test_arguments.py::test_empty_nargs": "passed",
+              "tests/test_arguments.py::test_missing_arg": "passed",
+              "tests/test_arguments.py::test_implicit_non_required": "passed",
+              "tests/test_arguments.py::test_nargs_star_ordering": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-argument-compact-max-span__bGa9k6j",
+            "junit_sha256": "74fc30413e228c50549cf7e27e69d6d8551dc9da036f6855058624c92917ddf9",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 6,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_argument_compact_max_span.py::test_conversion": "passed",
+              "tests/test_click_argument_compact_max_span.py::test_guard": "passed",
+              "tests/test_click_argument_compact_max_span.py::test_configuration": "passed",
+              "tests/test_click_argument_compact_max_span.py::test_fallback": "passed",
+              "tests/test_click_argument_compact_max_span.py::test_callback": "passed",
+              "tests/test_click_argument_compact_max_span.py::test_legacy": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_arguments.py::test_nargs_star": "passed",
+              "tests/test_arguments.py::test_empty_nargs": "passed",
+              "tests/test_arguments.py::test_missing_arg": "passed",
+              "tests/test_arguments.py::test_implicit_non_required": "passed",
+              "tests/test_arguments.py::test_nargs_star_ordering": "passed"
+            }
+          }
+        },
+        "click-option-reverse-min-items": {
+          "content_sha256": "008f68f2ecd0435d02847a9f6a24d7eab5ddf1c579e620ca1cb708231c8767b9",
+          "nop": {
+            "trial_id": "click-option-reverse-min-items__86it4ZL",
+            "junit_sha256": "ae0f3ea67debe42bfb2aa6c55fcc2ef8083b80acf3891f434c43053317889ba6",
+            "reward": 0.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 0,
+            "feature_failed": 6,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_option_reverse_min_items.py::test_conversion": "failed",
+              "tests/test_click_option_reverse_min_items.py::test_guard": "failed",
+              "tests/test_click_option_reverse_min_items.py::test_configuration": "failed",
+              "tests/test_click_option_reverse_min_items.py::test_fallback": "failed",
+              "tests/test_click_option_reverse_min_items.py::test_callback": "failed",
+              "tests/test_click_option_reverse_min_items.py::test_legacy": "failed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_invalid_nargs": "passed",
+              "tests/test_options.py::test_nargs_tup_composite_mult": "passed",
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_multiple_envvar": "passed",
+              "tests/test_options.py::test_multiple_default_help": "passed"
+            }
+          },
+          "oracle": {
+            "trial_id": "click-option-reverse-min-items__ZY4RpFK",
+            "junit_sha256": "6feaf24d0657d6c32498286668242a4a699fac6e6ee9f6d94d05f61d3cdfdff2",
+            "reward": 1.0,
+            "valid": true,
+            "feature_total": 6,
+            "feature_passed": 6,
+            "feature_failed": 0,
+            "regression_total": 5,
+            "regression_passed": 5,
+            "regression_failed": 0,
+            "invalid_reasons": [],
+            "feature_outcomes": {
+              "tests/test_click_option_reverse_min_items.py::test_conversion": "passed",
+              "tests/test_click_option_reverse_min_items.py::test_guard": "passed",
+              "tests/test_click_option_reverse_min_items.py::test_configuration": "passed",
+              "tests/test_click_option_reverse_min_items.py::test_fallback": "passed",
+              "tests/test_click_option_reverse_min_items.py::test_callback": "passed",
+              "tests/test_click_option_reverse_min_items.py::test_legacy": "passed"
+            },
+            "regression_outcomes": {
+              "tests/test_options.py::test_invalid_nargs": "passed",
+              "tests/test_options.py::test_nargs_tup_composite_mult": "passed",
+              "tests/test_options.py::test_multiple_required": "passed",
+              "tests/test_options.py::test_multiple_envvar": "passed",
+              "tests/test_options.py::test_multiple_default_help": "passed"
+            }
+          }
+        }
+      }
+    }
+  },
+  "mutations": {
+    "click-mutex-option-groups": {
+      "mutation_description": "Disabled `mutex_required` enforcement inside `Command._validate_mutex_groups`",
+      "caught": true,
+      "score": {
+        "reward": 0.8,
+        "valid": true,
+        "feature_total": 10,
+        "feature_passed": 8,
+        "feature_failed": 2,
+        "regression_total": 5,
+        "regression_passed": 5,
+        "regression_failed": 0,
+        "invalid_reasons": [],
+        "feature_outcomes": {
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_conflicting_options": "passed",
+          "tests/test_mutex_groups.py::test_mutex_required_group_rejects_missing_options": "failed",
+          "tests/test_mutex_groups.py::test_mutex_group_accepts_single_or_optional_empty": "passed",
+          "tests/test_mutex_groups.py::test_multiple_independent_mutex_groups": "passed",
+          "tests/test_mutex_groups.py::test_mutex_group_allows_repeated_same_option": "passed",
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_envvar_plus_cli_conflict": "passed",
+          "tests/test_mutex_groups.py::test_mutex_group_counts_prompt_and_excludes_default_map": "passed",
+          "tests/test_mutex_groups.py::test_mutex_group_rejects_shared_dest_feature_switches": "passed",
+          "tests/test_mutex_groups.py::test_mutex_group_ignores_unset_defaults_and_preserves_help": "failed",
+          "tests/test_mutex_groups.py::test_mutex_required_without_group_raises_type_error": "passed"
+        },
+        "regression_outcomes": {
+          "tests/test_options.py::test_multiple_required": "passed",
+          "tests/test_options.py::test_missing_required_flag": "passed",
+          "tests/test_options.py::test_missing_choice": "passed",
+          "tests/test_options.py::test_missing_envvar": "passed",
+          "tests/test_options.py::test_option_custom_class": "passed"
+        }
+      }
+    },
+    "click-prompt-retry-limit": {
+      "mutation_description": "Omitted confirmation-mismatch retry counter (`attempts += 1`) in `click.prompt`",
+      "caught": true,
+      "score": {
+        "reward": 0.666667,
+        "valid": true,
+        "feature_total": 6,
+        "feature_passed": 4,
+        "feature_failed": 2,
+        "regression_total": 5,
+        "regression_passed": 5,
+        "regression_failed": 0,
+        "invalid_reasons": [],
+        "feature_outcomes": {
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": "passed",
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": "passed",
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": "passed",
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": "failed",
+          "tests/test_prompt_retry_limit.py::test_prompt_mixed_failures_share_budget": "failed",
+          "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": "passed"
+        },
+        "regression_outcomes": {
+          "tests/test_utils/test_prompt.py::test_prompt_cast_default": "passed",
+          "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": "passed",
+          "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": "passed",
+          "tests/test_utils/test_prompt.py::test_prompts_eof": "passed",
+          "tests/test_termui.py::test_choices_list_in_prompt": "passed"
+        }
+      }
+    },
+    "click-group-help-sections": {
+      "mutation_description": "Zeroed shared `column_width` in `Group.format_commands` across custom help sections",
+      "caught": true,
+      "score": {
+        "reward": 0.8,
+        "valid": true,
+        "feature_total": 5,
+        "feature_passed": 4,
+        "feature_failed": 1,
+        "regression_total": 5,
+        "regression_passed": 5,
+        "regression_failed": 0,
+        "invalid_reasons": [],
+        "feature_outcomes": {
+          "tests/test_group_help_sections.py::test_group_help_renders_ordered_sections_and_unassigned": "failed",
+          "tests/test_group_help_sections.py::test_group_help_omits_empty_and_all_hidden_sections": "passed",
+          "tests/test_group_help_sections.py::test_group_help_unsectioned_preserves_single_commands_header": "passed",
+          "tests/test_group_help_sections.py::test_group_help_explicit_commands_then_first_seen_sections": "passed",
+          "tests/test_group_help_sections.py::test_group_help_section_validation_errors": "passed"
+        },
+        "regression_outcomes": {
+          "tests/test_formatting.py::test_basic_functionality": "passed",
+          "tests/test_formatting.py::test_wrapping_long_options_strings": "passed",
+          "tests/test_formatting.py::test_wrapping_long_command_name": "passed",
+          "tests/test_commands.py::test_auto_shorthelp": "passed",
+          "tests/test_commands.py::test_group_add_command_name": "passed"
+        }
+      }
+    },
+    "click-completion-ranking": {
+      "mutation_description": "Bypassed `priority` sorting when `ShellComplete(..., rank_by_priority=True)` is active",
+      "caught": true,
+      "score": {
+        "reward": 0.6,
+        "valid": true,
+        "feature_total": 5,
+        "feature_passed": 3,
+        "feature_failed": 2,
+        "regression_total": 5,
+        "regression_passed": 5,
+        "regression_failed": 0,
+        "invalid_reasons": [],
+        "feature_outcomes": {
+          "tests/test_completion_ranking.py::test_completion_ranking_sorts_by_priority_with_stable_ties": "failed",
+          "tests/test_completion_ranking.py::test_completion_default_order_preserved_when_ranking_disabled": "passed",
+          "tests/test_completion_ranking.py::test_completion_ranking_preserves_formatting_and_filters_nonmatching": "passed",
+          "tests/test_completion_ranking.py::test_completion_default_and_ranked_metadata": "failed",
+          "tests/test_completion_ranking.py::test_completion_item_rejects_non_int_priority": "passed"
+        },
+        "regression_outcomes": {
+          "tests/test_shell_completion.py::test_command": "passed",
+          "tests/test_shell_completion.py::test_group": "passed",
+          "tests/test_shell_completion.py::test_chained": "passed",
+          "tests/test_shell_completion.py::test_completion_item_data": "passed",
+          "tests/test_shell_completion.py::test_add_completion_class": "passed"
+        }
+      }
+    },
+    "click-choice-aliases": {
+      "mutation_description": "Bypassed alias resolution fallback inside `Choice.convert`",
+      "caught": true,
+      "score": {
+        "reward": 0.4,
+        "valid": true,
+        "feature_total": 5,
+        "feature_passed": 2,
+        "feature_failed": 3,
+        "regression_total": 6,
+        "regression_passed": 6,
+        "regression_failed": 0,
+        "invalid_reasons": [],
+        "feature_outcomes": {
+          "tests/test_choice_aliases.py::test_choice_aliases_resolve_to_canonical_and_accept_canonical": "failed",
+          "tests/test_choice_aliases.py::test_choice_aliases_respect_case_sensitivity_and_enum": "failed",
+          "tests/test_choice_aliases.py::test_choice_aliases_return_original_and_normalize_with_context": "failed",
+          "tests/test_choice_aliases.py::test_choice_aliases_reject_unknown_input_with_standard_error": "passed",
+          "tests/test_choice_aliases.py::test_choice_aliases_reject_invalid_or_colliding_configs": "passed"
+        },
+        "regression_outcomes": {
+          "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message": "passed",
+          "tests/test_basic.py::test_choice_option": "passed",
+          "tests/test_basic.py::test_choice_argument_enum": "passed",
+          "tests/test_options.py::test_case_insensitive_choice": "passed",
+          "tests/test_options.py::test_case_insensitive_choice_returned_exactly": "passed",
+          "tests/test_options.py::test_missing_choice": "passed"
+        }
+      }
+    }
+  },
+  "upstream_probe": {
+    "upstream": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+    "features": 211,
+    "unexpected_passes": [],
+    "failed_per_task": {
+      "click-mutex-option-groups": 10,
+      "click-prompt-retry-limit": 6,
+      "click-group-help-sections": 5,
+      "click-completion-ranking": 5,
+      "click-choice-aliases": 5,
+      "click-option-unique-min-items": 6,
+      "click-option-unique-max-items": 6,
+      "click-option-unique-group-size": 6,
+      "click-option-unique-max-total": 6,
+      "click-option-unique-max-span": 6,
+      "click-option-compact-min-items": 6,
+      "click-option-compact-max-items": 6,
+      "click-option-compact-group-size": 6,
+      "click-option-compact-max-total": 6,
+      "click-option-compact-max-span": 6,
+      "click-option-reverse-min-items": 6,
+      "click-option-reverse-max-items": 6,
+      "click-option-reverse-group-size": 6,
+      "click-option-reverse-max-total": 6,
+      "click-option-reverse-max-span": 6,
+      "click-argument-unique-min-items": 6,
+      "click-argument-unique-max-items": 6,
+      "click-argument-unique-group-size": 6,
+      "click-argument-unique-max-total": 6,
+      "click-argument-unique-max-span": 6,
+      "click-argument-compact-min-items": 6,
+      "click-argument-compact-max-items": 6,
+      "click-argument-compact-group-size": 6,
+      "click-argument-compact-max-total": 6,
+      "click-argument-compact-max-span": 6,
+      "click-argument-reverse-min-items": 6,
+      "click-argument-reverse-max-items": 6,
+      "click-argument-reverse-group-size": 6,
+      "click-argument-reverse-max-total": 6,
+      "click-argument-reverse-max-span": 6
+    }
+  },
+  "independent_solutions": {
+    "click-prompt-retry-limit": {
+      "reward": 1.0,
+      "valid": true,
+      "feature_total": 6,
+      "feature_passed": 6,
+      "feature_failed": 0,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_succeeds_on_last_attempt": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_aborts_without_reading_extra_attempt": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_one_aborts_on_first_invalid": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_applies_to_confirmation_mismatch": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_mixed_failures_share_budget": "passed",
+        "tests/test_prompt_retry_limit.py::test_prompt_max_attempts_rejects_invalid_budget_values": "passed"
+      },
+      "regression_outcomes": {
+        "tests/test_utils/test_prompt.py::test_prompt_cast_default": "passed",
+        "tests/test_utils/test_prompt.py::test_prompt_default_round_trips_through_type": "passed",
+        "tests/test_utils/test_prompt.py::test_prompt_default_validated_by_type": "passed",
+        "tests/test_utils/test_prompt.py::test_prompts_eof": "passed",
+        "tests/test_termui.py::test_choices_list_in_prompt": "passed"
+      }
+    },
+    "click-argument-compact-max-span": {
+      "reward": 1.0,
+      "valid": true,
+      "feature_total": 6,
+      "feature_passed": 6,
+      "feature_failed": 0,
+      "regression_total": 5,
+      "regression_passed": 5,
+      "regression_failed": 0,
+      "invalid_reasons": [],
+      "feature_outcomes": {
+        "tests/test_click_argument_compact_max_span.py::test_conversion": "passed",
+        "tests/test_click_argument_compact_max_span.py::test_guard": "passed",
+        "tests/test_click_argument_compact_max_span.py::test_configuration": "passed",
+        "tests/test_click_argument_compact_max_span.py::test_fallback": "passed",
+        "tests/test_click_argument_compact_max_span.py::test_callback": "passed",
+        "tests/test_click_argument_compact_max_span.py::test_legacy": "passed"
+      },
+      "regression_outcomes": {
+        "tests/test_arguments.py::test_nargs_star": "passed",
+        "tests/test_arguments.py::test_empty_nargs": "passed",
+        "tests/test_arguments.py::test_missing_arg": "passed",
+        "tests/test_arguments.py::test_implicit_non_required": "passed",
+        "tests/test_arguments.py::test_nargs_star_ordering": "passed"
+      }
+    }
+  },
+  "local_checks": {
+    "click-option-unique-min-items": {
+      "base": "6 failed, 5 passed in 1.57s",
+      "oracle": "11 passed in 0.75s"
+    },
+    "click-option-unique-max-items": {
+      "base": "6 failed, 5 passed in 1.52s",
+      "oracle": "11 passed in 0.80s"
+    },
+    "click-option-unique-group-size": {
+      "base": "6 failed, 5 passed in 1.66s",
+      "oracle": "11 passed in 0.79s"
+    },
+    "click-option-unique-max-total": {
+      "base": "6 failed, 5 passed in 2.03s",
+      "oracle": "11 passed in 0.75s"
+    },
+    "click-option-unique-max-span": {
+      "base": "6 failed, 5 passed in 1.76s",
+      "oracle": "11 passed in 0.86s"
+    },
+    "click-option-compact-min-items": {
+      "base": "6 failed, 5 passed in 1.94s",
+      "oracle": "11 passed in 0.83s"
+    },
+    "click-option-compact-max-items": {
+      "base": "6 failed, 5 passed in 2.02s",
+      "oracle": "11 passed in 1.05s"
+    },
+    "click-option-compact-group-size": {
+      "base": "6 failed, 5 passed in 1.77s",
+      "oracle": "11 passed in 0.99s"
+    },
+    "click-option-compact-max-total": {
+      "base": "6 failed, 5 passed in 1.48s",
+      "oracle": "11 passed in 0.75s"
+    },
+    "click-option-compact-max-span": {
+      "base": "6 failed, 5 passed in 1.63s",
+      "oracle": "11 passed in 0.68s"
+    },
+    "click-option-reverse-min-items": {
+      "base": "6 failed, 5 passed in 1.71s",
+      "oracle": "11 passed in 0.82s"
+    },
+    "click-option-reverse-max-items": {
+      "base": "6 failed, 5 passed in 1.94s",
+      "oracle": "11 passed in 0.75s"
+    },
+    "click-option-reverse-group-size": {
+      "base": "6 failed, 5 passed in 1.67s",
+      "oracle": "11 passed in 1.05s"
+    },
+    "click-option-reverse-max-total": {
+      "base": "6 failed, 5 passed in 2.70s",
+      "oracle": "11 passed in 0.77s"
+    },
+    "click-option-reverse-max-span": {
+      "base": "6 failed, 5 passed in 1.66s",
+      "oracle": "11 passed in 1.38s"
+    },
+    "click-argument-unique-min-items": {
+      "base": "6 failed, 5 passed in 2.07s",
+      "oracle": "11 passed in 0.50s"
+    },
+    "click-argument-unique-max-items": {
+      "base": "6 failed, 5 passed in 1.55s",
+      "oracle": "11 passed in 0.66s"
+    },
+    "click-argument-unique-group-size": {
+      "base": "6 failed, 5 passed in 1.44s",
+      "oracle": "11 passed in 0.45s"
+    },
+    "click-argument-unique-max-total": {
+      "base": "6 failed, 5 passed in 1.53s",
+      "oracle": "11 passed in 0.53s"
+    },
+    "click-argument-unique-max-span": {
+      "base": "6 failed, 5 passed in 1.42s",
+      "oracle": "11 passed in 0.45s"
+    },
+    "click-argument-compact-min-items": {
+      "base": "6 failed, 5 passed in 1.42s",
+      "oracle": "11 passed in 0.43s"
+    },
+    "click-argument-compact-max-items": {
+      "base": "6 failed, 5 passed in 1.42s",
+      "oracle": "11 passed in 0.43s"
+    },
+    "click-argument-compact-group-size": {
+      "base": "6 failed, 5 passed in 1.45s",
+      "oracle": "11 passed in 0.49s"
+    },
+    "click-argument-compact-max-total": {
+      "base": "6 failed, 5 passed in 1.44s",
+      "oracle": "11 passed in 0.46s"
+    },
+    "click-argument-compact-max-span": {
+      "base": "6 failed, 5 passed in 1.57s",
+      "oracle": "11 passed in 0.40s"
+    },
+    "click-argument-reverse-min-items": {
+      "base": "6 failed, 5 passed in 1.33s",
+      "oracle": "11 passed in 0.47s"
+    },
+    "click-argument-reverse-max-items": {
+      "base": "6 failed, 5 passed in 1.52s",
+      "oracle": "11 passed in 0.43s"
+    },
+    "click-argument-reverse-group-size": {
+      "base": "6 failed, 5 passed in 1.47s",
+      "oracle": "11 passed in 0.47s"
+    },
+    "click-argument-reverse-max-total": {
+      "base": "6 failed, 5 passed in 1.54s",
+      "oracle": "11 passed in 0.42s"
+    },
+    "click-argument-reverse-max-span": {
+      "base": "6 failed, 5 passed in 1.63s",
+      "oracle": "11 passed in 0.42s"
+    },
+    "click-mutex-option-groups": {
+      "native_oracle": "2366 passed, 102 skipped, 31000 deselected, 1 xfailed in 7.12s"
+    },
+    "click-prompt-retry-limit": {
+      "native_oracle": "2362 passed, 102 skipped, 31000 deselected, 1 xfailed in 14.32s"
+    },
+    "click-group-help-sections": {
+      "native_oracle": "2361 passed, 102 skipped, 31000 deselected, 1 xfailed in 8.10s"
+    },
+    "click-completion-ranking": {
+      "native_oracle": "2361 passed, 102 skipped, 31000 deselected, 1 xfailed in 10.41s"
+    },
+    "click-choice-aliases": {
+      "native_oracle": "2361 passed, 102 skipped, 31000 deselected, 1 xfailed in 12.41s"
+    }
+  }
+}

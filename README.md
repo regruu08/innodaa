@@ -1,8 +1,10 @@
 # Click Coding Task Factory (Innodata Track 1)
 
-[Watch the 78-second walkthrough](docs/walkthrough.mp4) · [Read the audit and upgrade plan](docs/UPGRADE.md) · [Inspect the fresh trial results](docs/validation.json)
+[Track 1 assessment and reproduction steps](docs/TRACK1.md) · [Watch the walkthrough](docs/walkthrough.mp4) · [Results and test IDs](docs/track1-results.json) · [Earlier audit](docs/UPGRADE.md)
 
-Choose a feature in the workbench, review its instruction and tests, then generate a downloadable Harbor package. The initial view shows the archived trials. Live generation uses local pytest. The CLI runs fresh Docker trials.
+Choose **Compose task** in the workbench to combine an input, transformation and validation rule. Generate a package, inspect the tests, disable a rule to see a failing case and export the ZIP. Live runs use local pytest. The CLI runs fresh Docker trials.
+
+The default five families cover different parts of Click. A second mode supports 30 combinations of sequence rules. The [December 15 evaluation](docs/TRACK1.md) covers both modes. The initial workbench shows the bundled batch in `runs/judge-final`. The Git checkout retains the December 6 archive there. A submission ZIP carries the batch selected at export time.
 
 Automated benchmark-task factory and interactive evaluator workbench targeting a pinned clean checkout of Pallets `click` (`8.5.1`, commit [`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`](https://github.com/pallets/click/tree/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1)).
 
@@ -28,7 +30,7 @@ flowchart TB
   subgraph Core["Zero-Dep Core Factory (factory/)"]
     CLI["CLI Entrypoint (factory/cli.py): generate / validate"]
     INS["Repo Inspector (factory/repo_inspector.py): AST Symbols, Regression IDs, git grep"]
-    SYN["Synthesizer & Families (factory/synthesizer.py + families.py): 5 Feature Families"]
+    SYN["Synthesizer, families and composer: 5 feature families and 30 rule combinations"]
     PKG["Harbor Packager (factory/packager.py): LF Bundle + score_results.py"]
     HRB["Harbor Runner (factory/harbor_runner.py) + Scorer (factory/scorer.py)"]
     LLM["Model Client (factory/model_client.py): local-ast or HTTPS Gemini/OpenAI"]
@@ -91,6 +93,7 @@ flowchart LR
 | `GET /` | Evaluator Web UI | Zero-CDN [`app/static/index.html`](app/static/index.html) cached at startup |
 | `GET /docs` | Interactive OpenAPI / Swagger UI | Auto-generated FastAPI schema docs |
 | `GET /health` | Startup & Click repo status | Lightweight JSON (`status`, `git_sha`, `base_commit`, `click_repo_ready`, `judge_final_packages`) |
+| `GET /api/recipes` | Composable features | Lists all 30 allowed combinations and IDs |
 | `GET /api/portfolio` | Delivered 5-task summary | Reads relative POSIX paths from `runs/judge-final/batch-index.json` (zero host paths) |
 | `POST /api/verify-batch` | Offline 5-package / 10-XML audit | Runs `check_static_package`, `parse_junit_outcomes`, and `compute_reward` without Docker |
 | `POST /api/inspect-repo` | Live Click `8.5.1` AST & novelty scan | Parses Click AST symbols, indexes native tests, checks `origin/main` novelty |
@@ -154,7 +157,7 @@ docker run --rm -d -p 7860:7860 --name innodaa-web innodaa-web-check
 
 ---
 
-## Delivered Portfolio (`runs/judge-final/packages/`)
+## Historical portfolio in the Git checkout (December 6)
 
 Verified offline and via Harbor `0.25.0` Linux Docker containers ([`runs/judge-final/batch-index.json`](runs/judge-final/batch-index.json); see [Verification Report](docs/VERIFICATION-REPORT.md)):
 
@@ -166,7 +169,7 @@ Verified offline and via Harbor `0.25.0` Linux Docker containers ([`runs/judge-f
 | [`click-completion-ranking`](runs/judge-final/packages/click-completion-ranking/instruction.md) | Priority-ranked `CompletionItem` sorting in `ShellComplete` | `0/4` / `4/4` | `5/5` | [0.0](runs/judge-final/harbor/click-completion-ranking/nop/2026-12-06__10-18-55/click-completion-ranking__SGeB4CY/result.json) | [1.0](runs/judge-final/harbor/click-completion-ranking/oracle/2026-12-06__10-19-51/click-completion-ranking__C6Kjcan/result.json) |
 | [`click-choice-aliases`](runs/judge-final/packages/click-choice-aliases/instruction.md) | Alias-to-canonical normalization & collision checks in `click.Choice` | `0/4` / `4/4` | `6/6` | [0.0](runs/judge-final/harbor/click-choice-aliases/nop/2026-12-06__10-21-19/click-choice-aliases__rsbbGd2/result.json) | [1.0](runs/judge-final/harbor/click-choice-aliases/oracle/2026-12-06__10-22-18/click-choice-aliases__MYvo5tP/result.json) |
 
-- **Sample Final Task Files:** [instruction.md](runs/judge-final/packages/click-prompt-retry-limit/instruction.md) · [feature.patch](runs/judge-final/packages/click-prompt-retry-limit/solution/feature.patch) · [test_prompt_retry_limit.py](runs/judge-final/packages/click-prompt-retry-limit/tests/test_prompt_retry_limit.py)
+- **Files from the bundled batch** [instruction.md](runs/judge-final/packages/click-prompt-retry-limit/instruction.md) · [feature.patch](runs/judge-final/packages/click-prompt-retry-limit/solution/feature.patch) · [test_prompt_retry_limit.py](runs/judge-final/packages/click-prompt-retry-limit/tests/test_prompt_retry_limit.py)
 
 > [!IMPORTANT]
 > Running `check_batch.py` or `POST /api/verify-batch` against `runs/judge-final/batch-index.json` validates the **archived** verified Docker/Harbor outcomes on disk. Running `python -m factory generate` / `validate` or clicking live workbench actions executes **new** AST synthesis, worktree `pytest`, or fresh Docker containers.
@@ -236,7 +239,7 @@ $harborPy = (Resolve-Path ".\.venvs\harbor\Scripts\python.exe").Path
 & $harborPy ".\tools\check_package.py" ".\runs\judge-final\packages\click-mutex-option-groups"
 ```
 
-Expected output of `check_batch.py` (exit code `0`):
+Example output for the original December 6 batch. New builds add one feature check per family. See [current results](docs/TRACK1.md).
 
 ```text
 click-mutex-option-groups: 9 feature IDs, 5 regression IDs, nop=0, oracle=1

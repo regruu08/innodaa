@@ -197,6 +197,7 @@ def inspect_repository(repo_path: Path, expected_base_sha: str) -> RepoContext:
         repo_path,
         [
             "tests/test_options.py",
+            "tests/test_arguments.py",
             "tests/test_commands.py",
             "tests/test_basic.py",
             "tests/test_formatting.py",

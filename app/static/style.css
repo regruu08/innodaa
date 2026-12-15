@@ -814,3 +814,98 @@ footer {
     scroll-snap-align: start;
   }
 }
+
+.compose {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.compose:hover:enabled {
+  background: #3b493f;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.editor label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.editor label:first-child {
+  grid-column: 1/-1;
+}
+.editor select {
+  font: inherit;
+  font-weight: 400;
+  padding: 11px;
+  background: var(--paper);
+  border: 1px solid #cdd5c9;
+  border-radius: 8px;
+  width: 100%;
+  color: var(--ink);
+}
+.preview {
+  padding: 16px;
+  border-radius: 10px;
+  background: #f0f9e2;
+  line-height: 1.6;
+}
+.preview p {
+  color: #384c36;
+}
+.preview code {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+#custom {
+  max-height: 232px;
+  overflow: auto;
+}
+#custom button {
+  align-items: flex-start;
+  text-align: left;
+  font-size: 14px;
+}
+#custom button small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#body .primary {
+  margin-left: auto;
+}
+@media (max-width: 850px) {
+  .heading {
+    flex-wrap: wrap;
+  }
+  #created h2 {
+    display: block;
+    padding: 4px 10px;
+  }
+  #custom {
+    display: flex;
+    overflow-x: auto;
+  }
+  #custom button {
+    flex: 0 0 195px;
+  }
+}
+@media (max-width: 480px) {
+  .header-actions {
+    flex-wrap: wrap;
+  }
+  .editor {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #body {
+    padding: 14px;
+  }
+  .heading .button {
+    padding: 0 8px;
+    gap: 4px;
+  }
+}

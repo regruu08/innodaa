@@ -99,6 +99,97 @@ let tasks = [],
   ready = false,
   busy = false;
 const family = (t) => families[t.task_id];
+let recipes = [];
+const made = new Map();
+function showComposer() {
+  const editor = el("div", "editor");
+  function field(label, key, labels) {
+    const input = el("select", "");
+    input.id = "choose-" + key;
+    for (const v of new Set(recipes.map((r) => r[key])))
+      input.add(new Option(labels[v], v));
+    editor.append(el("label", "", label, input));
+    return input;
+  }
+  const target = field("1. Input", "target", {
+    option: "Repeated option · multiple=True",
+    argument: "Positional argument · nargs=-1",
+  });
+  const transform = field("2. Transform", "transform", {
+    unique: "Keep first occurrence",
+    compact: "Merge adjacent repeats",
+    reverse: "Reverse order",
+  });
+  const guard = field("3. Validate", "guard", {
+    min_items: "Minimum count",
+    max_items: "Maximum count",
+    group_size: "Complete groups",
+    max_total: "Maximum sum",
+    max_span: "Maximum range",
+  });
+  const preview = el("div", "preview");
+  const chosen = () =>
+    recipes.find(
+      (r) =>
+        r.target === target.value &&
+        r.transform === transform.value &&
+        r.guard === guard.value,
+    );
+  function update() {
+    const r = chosen();
+    preview.replaceChildren(
+      el("b", "", "Generated behavior"),
+      el("p", "", r.effect + ". Then " + r.rule + " for nonempty inputs."),
+      el("code", "", r.task_id),
+    );
+  }
+  editor.onchange = update;
+  update();
+  const create = button(
+    "Generate & test",
+    () => {
+      dialog.close();
+      generate(chosen());
+    },
+    "button primary",
+  );
+  create.id = "build";
+  create.prepend(icon("play"));
+  showDialog(
+    "Compose a new task",
+    el(
+      "p",
+      "",
+      "Combine two rules for Click 8.5.1. The factory builds the instruction, reference patch and tests, then checks the original and patched code with pytest.",
+    ),
+    editor,
+    preview,
+    create,
+  );
+}
+$("compose").onclick = showComposer;
+function addCustom(recipe, payload) {
+  const id = recipe.task_id;
+  made.set(id, { ...recipe, composed: true, edge_case: payload.edge_case });
+  $("created").hidden = false;
+  $("custom").replaceChildren(
+    ...[...made.values()].reverse().map((t) => {
+      const b = button("", () => select(t), "choice");
+      b.append(
+        icon("options"),
+        el(
+          "span",
+          "",
+          t.target === "argument" ? "Positional argument" : "Repeated option",
+          el("small", "", t.transform + " / " + t.guard.replaceAll("_", " ")),
+        ),
+      );
+      b.dataset.task = t.task_id;
+      return b;
+    }),
+  );
+  select(made.get(id));
+}
 const active = () => results.get(current.task_id);
 const resultKey = (t) => results.get(t.task_id)?.show;
 const data = () => (resultKey(current) ? active().data : current);
@@ -116,7 +207,7 @@ $("guide").onclick = () =>
     el(
       "p",
       "",
-      "Each task adds a different feature to Click 8.5.1. Read its instruction, review the reference patch or open Tests for individual outcomes.",
+      "Pick a sample or use Compose task to combine an input, a transformation and a rule. Each combination generates a distinct Click task. Open Tests to compare individual outcomes.",
     ),
     el("h3", "", "2. Generate a task"),
     el(
@@ -178,7 +269,7 @@ function portfolio() {
 }
 $("portfolio").onclick = portfolio;
 function controls() {
-  for (const id of ["generate", "mutate", "inspect"])
+  for (const id of ["generate", "mutate", "inspect", "compose"])
     $(id).disabled = busy || !ready;
   $("verify").disabled = busy;
   $("portfolio").disabled = busy || !tasks.length;
@@ -190,6 +281,21 @@ function select(t, archived = false) {
   [...$("choices").children].forEach((n, i) =>
     n.setAttribute("aria-pressed", String(tasks[i] === t)),
   );
+  [...$("custom").children].forEach((n) =>
+    n.setAttribute("aria-pressed", String(n.dataset.task === t.task_id)),
+  );
+  if (t.composed) {
+    $("number").textContent = "COMPOSED / CLICK." + t.target.toUpperCase();
+    $("title").textContent =
+      t.transform[0].toUpperCase() +
+      t.transform.slice(1) +
+      " values · " +
+      t.guard.replaceAll("_", " ");
+    $("description").textContent =
+      t.effect + ". Then " + t.rule + " for nonempty inputs.";
+    render("overview");
+    return;
+  }
   const list = $("choices"),
     selected = list.children[tasks.indexOf(t)];
   if (list.scrollWidth > list.clientWidth)
@@ -306,12 +412,15 @@ function render(next) {
         "",
         live ? "Local pytest · " + out.elapsed_sec + "s" : "Archived results",
       ),
-      toggle,
-      link,
+      ...(current.composed ? [] : [toggle]),
+      ...(live ? [link] : []),
     );
   }
   const nop = live ? item.nop_score : item.nop,
     oracle = live ? item.oracle_score : item.oracle;
+  const features = Object.keys(nop.feature_outcomes),
+    regressions = Object.keys(nop.regression_outcomes);
+  $("total").textContent = features.length + regressions.length;
   if (tab === "overview") {
     const scores = el(
       "div",
@@ -352,8 +461,28 @@ function render(next) {
     if (example) snippet(view, "Usage example", example[1]);
     view.append(
       el("h3", "spacer", "Edge cases"),
-      el("p", "", current.edge_case.replaceAll("`", "")),
+      el("p", "", item.edge_case.replaceAll("`", "")),
     );
+    if (live) {
+      const evidence = el(
+        "details",
+        "",
+        el("summary", "", "Generation evidence"),
+        el("p", "", item.novelty),
+        el("code", "", "Upstream " + item.upstream_head),
+      );
+      for (const [key, nodes] of Object.entries(item.requirement_to_tests)) {
+        evidence.append(
+          el(
+            "div",
+            "record",
+            el("b", "", key),
+            el("small", "", nodes.join(" · ")),
+          ),
+        );
+      }
+      view.append(evidence);
+    }
     if (live)
       view.append(
         el("h3", "spacer", "Package SHA-256"),
@@ -365,8 +494,8 @@ function render(next) {
     snippet(view, "feature.patch", item.feature_patch, true);
   else {
     for (const [title, ids, key] of [
-      ["Features", current.fail_to_pass, "feature_outcomes"],
-      ["Regressions", current.pass_to_pass, "regression_outcomes"],
+      ["Features", features, "feature_outcomes"],
+      ["Regressions", regressions, "regression_outcomes"],
     ]) {
       view.append(el("h3", "spacer", title));
       for (const id of ids)
@@ -459,10 +588,11 @@ async function run(message, action) {
     $("progress").hidden = true;
   }
 }
-$("generate").onclick = () =>
-  run("Preparing the Click worktree…", async () => {
+$("generate").onclick = () => generate(current);
+function generate(target) {
+  return run("Preparing " + target.task_id + "…", async () => {
     const response = await request(
-      "/api/generate/stream?task_id=" + encodeURIComponent(current.task_id),
+      "/api/generate/stream?task_id=" + encodeURIComponent(target.task_id),
     );
     let buffer = "";
     for await (const chunk of response.body.pipeThrough(
@@ -477,14 +607,18 @@ $("generate").onclick = () =>
         if (event === "event: error") throw Error(payload.message);
         if (event === "event: stage") progress(payload.message);
         if (event === "event: result") {
-          results.set(current.task_id, { data: payload, show: true });
-          render("overview");
+          if (payload.task_id !== target.task_id)
+            throw Error("Wrong task returned.");
+          results.set(target.task_id, { data: payload, show: true });
+          if (target.transform) addCustom(target, payload);
+          else render("overview");
           return;
         }
       }
     }
     throw Error("The run ended before results arrived. Please retry.");
   });
+}
 $("verify").onclick = () =>
   run("Checking packages and recorded trials…", async () => {
     const info = await (await request("/api/verify-batch", "POST")).json();
@@ -616,11 +750,12 @@ $("inspect").onclick = () =>
 async function init() {
   controls();
   try {
-    const [repo, portfolio] = await Promise.all(
-      ["/health", "/api/portfolio"].map(async (url) =>
+    const [repo, portfolio, catalogue] = await Promise.all(
+      ["/health", "/api/portfolio", "/api/recipes"].map(async (url) =>
         (await request(url)).json(),
       ),
     );
+    recipes = catalogue;
     tasks = portfolio.tasks;
     ready = repo.click_repo_ready;
     $("health").textContent = ready ? "Connected" : "Offline";
@@ -644,9 +779,7 @@ async function init() {
     document.querySelector("article").hidden = false;
     if (!ready)
       failure(
-        Error(
-          "Archive mode. Connect a pinned Click checkout with INNO_CLICK_REPO to enable live runs.",
-        ),
+        Error("Archive mode. " + repo.setup_issue + " Restart after setup."),
       );
   } catch (err) {
     $("choices").textContent = "Reload to try again.";
