@@ -1,3 +1,7 @@
+# December 15 follow-up
+
+See the [audit, acceptance results and upgrade plan](UPGRADE.md) for the current revision. Earlier records below describe their respective snapshots.
+
 # Security & Hardening Addendum
 
 Core security, reproducibility, and grading findings (`H1`–`H3`, `G1`–`G4`, `N1`, `F1`–`F2`, `D1`) are verified in [VERIFICATION-REPORT.md](VERIFICATION-REPORT.md). This addendum records subsequent hardening applied on top of the audited verification baseline:

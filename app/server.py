@@ -8,7 +8,7 @@ import queue
 import re
 import threading
 import time
-from collections import defaultdict, deque
+from collections import OrderedDict, deque
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -16,6 +16,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app import runner
@@ -26,7 +27,8 @@ _DOWNLOAD_ID_RE = re.compile(r"^[a-f0-9]{32}$")
 
 _RATE_LIMIT_MAX = 6
 _RATE_LIMIT_WINDOW_SEC = 60.0
-_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_RATE_BUCKETS: OrderedDict[str, deque[float]] = OrderedDict()
+_MAX_CLIENTS = 4096
 _RATE_LOCK = threading.Lock()
 
 
@@ -42,25 +44,30 @@ class TaskActionRequest(BaseModel):
 
 
 def _client_key(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    if forwarded:
-        return forwarded
+    # Only the ASGI server may interpret headers from explicitly trusted proxies.
     return request.client.host if request.client else "unknown"
 
 
 def _enforce_rate_limit(request: Request) -> None:
-    now = time.monotonic()
     key = _client_key(request)
     with _RATE_LOCK:
-        bucket = _RATE_BUCKETS[key]
-        while bucket and now - bucket[0] > _RATE_LIMIT_WINDOW_SEC:
+        now = time.monotonic()
+        while (
+            _RATE_BUCKETS and now - next(iter(_RATE_BUCKETS.values()))[-1] >= _RATE_LIMIT_WINDOW_SEC
+        ):
+            _RATE_BUCKETS.popitem(last=False)
+        if key not in _RATE_BUCKETS and len(_RATE_BUCKETS) >= _MAX_CLIENTS:
+            raise HTTPException(status_code=429, detail="Server busy. Try again in a minute.")
+        bucket = _RATE_BUCKETS.setdefault(key, deque())
+        while bucket and now - bucket[0] >= _RATE_LIMIT_WINDOW_SEC:
             bucket.popleft()
         if len(bucket) >= _RATE_LIMIT_MAX:
             raise HTTPException(
                 status_code=429,
-                detail="Rate limit exceeded (max 6 live runs per 60 seconds). Retry shortly.",
+                detail="Rate limit exceeded (max 6 actions per 60 seconds). Retry shortly.",
             )
         bucket.append(now)
+        _RATE_BUCKETS.move_to_end(key)
 
 
 def _load_index_html() -> str:
@@ -86,11 +93,21 @@ app = FastAPI(
 )
 
 
+app.mount("/static", StaticFiles(directory=STATIC_INDEX.parent), name="static")
+
+
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def root() -> HTMLResponse:
     """Serve the evaluator workbench HTML interface."""
     html = getattr(app.state, "index_html", None) or _load_index_html()
-    return HTMLResponse(content=html)
+    return HTMLResponse(
+        content=html,
+        headers={
+            "Content-Security-Policy": "default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'",
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
+        },
+    )
 
 
 @app.get("/health", tags=["System"])
@@ -112,12 +129,13 @@ def api_portfolio() -> dict[str, Any]:
 
 
 @app.post("/api/verify-batch", tags=["Delivered Portfolio"])
-def api_verify_batch() -> JSONResponse:
+def api_verify_batch(request: Request) -> JSONResponse:
     """Re-verify all 5 delivered packages and 10 raw JUnit XML trials offline."""
+    _enforce_rate_limit(request)
     try:
         return JSONResponse(content=runner.run_verify_batch())
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(status_code=400, detail="Archived evidence failed validation.") from exc
     except Exception as exc:
         LOGGER.exception("Batch verification failed")
         raise HTTPException(
@@ -126,12 +144,15 @@ def api_verify_batch() -> JSONResponse:
 
 
 @app.post("/api/inspect-repo", tags=["Live Prototype"])
-def api_inspect_repo() -> JSONResponse:
+def api_inspect_repo(request: Request) -> JSONResponse:
     """Run read-only AST span scan, regression indexing, and upstream novelty check."""
+    _enforce_rate_limit(request)
     try:
         return JSONResponse(content=runner.run_repo_inspection())
     except (ValueError, FileNotFoundError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=400, detail="Check the pinned Click checkout and origin/main."
+        ) from exc
     except Exception as exc:
         LOGGER.exception("Repository inspection failed")
         raise HTTPException(status_code=500, detail="Repository inspection failed.") from exc
@@ -146,7 +167,9 @@ def api_generate(payload: TaskActionRequest, request: Request) -> JSONResponse:
     except runner.RunnerBusyError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=400, detail="Select a supported task and check the clean Click checkout."
+        ) from exc
     except Exception as exc:
         LOGGER.exception("Live task synthesis failed")
         raise HTTPException(status_code=500, detail="Live task generation failed.") from exc
@@ -158,6 +181,8 @@ def api_generate_stream(
     task_id: str = Query(default="click-prompt-retry-limit", min_length=1, max_length=80),
 ) -> StreamingResponse:
     """Stream SSE progress events while synthesizing and scoring a live Harbor task package."""
+    if request.headers.get("sec-fetch-site") in {"cross-site", "same-site"}:
+        raise HTTPException(status_code=403, detail="Open the workbench to start a run.")
     if task_id not in runner.ALLOWED_TASK_IDS:
         raise HTTPException(status_code=400, detail=f"Unsupported task_id: {task_id}")
     _enforce_rate_limit(request)
@@ -173,8 +198,13 @@ def api_generate_stream(
             events.put(("result", result))
         except runner.RunnerBusyError as exc:
             events.put(("error", {"status": 409, "message": str(exc)}))
-        except ValueError as exc:
-            events.put(("error", {"status": 400, "message": str(exc)}))
+        except ValueError:
+            events.put(
+                (
+                    "error",
+                    {"status": 400, "message": "Check the clean Click checkout and origin/main."},
+                )
+            )
         except Exception:
             LOGGER.exception("Streaming live generation failed")
             events.put(
@@ -224,7 +254,9 @@ def api_mutation_demo(payload: TaskActionRequest, request: Request) -> JSONRespo
     except runner.RunnerBusyError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=400, detail="Select a supported task and check the clean Click checkout."
+        ) from exc
     except Exception as exc:
         LOGGER.exception("Mutation control check failed")
         raise HTTPException(status_code=500, detail="Mutation check failed.") from exc

@@ -19,21 +19,20 @@ from typing import Any
 from factory.families import (
     FAMILY_DEFINITIONS,
     FamilyDefinition,
-    apply_family_to_worktree,
     build_blueprint_for_family,
 )
-from factory.harbor_runner import check_static_package
+from factory.harbor_runner import check_static_package, harbor_checksum
 from factory.model_client import GeneratorBackend
 from factory.packager import export_harbor_package
 from factory.repo_inspector import check_keyword_novelty, inspect_repository
 from factory.scorer import compute_reward, load_manifest_ids, parse_junit_outcomes
-from factory.specs import RepoContext
-from factory.synthesizer import synthesize_task
+from factory.specs import BASE_COMMIT, RepoContext, SynthesizedTask
+from factory.synthesizer import pytest_environment, synthesize_task
 
-BASE_COMMIT = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 ROOT_DIR = Path(__file__).resolve().parents[1]
 JUDGE_FINAL_DIR = ROOT_DIR / "runs" / "judge-final"
-DOWNLOAD_DIR = Path(tempfile.gettempdir()) / "innodaa-downloads"
+_DOWNLOADS = tempfile.TemporaryDirectory(prefix="innodaa-downloads-")
+DOWNLOAD_DIR = Path(_DOWNLOADS.name)
 MAX_DOWNLOADS = 20
 
 _WORKTREE_LOCK = threading.Lock()
@@ -191,6 +190,9 @@ def run_verify_batch() -> dict[str, Any]:
         seen_names.add(name)
         seen_hashes.add(digest)
 
+        if name not in ALLOWED_TASK_IDS:
+            raise ValueError("Unknown package")
+        checksum = harbor_checksum(pkg_dir)
         features = load_manifest_ids(pkg_dir / "tests" / "fail_to_pass.json")
         regressions = load_manifest_ids(pkg_dir / "tests" / "pass_to_pass.json")
         role_summaries: dict[str, dict[str, Any]] = {}
@@ -198,6 +200,8 @@ def run_verify_batch() -> dict[str, Any]:
         for role, expected_reward in (("nop", 0.0), ("oracle", 1.0)):
             trial_path = _resolve_under(JUDGE_FINAL_DIR, str(row[role]))
             trial = _read_json(trial_path)
+            if trial.get("task_name") != name or trial.get("task_checksum") != checksum:
+                raise ValueError(f"Package identity mismatch for {name}/{role}")
             trial_id = str(trial.get("id") or "")
             if not trial_id or trial_id in seen_trials or not trial.get("finished_at"):
                 raise ValueError(f"Invalid or duplicate trial ID for {name}/{role}")
@@ -237,6 +241,13 @@ def run_verify_batch() -> dict[str, Any]:
                     f"JUnit XML check failed for {name}/{role}: {score.invalid_reasons}"
                 )
 
+            verifier = xml_path.parent
+            summary = _read_json(verifier / "outcome-summary.json")
+            if (
+                summary != score.to_dict()
+                or float((verifier / "reward.txt").read_text()) != score.reward
+            ):
+                raise ValueError(f"Inconsistent verifier files for {name}/{role}")
             verified_trials += 1
             role_summaries[role] = {
                 "trial_id": trial_id,
@@ -285,7 +296,9 @@ def _evaluate_novelty(repo_ctx: RepoContext, family: FamilyDefinition) -> dict[s
         "title": family.title,
         "target_files": list(family.target_files),
         "keywords": list(novelty.keywords),
-        "is_target_novel": not relevant_base and not relevant_upstream,
+        "is_target_novel": bool(repo_ctx.upstream_head)
+        and not relevant_base
+        and not relevant_upstream,
         "target_base_hits": relevant_base,
         "target_upstream_hits": relevant_upstream,
         "upstream_sha": novelty.upstream_sha,
@@ -354,7 +367,10 @@ def _write_package_zip(pkg_dir: Path, task_id: str) -> str:
         ):
             if file_path.is_file():
                 rel = file_path.relative_to(pkg_dir).as_posix()
-                archive.write(file_path, arcname=f"{task_id}/{rel}")
+                entry = zipfile.ZipInfo(f"{task_id}/{rel}")
+                entry.create_system = 3
+                entry.external_attr = (0o100755 if file_path.suffix == ".sh" else 0o100644) << 16
+                archive.writestr(entry, file_path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     return download_id
 
 
@@ -365,8 +381,7 @@ def _run_pytest_with_score(
     feature_ids: list[str],
     regression_ids: list[str],
 ) -> tuple[int, dict[str, Any], str]:
-    wt_env = os.environ.copy()
-    wt_env["PYTHONPATH"] = str(worktree_dir / "src")
+    wt_env = pytest_environment(worktree_dir)
     proc = subprocess.run(
         [
             str(click_python),
@@ -379,6 +394,7 @@ def _run_pytest_with_score(
         ],
         cwd=worktree_dir,
         env=wt_env,
+        timeout=120,
         text=True,
         encoding="utf-8",
         errors="replace",
@@ -389,19 +405,20 @@ def _run_pytest_with_score(
         xml_path, [*feature_ids, *regression_ids]
     )
     score = compute_reward(feature_ids, regression_ids, outcomes, unexpected, suite_errors)
-    tail = "\n".join((proc.stdout + "\n" + proc.stderr).strip().splitlines()[-18:])
+    if (
+        not score.valid
+        or score.regression_failed
+        or proc.returncode != int(score.feature_failed > 0)
+    ):
+        raise RuntimeError("Invalid test execution or regression failure")
+    # Only publish structured pytest results. Raw stdout can contain host paths.
+    tail = "\n".join(f"{outcome.upper()} {node}" for node, outcome in outcomes.items())
     return proc.returncode, score.to_dict(), tail
 
 
 def _cleanup_worktree(click_repo: Path, worktree_dir: Path, tmp_root: Path) -> None:
     subprocess.run(
         ["git", "worktree", "remove", "--force", str(worktree_dir)],
-        cwd=click_repo,
-        capture_output=True,
-        check=False,
-    )
-    subprocess.run(
-        ["git", "worktree", "prune"],
         cwd=click_repo,
         capture_output=True,
         check=False,
@@ -416,7 +433,9 @@ def _validate_task_id(task_id: str) -> None:
 
 def _prepare_synthesized(
     task_id: str,
-) -> tuple[Path, Path, RepoContext, Any]:
+    *,
+    precheck: bool = False,
+) -> tuple[Path, Path, RepoContext, SynthesizedTask]:
     _validate_task_id(task_id)
     click_repo = resolve_click_repo()
     click_python = resolve_click_python()
@@ -424,8 +443,22 @@ def _prepare_synthesized(
     repo_ctx = inspect_repository(click_repo, BASE_COMMIT)
     backend = GeneratorBackend(mode="local-ast", model_id="none (local AST synthesizer)")
     blueprint = build_blueprint_for_family(family, repo_ctx, backend)
-    synthesized = synthesize_task(repo_ctx, blueprint, backend, click_python=click_python)
+    # Generation runs both suites below. Mutation needs a proven green reference first.
+    synthesized = synthesize_task(
+        repo_ctx, blueprint, backend, click_python=click_python if precheck else None
+    )
     return click_repo, click_python, repo_ctx, synthesized
+
+
+def _apply_patch(worktree: Path, task: SynthesizedTask) -> None:
+    subprocess.run(
+        ["git", "apply", "-"],
+        cwd=worktree,
+        input=task.patch_text.encode(),
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
 
 
 def run_live_generation(task_id: str, on_stage: StageCallback | None = None) -> dict[str, Any]:
@@ -450,12 +483,8 @@ def run_live_generation(task_id: str, on_stage: StageCallback | None = None) -> 
             None,
         )
 
-        _emit(on_stage, "patch", "Applied AST edits and captured solution/feature.patch.", None)
-
         tmp_root = Path(tempfile.mkdtemp(prefix="innodaa-live-"))
         worktree_dir = tmp_root / "wt"
-        pkg_root = tmp_root / "pkg"
-        pkg_root.mkdir(parents=True, exist_ok=True)
         try:
             subprocess.run(
                 ["git", "worktree", "add", "--detach", str(worktree_dir), BASE_COMMIT],
@@ -474,13 +503,16 @@ def run_live_generation(task_id: str, on_stage: StageCallback | None = None) -> 
                 synthesized.pass_to_pass_ids,
             )
 
+            if nop_score["feature_passed"] != 0:
+                raise RuntimeError("Feature already passes on the base revision")
+            _emit(on_stage, "patch", "Applying solution/feature.patch to a clean checkout.")
+            _apply_patch(worktree_dir, synthesized)
             _emit(
                 on_stage,
                 "patched_pytest",
                 "Running patched suite against feature.patch...",
                 {"nop_reward": nop_score["reward"]},
             )
-            apply_family_to_worktree(task_id, worktree_dir)
             _, oracle_score, oracle_tail = _run_pytest_with_score(
                 click_python,
                 worktree_dir,
@@ -581,7 +613,7 @@ def run_mutation_control(task_id: str) -> dict[str, Any]:
 
     started = time.perf_counter()
     try:
-        click_repo, click_python, _, synthesized = _prepare_synthesized(task_id)
+        click_repo, click_python, _, synthesized = _prepare_synthesized(task_id, precheck=True)
 
         rel_target, needle, mutated, description = _MUTATION_SPECS[task_id]
         tmp_root = Path(tempfile.mkdtemp(prefix="innodaa-mut-"))
@@ -594,32 +626,10 @@ def run_mutation_control(task_id: str) -> dict[str, Any]:
                 text=True,
                 check=True,
             )
-            apply_family_to_worktree(task_id, worktree_dir)
+            _apply_patch(worktree_dir, synthesized)
             subprocess.run(
-                ["git", "add", "-A"],
-                cwd=worktree_dir,
-                capture_output=True,
-                text=True,
-                check=True,
+                ["git", "add", "--", rel_target], cwd=worktree_dir, capture_output=True, check=True
             )
-            subprocess.run(
-                [
-                    "git",
-                    "-c",
-                    "user.name=Innodata Verify",
-                    "-c",
-                    "user.email=verify@example.com",
-                    "commit",
-                    "-q",
-                    "-m",
-                    "oracle baseline",
-                ],
-                cwd=worktree_dir,
-                capture_output=True,
-                text=True,
-                check=True,
-            )
-
             target_file = worktree_dir / rel_target
             source_text = target_file.read_text(encoding="utf-8")
             if needle not in source_text:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime
@@ -20,7 +21,7 @@ from factory.harbor_runner import (
 from factory.model_client import resolve_backend
 from factory.packager import export_harbor_package
 from factory.repo_inspector import inspect_repository
-from factory.specs import AttemptRecord, FeatureBlueprint, RepoContext
+from factory.specs import BASE_COMMIT, AttemptRecord, FeatureBlueprint, RepoContext
 from factory.synthesizer import select_portfolio, synthesize_task
 
 
@@ -102,6 +103,8 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     click_python = (
         Path(args.click_python).resolve() if args.click_python else _default_click_python()
     )
+    if click_python is not None and not click_python.is_file():
+        raise ValueError("Click interpreter does not exist")
     harbor_bin = (
         resolve_harbor_bin(Path(args.harbor_bin) if args.harbor_bin else None)
         if args.run_harbor
@@ -248,7 +251,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         raise ValueError(f"Output directory must be empty for fresh validation: {out_dir}")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    static_info = check_static_package(task_dir)
+    static_info = check_static_package(task_dir, expected_base_sha=BASE_COMMIT)
     harbor_bin = resolve_harbor_bin(Path(args.harbor_bin) if args.harbor_bin else None)
     nop_outcome = run_harbor_trial(task_dir, "nop", out_dir / "nop", harbor_bin)
     oracle_outcome = run_harbor_trial(task_dir, "oracle", out_dir / "oracle", harbor_bin)
@@ -291,7 +294,12 @@ def build_parser() -> argparse.ArgumentParser:
     gen.add_argument("--base", required=True, help="Full 40-char pinned base commit SHA")
     gen.add_argument("--count", type=int, default=1, help="Number of tasks to generate")
     gen.add_argument("--out", required=True, help="Fresh empty output directory")
-    gen.add_argument("--provider", default="auto", help="Model backend: auto|local|gemini|openai")
+    gen.add_argument(
+        "--provider",
+        default="local",
+        choices=["local", "auto", "gemini", "openai"],
+        help="Optional specification review provider (default local)",
+    )
     gen.add_argument("--model", default=None, help="Explicit model ID override")
     gen.add_argument("--harbor-bin", default=None, help="Path to harbor 0.25.x executable")
     gen.add_argument("--click-python", default=None, help="Path to isolated Click venv python")
@@ -318,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_generate(args)
         if args.command == "validate":
             return _cmd_validate(args)
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"Factory error: {exc}", file=sys.stderr)
         return 2
     return 2

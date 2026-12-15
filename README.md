@@ -1,5 +1,9 @@
 # Click Coding Task Factory (Innodata Track 1)
 
+[Watch the 78-second walkthrough](docs/walkthrough.mp4) · [Read the audit and upgrade plan](docs/UPGRADE.md) · [Inspect the fresh trial results](docs/validation.json)
+
+Choose a feature in the workbench, review its instruction and tests, then generate a downloadable Harbor package. The initial view shows the archived trials. Live generation uses local pytest. The CLI runs fresh Docker trials.
+
 Automated benchmark-task factory and interactive evaluator workbench targeting a pinned clean checkout of Pallets `click` (`8.5.1`, commit [`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`](https://github.com/pallets/click/tree/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1)).
 
 - **Zero-dependency core factory ([`factory/`](factory/)):** Runs strictly on Python `>=3.11` stdlib (`dependencies = []`), inspects Click via AST, synthesizes novel feature tasks in isolated Git worktrees (`--provider local`), exports LF-safe Harbor `0.25.0` packages, and grades isolated `nop` (`0.0`) vs. `oracle` (`1.0`) Linux Docker trials.
@@ -69,9 +73,9 @@ flowchart LR
 | Path | Role | Key Components & Responsibilities |
 |---|---|---|
 | [`factory/`](factory/) | Core benchmark factory (0 runtime deps) | [`cli.py`](factory/cli.py) (`generate`, `validate`), [`specs.py`](factory/specs.py) (frozen data models), [`repo_inspector.py`](factory/repo_inspector.py) (AST symbol/test indexing + upstream `git grep` novelty), [`families.py`](factory/families.py) (5 Click feature families + AST patchers), [`synthesizer.py`](factory/synthesizer.py) (worktree precheck/patch/diff), [`packager.py`](factory/packager.py) (LF bundle writer), [`harbor_runner.py`](factory/harbor_runner.py) (static SHA-256 + Harbor runner), [`scorer.py`](factory/scorer.py) (shared host/container JUnit XML grader), [`model_client.py`](factory/model_client.py) (`local-ast` + HTTPS header-only LLM hooks) |
-| [`app/`](app/) | FastAPI evaluator workbench (`[web]`) | [`server.py`](app/server.py) (FastAPI routes, lifespan caches, per-IP `6 req / 60s` sliding limiter, SSE `/api/generate/stream`, `^[a-f0-9]{32}$` ZIP downloads), [`runner.py`](app/runner.py) (single-process `_WORKTREE_LOCK`, FIFO download dir capped at 20 ZIPs, 5 deterministic mutation negative controls, offline batch reconciliation), [`static/index.html`](app/static/index.html) (self-contained accessible SPA) |
+| [`app/`](app/) | FastAPI evaluator workbench (`[web]`) | [`server.py`](app/server.py) (FastAPI routes, lifespan caches, per-IP `6 req / 60s` sliding limiter, SSE `/api/generate/stream`, `^[a-f0-9]{32}$` ZIP downloads), [`runner.py`](app/runner.py) (single-process `_WORKTREE_LOCK`, FIFO download dir capped at 20 ZIPs, 5 deterministic mutation negative controls, offline batch reconciliation), [`static/index.html`](app/static/index.html) (local CSS, JavaScript and SVG assets) |
 | [`tools/`](tools/) | Standalone verification & build helpers | [`check_batch.py`](tools/check_batch.py) (Harbor `Task` + raw XML verification), [`check_package.py`](tools/check_package.py) (stdlib package/LF/digest audit), [`render_results.py`](tools/render_results.py) (Markdown table generator), [`build_delivery.py`](tools/build_delivery.py) (reproducible ZIP archive builder) |
-| [`tests/`](tests/) | Automated test suite (`15` tests) | [`test_factory.py`](tests/test_factory.py) (6 security/CLI/novelty/packaging unit tests), [`test_scorer.py`](tests/test_scorer.py) (2 outcome/integrity tests), [`test_verifier.py`](tests/test_verifier.py) (2 container scorer edge-case tests), [`test_web.py`](tests/test_web.py) (5 API/validation/rate-limit/live-worktree tests) |
+| [`tests/`](tests/) | Automated test suite | [`test_factory.py`](tests/test_factory.py), [`test_scorer.py`](tests/test_scorer.py), [`test_verifier.py`](tests/test_verifier.py), [`test_web.py`](tests/test_web.py) |
 | [`runs/`](runs/) | Graded Harbor portfolios | [`runs/judge-final/`](runs/judge-final/) (canonical 5 accepted packages + 10 raw Docker trials), [`runs/step03-batch-20261205-2210/`](runs/step03-batch-20261205-2210/) (archived initial baseline) |
 | [`evidence/`](evidence/) | Immutable audit trail (`step-01`..`step-05`) | Raw logs, fingerprints (`source-identity.json`), baseline vs. final diffs, mutation logs |
 | [`docs/`](docs/) | Architecture, audit & judge docs | [`VERIFICATION-REPORT.md`](docs/VERIFICATION-REPORT.md), [`AUDIT.md`](docs/AUDIT.md), [`PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md), [`Participant-Guide.pdf`](docs/Participant-Guide.pdf) |
@@ -93,16 +97,20 @@ flowchart LR
 | `POST /api/generate` | Single-task live synthesis + grade | JSON `{"task_id": "..."}`; rate-limited (`6/60s`, `429`), locked (`409`), exports Harbor `.zip` |
 | `GET /api/generate/stream` | Live 5-stage SSE pipeline | `stage` (`worktree` → `base_pytest` → `patch` → `patched_pytest` → `zip_ready`) + `result` / `error` |
 | `GET /api/download/{download_id}` | Download exported Harbor `.zip` | Validated via `^[a-f0-9]{32}$` and path-containment check |
-| `POST /api/mutation-demo` | Negative-control mutation check | Injects targeted regression into oracle patch and verifies suite catches it (`reward < 1.0`) |
+| `POST /api/mutation-demo` | Negative-control mutation check | Requires a valid failing feature test, clean regressions and pytest exit 1 |
 
 ---
 
 ## Quickstart & Verification
 
+For the full setup, follow the [Windows instructions](#fresh-clone-cli--harbor-setup-windows-powershell) or [POSIX instructions](#fresh-clone-setup-posix-shell) below. Run from this source checkout with an editable installation. The web server reads the archived batch alongside the source.
+
+The service accepts six actions per minute per client across generation, mutation, inspection and verification. Use one worker. The Docker command ignores forwarded addresses, so people behind a shared proxy may share a budget. ZIP downloads expire on restart or eviction after 20 exports.
+
 ### 1. Run Quality Gates & Offline Batch Verification
 
 ```powershell
-# Run lint, formatting, strict mypy type checking, and all 15 tests across factory + app
+# Run lint, formatting, strict mypy type checking, and the tests across factory + app
 python -m ruff check factory app tests tools
 python -m ruff format --check factory app tests tools
 python -m mypy factory app tests
@@ -121,7 +129,7 @@ Requires `pip install -e ".[web]"` (or `--group dev`) and a pinned clean Click c
 
 ```powershell
 # Start local FastAPI server on http://127.0.0.1:7860
-python -m uvicorn app.server:app --host 127.0.0.1 --port 7860 --workers 1
+python -m uvicorn app.server:app --host 127.0.0.1 --port 7860 --workers 1 --no-proxy-headers
 ```
 
 Open `http://127.0.0.1:7860` in a browser (or `http://127.0.0.1:7860/docs` for Swagger UI).
@@ -197,7 +205,7 @@ Keep the target Click test environment separate from the Harbor/factory environm
 # Isolated Click 8.5.1 baseline environment
 python -m venv ".\.venvs\click"
 $clickPy = (Resolve-Path ".\.venvs\click\Scripts\python.exe").Path
-& $clickPy -m pip install "pip>=25.1"
+& $clickPy -m pip install "pip>=26.2"
 Push-Location "..\click"
 & $clickPy -m pip install -e "." --group tests
 & $clickPy -m pytest
@@ -206,7 +214,7 @@ Pop-Location
 # Isolated Harbor 0.25.0 + factory + dev/web tooling environment
 python -m venv ".\.venvs\harbor"
 $harborPy = (Resolve-Path ".\.venvs\harbor\Scripts\python.exe").Path
-& $harborPy -m pip install "pip>=25.1"
+& $harborPy -m pip install "pip>=26.2"
 & $harborPy -m pip install "harbor==0.25.0"
 & $harborPy -m pip install -e ".[web]" --group dev
 & ".\.venvs\harbor\Scripts\harbor.exe" --version
@@ -263,13 +271,13 @@ All generation and validation runs require a **fresh, empty output directory** (
 ```
 
 - **Harbor discovery:** Resolved from `--harbor-bin`, then `.\.venvs\harbor\Scripts\harbor.exe` (`./.venvs/harbor/bin/harbor` on POSIX), then `harbor` on `PATH`.
-- **Optional runtime model backends:** `--provider auto` checks `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or `OPENAI_API_KEY` and falls back to `local-ast`; `--provider local` forces deterministic offline synthesis (`--no-run-harbor` skips Docker grading during dry generation). Copy `.env.example` to `.env` locally only if testing external backends; never commit secrets.
+- **Optional specification review** `--provider auto` checks `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or `OPENAI_API_KEY` and falls back to `local-ast`; `--provider local` forces deterministic offline synthesis (`--no-run-harbor` skips Docker grading during dry generation). The default is local. Export credentials in the shell only for an explicit external review. The CLI does not load `.env` files.
 
 ---
 
 ## Fresh-Clone Setup (POSIX Shell)
 
-Run in `bash`/`sh` from the repository root with Git, Python `3.12+` (`python3`), `pip >= 25.1`, and Docker with Compose running Linux containers (verified on Windows 11 + Linux Docker containers; native POSIX host setup aligns with `.github/workflows/ci.yml` and `Dockerfile`):
+Run in `bash`/`sh` from the repository root with Git, Python `3.12+` (`python3`), `pip >= 26.2`, and Docker with Compose running Linux containers (verified on Windows 11 + Linux Docker containers; native POSIX host setup aligns with `.github/workflows/ci.yml` and `Dockerfile`):
 
 ```sh
 set -e
@@ -287,10 +295,10 @@ python3 -m venv ".venvs/harbor"
 click_py="$PWD/.venvs/click/bin/python"
 harbor_py="$PWD/.venvs/harbor/bin/python"
 
-"$click_py" -m pip install "pip>=25.1"
+"$click_py" -m pip install "pip>=26.2"
 (cd "../click" && "$click_py" -m pip install -e "." --group tests && "$click_py" -m pytest)
 
-"$harbor_py" -m pip install "pip>=25.1"
+"$harbor_py" -m pip install "pip>=26.2"
 "$harbor_py" -m pip install "harbor==0.25.0"
 "$harbor_py" -m pip install -e ".[web]" --group dev
 ".venvs/harbor/bin/harbor" --version

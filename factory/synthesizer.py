@@ -66,6 +66,14 @@ def select_portfolio(
     return selected
 
 
+def pytest_environment(worktree: Path) -> dict[str, str]:
+    env = os.environ.copy()
+    for key in ("OPENAI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "HF_TOKEN", "PYTEST_ADDOPTS"):
+        env.pop(key, None)
+    env["PYTHONPATH"] = str(worktree / "src")
+    return env
+
+
 def synthesize_task(
     repo_ctx: RepoContext,
     blueprint: FeatureBlueprint,
@@ -94,8 +102,7 @@ def synthesize_task(
         wt_test_file.write_text(feature_test_code, encoding="utf-8", newline="\n")
 
         if click_python and click_python.exists():
-            wt_env = os.environ.copy()
-            wt_env["PYTHONPATH"] = str(worktree_dir / "src")
+            wt_env = pytest_environment(worktree_dir)
 
             base_collect = subprocess.run(
                 [
@@ -108,6 +115,7 @@ def synthesize_task(
                 ],
                 cwd=worktree_dir,
                 env=wt_env,
+                timeout=120,
                 text=True,
                 capture_output=True,
                 check=False,
@@ -127,6 +135,7 @@ def synthesize_task(
                 ],
                 cwd=worktree_dir,
                 env=wt_env,
+                timeout=120,
                 text=True,
                 capture_output=True,
                 check=False,
@@ -141,12 +150,13 @@ def synthesize_task(
                 [str(click_python), "-m", "pytest", *blueprint.regression_targets],
                 cwd=worktree_dir,
                 env=wt_env,
+                timeout=120,
                 text=True,
                 capture_output=True,
                 check=False,
             )
             precheck_base_passed = (
-                base_feat.returncode != 0 and all_feat_failed and base_reg.returncode == 0
+                base_feat.returncode == 1 and all_feat_failed and base_reg.returncode == 0
             )
             if not precheck_base_passed:
                 raise RuntimeError(
@@ -166,8 +176,7 @@ def synthesize_task(
 
         wt_test_file.write_text(feature_test_code, encoding="utf-8", newline="\n")
         if click_python and click_python.exists():
-            wt_env = os.environ.copy()
-            wt_env["PYTHONPATH"] = str(worktree_dir / "src")
+            wt_env = pytest_environment(worktree_dir)
             patched_run = subprocess.run(
                 [
                     str(click_python),
@@ -178,6 +187,7 @@ def synthesize_task(
                 ],
                 cwd=worktree_dir,
                 env=wt_env,
+                timeout=120,
                 text=True,
                 capture_output=True,
                 check=False,

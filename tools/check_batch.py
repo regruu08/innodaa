@@ -15,6 +15,12 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def within(folder, relative):
+    path = (folder / relative).resolve(strict=True)
+    require(path.is_relative_to(folder.resolve()), "Index path outside batch directory")
+    return path
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -45,6 +51,10 @@ def check_xml(trial_dir, features, regressions, agent):
     for report in reports:
         root = ET.parse(report).getroot()
         require(root.tag in {"testsuite", "testsuites"}, f"Invalid JUnit root in {report}")
+        require(
+            all(int(s.get("errors", "0")) == 0 for s in root.iter("testsuite")),
+            "JUnit suite errors",
+        )
         for case in root.iter("testcase"):
             key = (case.get("classname"), case.get("name"))
             require(key in expected, f"Unexpected or uncollected test {key} in {report}")
@@ -83,7 +93,7 @@ def audit(index_path, identity=harbor_identity):
     seen_trials, seen_packages, seen_names, seen_hashes = set(), set(), set(), set()
     counts = []
     for row in rows:
-        package = (index_path.parent / row["package"]).resolve(strict=True)
+        package = within(index_path.parent, row["package"])
         name, checksum = identity(package)
         require(
             package not in seen_packages and name not in seen_names and checksum not in seen_hashes,
@@ -102,7 +112,7 @@ def audit(index_path, identity=harbor_identity):
         regressions = read_ids(package, "pass_to_pass.json")
         require(not features & regressions, f"Overlapping manifests: {name}")
         for agent, expected_reward in (("nop", 0), ("oracle", 1)):
-            path = (index_path.parent / row[agent]).resolve(strict=True)
+            path = within(index_path.parent, row[agent])
             trial = read_json(path)
             label = f"{name}/{agent}: {path}"
             require(
@@ -131,6 +141,8 @@ def audit(index_path, identity=harbor_identity):
             require(
                 type(value) in (int, float) and value == expected_reward, f"Wrong reward: {label}"
             )
+            recorded = float(within(path.parent, "verifier/reward.txt").read_text())
+            require(recorded == value, f"Reward file mismatch: {label}")
             check_xml(path.parent, features, regressions, agent)
         counts.append((name, len(features), len(regressions)))
     return counts

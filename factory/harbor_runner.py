@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import time
@@ -40,6 +41,20 @@ class TrialOutcome:
         return asdict(self)
 
 
+def harbor_checksum(folder: Path) -> str:
+    """Harbor 0.25 dirhash for our plain task folders. Reject links and include every file."""
+    entries = []
+    for path in folder.iterdir():
+        if path.is_symlink() or path.resolve().parent != folder.resolve():
+            raise ValueError("Linked package entries are not supported")
+        if path.is_dir():
+            content = "dirhash:" + harbor_checksum(path)
+        else:
+            content = "data:" + hashlib.sha256(path.read_bytes()).hexdigest()
+        entries.append(f"{content}\0name:{path.name}")
+    return hashlib.sha256("\0\0".join(sorted(entries)).encode()).hexdigest()
+
+
 def trial_matches_manifest(trial: TrialOutcome, task_dir: Path) -> bool:
     """Accept only a completed role with matching official reward and raw pytest results."""
     if trial.returncode or not trial.trial_result_path or not trial.outcome_summary:
@@ -49,7 +64,9 @@ def trial_matches_manifest(trial: TrialOutcome, task_dir: Path) -> bool:
     oracle = trial.agent == "oracle"
     official = ((record.get("verifier_result") or {}).get("rewards") or {}).get("reward")
     if (
-        not record.get("finished_at")
+        trial.agent not in ("nop", "oracle")
+        or not record.get("finished_at")
+        or record.get("task_checksum") != harbor_checksum(task_dir)
         or record.get("task_name") != task_dir.name
         or (record.get("agent_info") or {}).get("name") != trial.agent
         or record.get("exception_info")
@@ -79,6 +96,11 @@ def trial_matches_manifest(trial: TrialOutcome, task_dir: Path) -> bool:
 
 def check_static_package(task_dir: Path, expected_base_sha: str | None = None) -> dict[str, Any]:
     """Validate package layout, LF line endings, manifests, and compute SHA-256 digest."""
+    if task_dir.is_symlink():
+        raise ValueError("Symlink package root")
+    files = sorted(task_dir.rglob("*"), key=lambda p: p.relative_to(task_dir).as_posix())
+    if any(p.is_symlink() or not p.resolve().is_relative_to(task_dir.resolve()) for p in files):
+        raise ValueError("Symlinks are not allowed in packages")
     for rel in (
         "instruction.md",
         "task.toml",
@@ -106,6 +128,11 @@ def check_static_package(task_dir: Path, expected_base_sha: str | None = None) -
     ]
     if not pins:
         raise ValueError("task.toml: missing base_commit")
+    if any(
+        not isinstance(pin, str) or not re.fullmatch("[0-9a-f]{40}", pin) or pin != pins[0]
+        for pin in pins
+    ):
+        raise ValueError("task.toml: invalid or conflicting base_commit")
     if expected_base_sha and any(pin != expected_base_sha for pin in pins):
         raise ValueError(f"task.toml: base_commit mismatch (expected {expected_base_sha})")
 
@@ -114,10 +141,21 @@ def check_static_package(task_dir: Path, expected_base_sha: str | None = None) -
     if f_ids & p_ids:
         raise ValueError("fail_to_pass.json and pass_to_pass.json overlap")
 
+    for selector in f_ids | p_ids:
+        filename, sep, test = selector.partition("::")
+        if (
+            not sep
+            or not test
+            or not re.fullmatch(r"tests/(?:\w+/)*test_\w+\.py", filename)
+            or "\n" in test
+            or "\r" in test
+        ):
+            raise ValueError("Invalid pytest selector")
+        if selector in f_ids and not (task_dir / filename).is_file():
+            raise ValueError(f"Missing feature test: {filename}")
+
     digest = hashlib.sha256()
-    for path in sorted(task_dir.rglob("*"), key=lambda p: p.relative_to(task_dir).as_posix()):
-        if path.is_symlink():
-            raise ValueError(f"Symlinks are not allowed in package: {path}")
+    for path in files:
         if path.is_file():
             rel_name = path.relative_to(task_dir).as_posix().encode("utf-8")
             digest.update(len(rel_name).to_bytes(8, "big") + rel_name)

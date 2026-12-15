@@ -8,7 +8,7 @@ import subprocess
 import tomllib
 from pathlib import Path
 
-from factory.specs import NoveltyCheck, RepoContext, SymbolLocation
+from factory.specs import BASE_COMMIT, NoveltyCheck, RepoContext, SymbolLocation
 
 
 def _run_git(repo_path: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -129,6 +129,7 @@ def check_keyword_novelty(
                 "grep",
                 "-n",
                 "-F",
+                "-i",
                 kw,
                 upstream_sha,
                 "--",
@@ -164,6 +165,8 @@ def check_keyword_novelty(
 
 def inspect_repository(repo_path: Path, expected_base_sha: str) -> RepoContext:
     """Inspect a local Click checkout and validate its pinned commit and metadata."""
+    if expected_base_sha != BASE_COMMIT:
+        raise ValueError(f"This factory targets Click 8.5.1 at {BASE_COMMIT}")
     repo_path = repo_path.resolve()
     if not (repo_path / ".git").exists():
         raise ValueError(f"{repo_path} is not a Git repository")

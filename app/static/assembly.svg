@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="270" viewBox="0 0 340 270" fill="none">
+ <defs>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#baf17a" opacity=".45"/></pattern>
+  <g id="plate" stroke-linejoin="round">
+   <path d="m0 0 91 45.5L182 0v14L91 59.5 0 14Z" fill="#263328"/>
+   <path d="M0 0 91 45.5v14L0 14Z" fill="url(#hatch)"/>
+   <path d="m0 0 91-45.5L182 0 91 45.5Z" fill="#28372a"/>
+   <path d="M105 45v4m5-7v4m5-7v4m5-7v4m5-7v4m5-7v4"/>
+   <path d="m18 0 73-36.5L164 0 91 36.5Z" stroke-dasharray="2 4"/>
+  </g>
+  <g id="plus" stroke="#c4d4bd"><path d="M-4 0h8M0-4v8"/></g>
+ </defs>
+ <g stroke="#91aa88" stroke-width=".8" opacity=".7">
+  <path d="m18 115 298 149M6 197 320 40M3 71l286 143M36 244 335 94M136 7l196 98M17 157 281 25M75 19l249 125M54 209l258-129" stroke-dasharray="3 5"/>
+  <path d="m23 219 60-30v-56l52-26m195 55-54-27V67l-38-19M173 14v238" stroke-dasharray="4 5"/>
+ </g>
+ <use href="#plus" x="36" y="65"/><use href="#plus" x="296" y="206"/><use href="#plus" x="87" y="232"/><use href="#plus" x="297" y="40"/>
+ <g stroke="#a3cd7f"><use href="#plate" x="82" y="176"/><use href="#plate" x="82" y="127"/></g>
+ <path d="M82 77v99m182-99v99m-91-53v98" stroke="#ddffc1" stroke-dasharray="3 4"/>
+ <g transform="translate(82 77)" stroke="#d8ffa4" stroke-linejoin="round">
+  <path d="m0 0 91 45.5L182 0v14L91 59.5 0 14Z" fill="#75a439"/>
+  <path d="m0 0 91 45.5v14L0 14Z" fill="#93c74e"/>
+  <path d="m0 0 91-45.5L182 0 91 45.5Z" fill="#c2f75a"/>
+  <path d="m8 0 83-41.5L174 0 91 41.5Z" stroke="#839f4a" stroke-width=".8"/>
+  <path d="m58-4 23-1-2 12m13 6 26-13" stroke="#1a271b" stroke-width="6"/>
+  <path d="M146 25v6m6-9v6m6-9v6m6-9v6"/>
+ </g>
+ <g fill="#c2f75a"><circle cx="82" cy="77" r="3"/><circle cx="264" cy="77" r="3"/><circle cx="173" cy="123" r="3"/><circle cx="173" cy="221" r="3"/></g>
+</svg>

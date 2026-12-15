@@ -11,6 +11,9 @@ SOURCES = (
     "README.md",
     "TECHNICAL-EXPLANATION.md",
     "factory",
+    "app",
+    "Dockerfile",
+    ".dockerignore",
     "tests",
     "tools",
     "docs",
@@ -24,12 +27,6 @@ SOURCES = (
     "runs/step03-batch-20261205-2210",
     "runs/judge-final",
 )
-OPTIONAL_SOURCES = (
-    "runs/step03-batch-20261205-2147",
-    "runs/step03-batch-20261205-2150",
-    "runs/step03-batch-20261205-2152",
-    "runs/step03-batch-20261205-2201",
-)
 
 
 def build(destination: Path) -> None:
@@ -37,9 +34,10 @@ def build(destination: Path) -> None:
     if destination.is_relative_to(ROOT):
         raise ValueError("Choose a new ZIP path outside the project")
     paths: list[Path] = []
-    targets = list(SOURCES) + [name for name in OPTIONAL_SOURCES if (ROOT / name).exists()]
-    for name in targets:
-        path = (ROOT / name).resolve(strict=True)
+    for name in SOURCES:
+        path = ROOT / name
+        if path.is_symlink() or not path.resolve(strict=True).is_relative_to(ROOT):
+            raise ValueError("Invalid delivery path")
         for item in path.rglob("*") if path.is_dir() else [path]:
             if item.is_symlink():
                 raise ValueError(f"Unexpected symlink: {item}")

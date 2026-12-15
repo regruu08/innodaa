@@ -1712,6 +1712,8 @@ def build_blueprint_for_family(
     backend: GeneratorBackend,
 ) -> FeatureBlueprint:
     """Verify AST symbol anchors, upstream novelty, and regression selectors for one family."""
+    if not repo_ctx.clean_status or not repo_ctx.upstream_head:
+        raise ValueError("Generation needs a clean Click checkout with origin/main.")
     for sym in family.required_symbols:
         if sym not in repo_ctx.symbol_locations:
             raise RuntimeError(f"Required AST symbol missing in repo: {sym}")

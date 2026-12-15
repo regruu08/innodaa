@@ -112,3 +112,12 @@ def test_scorer_rejects_missing_or_skipped_or_duplicate(tmp_path: Path) -> None:
     parsed_score = compute_reward(f_ids, p_ids, outcomes)
     assert parsed_score.valid is True
     assert parsed_score.reward == 1.0
+
+
+def test_junit_identity_cannot_be_replaced_by_file_attribute(tmp_path: Path) -> None:
+    report = tmp_path / "replaced.xml"
+    report.write_text(
+        '<testsuite><testcase classname="tests.unrelated" file="tests/test_a.py" name="test_x"/></testsuite>'
+    )
+    _, _, errors = parse_junit_outcomes(report, ["tests/test_a.py::test_x"])
+    assert errors
